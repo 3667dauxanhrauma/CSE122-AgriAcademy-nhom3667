@@ -1,7 +1,18 @@
-# AgriAcademy — BTL-31 · Mockup v2
+# AgriAcademy — BTL-31
 
-Thiết kế lại hệ thống hỗ trợ giảng dạy và học tập môn Nông nghiệp (CSE122).
-Bản v2 dựng bằng Kombai (Claude Opus 5.5), phủ đủ 4 vai trò, desktop + mobile.
+Ứng dụng web hỗ trợ giảng dạy và học tập môn Nông nghiệp (CSE122).
+Bản hiện tại gồm ứng dụng HTML/CSS/JS chạy được (mock API bằng LocalStorage) và bộ mockup v2 phủ 4 vai trò, desktop + mobile.
+
+## Ứng dụng đang chạy (phần SV3 — Trần Huy Đức An)
+
+- Đăng nhập / phân quyền: [login.html](login.html) — tài khoản mẫu, chặn tài khoản bị khóa, điều hướng đúng vai trò, đăng xuất.
+- Quản trị: [admin-dashboard.html](admin-dashboard.html) (M14), [admin-user-management.html](admin-user-management.html) (M15), [admin-pest-management.html](admin-pest-management.html) (M16).
+- Trang lỗi: [403.html](403.html), [404.html](404.html).
+- Ứng dụng đầy đủ (SPA): [index.html](index.html).
+- Hướng dẫn chạy, tài khoản mẫu, luồng demo: [README-SV3.md](README-SV3.md).
+- Khai báo sử dụng AI: [docs/ai-usage-report.md](docs/ai-usage-report.md).
+
+## Mockup v2
 
 **[→ Mở board thiết kế](board-v2.html)**
 
@@ -42,7 +53,7 @@ Bản cũ (v1): [board-v1.html](board-v1.html).
 
 ## Ghi chú
 
-- Đây là **mockup thử nghiệm** cho bài tập lớn BTL-31, không phải sản phẩm thương mại.
-- Không nộp link vào LMS; mục Figma của LMS chỉ để review.
+- Đây là sản phẩm học tập cho bài tập lớn BTL-31, không phải sản phẩm thương mại.
+- Bộ mockup v2 dùng cho đối chiếu thiết kế; ứng dụng chạy được nằm ở các file HTML/JS nêu trên.
 - Font Be Vietnam Pro, icon Tabler và ảnh đã đóng gói local — mở offline vẫn đúng.
 - Chi tiết quyết định thiết kế: [REDESIGN-NOTES.md](REDESIGN-NOTES.md).
