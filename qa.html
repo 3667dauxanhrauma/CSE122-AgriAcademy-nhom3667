@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AgriAcademy BTL-31 · QA harness</title>
+  <style>
+    body{margin:0;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:#1d1d1f;background:#f5f5f7}
+    .wrap{max-width:1480px;margin:0 auto;padding:24px}
+    h1{font-size:28px;margin:0 0 6px}
+    p{margin:0 0 16px;color:#6e6e73}
+    .bar{display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+    button{border:0;border-radius:999px;padding:10px 18px;font:inherit;font-weight:600;cursor:pointer;background:#1d1d1f;color:#fff}
+    button.secondary{background:#fff;color:#1d1d1f;border:1px solid rgba(0,0,0,.12)}
+    .stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+    .stat{background:#fff;border-radius:14px;padding:10px 14px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+    .stat b{font-size:20px}
+    .panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,.55fr);gap:16px;align-items:start}
+    iframe{width:1440px;height:900px;border:1px solid rgba(0,0,0,.12);border-radius:18px;background:#fff;transform-origin:top left}
+    .stage{overflow:auto;background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:18px;padding:8px}
+    pre{margin:0;background:#1d1d1f;color:#e9f6ee;border-radius:18px;padding:16px;max-height:920px;overflow:auto;font:12px/1.55 ui-monospace,Consolas,monospace;white-space:pre-wrap}
+    .pass{color:#8fe3aa}.fail{color:#ff9b91}.muted{color:#9fb0a5}
+    @media(max-width:1100px){.panel{grid-template-columns:1fr}iframe{transform:scale(.82)}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>AgriAcademy BTL-31 · QA harness</h1>
+    <p>Kiểm thử lặp lại: 4 vai trò · 17 route · 1/10/50/200 bản ghi · 3 kích thước màn hình · tìm kiếm/lọc · modal · CRUD.</p>
+    <div class="bar">
+      <button id="run">Chạy QA</button>
+      <button id="open" class="secondary">Mở bản app</button>
+      <span id="status" class="muted">Sẵn sàng.</span>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div class="panel">
+      <div class="stage"><iframe id="frame" src="index.html" title="AgriAcademy app under test"></iframe></div>
+      <pre id="log">Nhấn “Chạy QA”.</pre>
+    </div>
+  </div>
+<script>
+const ROUTES = {
+  guest:['home','library','guide'],
+  student:['s-dashboard','s-calendar','s-journal','s-diagnose','s-exercises'],
+  teacher:['t-dashboard','t-crops','t-lessons','t-grading','t-reports'],
+  admin:['a-dashboard','a-users','a-pests','a-config']
+};
+const ALL_ROUTES = Object.values(ROUTES).flat();
+const VIEWPORTS = [{w:1440,h:900,label:'desktop'},{w:820,h:1180,label:'tablet'},{w:390,h:844,label:'mobile'}];
+const VOLUMES = [1,10,50,200];
+const logEl = document.getElementById('log');
+const statusEl = document.getElementById('status');
+const statsEl = document.getElementById('stats');
+let report = null;
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+function write(){
+  if(!report) return;
+  const lines = [];
+  lines.push(`AgriAcademy QA · ${report.finished || 'running'}`);
+  lines.push(`Tổng: ${report.checks.length} · Đạt: ${report.checks.filter(c=>c.ok).length} · Lỗi: ${report.checks.filter(c=>!c.ok).length}`);
+  lines.push(`Thời gian: ${report.durationMs} ms`);
+  lines.push('');
+  for(const c of report.checks){
+    lines.push(`${c.ok?'PASS':'FAIL'}  ${c.name}${c.detail?' — '+c.detail:''}`);
+  }
+  if(report.consoleErrors.length){
+    lines.push('', 'Console errors:');
+    report.consoleErrors.forEach(e=>lines.push('  '+e));
+  }
+  logEl.textContent = lines.join('\n');
+  statsEl.innerHTML = [
+    ['Checks',report.checks.length],
+    ['Đạt',report.checks.filter(c=>c.ok).length],
+    ['Lỗi',report.checks.filter(c=>!c.ok).length],
+    ['Route',report.routesTested],
+    ['Viewport',report.viewportsTested]
+  ].map(([k,v])=>`<div class="stat">${k} <b>${v}</b></div>`).join('');
+}
+function record(name, fn){
+  try{
+    const detail = fn();
+    report.checks.push({ok:true,name,detail:detail==null?'':String(detail)});
+  }catch(e){
+    report.checks.push({ok:false,name,detail:String(e && e.message || e)});
+  }
+}
+function assert(cond, msg){ if(!cond) throw new Error(msg); }
+
+async function getApp(){
+  const f = document.getElementById('frame');
+  for(let i=0;i<60;i++){
+    try{
+      const w = f.contentWindow, d = f.contentDocument;
+      if(w && d && d.getElementById('app') && typeof w.getState==='function' && typeof w.render==='function') return {w,d};
+    }catch(e){}
+    await sleep(50);
+  }
+  throw new Error('iframe app did not initialise');
+}
+function hookConsole(w){
+  if(w.__qaHooked) return;
+  w.__qaHooked = true;
+  w.__qaConsoleErrors = [];
+  w.addEventListener('error', e => w.__qaConsoleErrors.push('window.error: '+(e.message || e.error || '')));
+  const original = w.console && w.console.error;
+  if(w.console) w.console.error = function(){
+    w.__qaConsoleErrors.push(Array.from(arguments).map(String).join(' '));
+    if(original) original.apply(w.console, arguments);
+  };
+}
+async function nav(w, role, route){
+  w.switchRole(role);
+  w.location.hash = '#/'+route;
+  w.render();
+  await sleep(12);
+  return w.document;
+}
+function verifyScreen(d, label){
+  const app = d.getElementById('app');
+  assert(app, label+': #app missing');
+  const title = app.querySelector('.page-title, .hero-title');
+  assert(title && title.textContent.trim(), label+': no page title');
+  const text = app.textContent || '';
+  assert(text.length > 160, label+': content too short ('+text.length+')');
+  assert(!/undefined|NaN/.test(text), label+': undefined/NaN in content');
+  assert(!app.querySelector('.modal-overlay.open'), label+': stale modal overlay');
+  const notif = d.getElementById('notif-panel');
+  assert(!(notif && notif.classList.contains('open')), label+': stale notification panel');
+  return title.textContent.trim();
+}
+function restore(w, seed){
+  const s = w.getState();
+  Object.keys(s).forEach(k => delete s[k]);
+  Object.assign(s, JSON.parse(seed));
+  w.render();
+}
+function visibleResults(d, boxId){
+  const box = d.getElementById(boxId);
+  assert(box, 'result box missing: '+boxId);
+  return Array.from(box.querySelectorAll('[data-result]')).filter(n => !n.hidden).length;
+}
+async function focusCheck(w, role, route, inputSel, resultBox, filterSel){
+  await nav(w, role, route);
+  const d = w.document;
+  const input = d.querySelector(inputSel);
+  assert(input, route+': input missing');
+  const firstResult = d.querySelector('#'+resultBox+' [data-result]');
+  assert(firstResult, route+': no results to filter');
+  const probe = (firstResult.dataset.search || '').split(' ').filter(Boolean).slice(0,2).join(' ');
+  input.focus();
+  input.value = probe || 'xyz-not-found';
+  input.dispatchEvent(new w.Event('input',{bubbles:true}));
+  await sleep(0);
+  assert(d.activeElement === input, route+': focus lost after typing');
+  assert(input.isConnected, route+': input node was replaced');
+  assert(firstResult.isConnected, route+': result node was replaced (flicker risk)');
+  const shown = visibleResults(d, resultBox);
+  const total = d.querySelectorAll('#'+resultBox+' [data-result]').length;
+  assert(shown < total, route+': search did not hide any result');
+  input.value = '';
+  input.dispatchEvent(new w.Event('input',{bubbles:true}));
+  await sleep(0);
+  assert(visibleResults(d, resultBox) === total, route+': clearing search did not restore results');
+  if(filterSel){
+    const sel = d.querySelector(filterSel);
+    assert(sel, route+': filter select missing');
+    const option = Array.from(sel.options).find(o => o.value && o.value !== 'all');
+    assert(option, route+': no non-all filter option');
+    sel.focus();
+    sel.value = option.value;
+    sel.dispatchEvent(new w.Event('change',{bubbles:true}));
+    await sleep(0);
+    assert(d.activeElement === sel, route+': select focus lost');
+    assert(sel.isConnected, route+': select node was replaced');
+    assert(visibleResults(d, resultBox) < total, route+': select filter did not hide results');
+    sel.value = 'all';
+    sel.dispatchEvent(new w.Event('change',{bubbles:true}));
+  }
+  return `${route}: focus retained, ${total} nodes stable`;
+}
+
+async function runQA(){
+  report = {started:new Date().toISOString(),finished:null,durationMs:0,checks:[],consoleErrors:[],
+    routesTested:0,viewportsTested:0};
+  statusEl.textContent = 'Đang chạy…';
+  write();
+  const t0 = Date.now();
+  try{
+    const {w,d:initialDoc} = await getApp();
+    hookConsole(w);
+    w.resetState();
+    const seed = JSON.stringify(w.getState());
+
+    // 1. Every route for every role.
+    for(const [role,routes] of Object.entries(ROUTES)){
+      for(const route of routes){
+        const d = await nav(w, role, route);
+        record(`route ${role}/${route}`, () => verifyScreen(d, role+'/'+route));
+        report.routesTested++;
+      }
+    }
+
+    // 2. Load volumes: 1/10/50/200 records and users.
+    for(const n of VOLUMES){
+      restore(w, seed);
+      const s = w.getState();
+      const crop = s.crops[0], pest = s.pests[0], journal = s.cropJournals[0];
+      s.crops = Array.from({length:n}, (_,i)=>({...crop,id:'qa_c'+i,name:crop.name+' '+(i+1)}));
+      s.pests = Array.from({length:n}, (_,i)=>({...pest,id:'qa_p'+i,name:pest.name+' '+(i+1)}));
+      s.cropJournals = Array.from({length:n}, (_,i)=>({...journal,id:'qa_j'+i,action:journal.action+' '+(i+1)}));
+      s.users = Array.from({length:n}, (_,i)=>({
+        id:'qa_u'+i, role:['guest','student','teacher','admin'][i%4],
+        name:'QA User '+(i+1), email:'qa'+i+'@example.edu.vn', avatar:'Q'
+      }));
+      s._allUsers = s.users;
+      s.activeSeasonIndex = 0;
+      w.render();
+      await sleep(10);
+      const cases = [
+        ['guest','library','library-results',n],
+        ['student','s-journal','journal-results',n],
+        ['student','s-diagnose','pest-library-results',n],
+        ['teacher','t-crops','t-crops-results',n],
+        ['admin','a-pests','a-pests-results',n],
+        ['admin','a-users',null,n]
+      ];
+      for(const [role,route,box,expected] of cases){
+        const d = await nav(w, role, route);
+        record(`load ${n} · ${role}/${route}`, ()=>{
+          verifyScreen(d, `load ${n} ${role}/${route}`);
+          if(box){
+            const actual = d.querySelectorAll('#'+box+' [data-result]').length;
+            assert(actual === expected, `expected ${expected} result nodes, got ${actual}`);
+          }else{
+            const rows = d.querySelectorAll('tbody tr').length;
+            assert(rows === expected, `expected ${expected} user rows, got ${rows}`);
+          }
+          return `${expected} records rendered`;
+        });
+        report.routesTested++;
+      }
+    }
+
+    // 3. Focus / no-repaint checks on seed data.
+    restore(w, seed);
+    const focusCases = [
+      ['guest','library','.filters input.input','library-results','.filters select.input'],
+      ['student','s-journal','.filters input.input','journal-results','.filters select.input'],
+      ['student','s-diagnose','.filters input.input','pest-library-results','.filters select.input'],
+      ['teacher','t-crops','.filters input.input','t-crops-results',null],
+      ['admin','a-pests','.filters input.input','a-pests-results',null]
+    ];
+    for(const [role,route,inputSel,box,filterSel] of focusCases){
+      try{
+        const detail = await focusCheck(w, role, route, inputSel, box, filterSel);
+        record(`focus ${role}/${route}`, ()=>detail);
+      }catch(e){
+        record(`focus ${role}/${route}`, ()=>{ throw e; });
+      }
+    }
+    // Global search uses the shell input.
+    await nav(w,'guest','library');
+    {
+      const d=w.document, input=d.getElementById('globalSearch');
+      assert(input,'global search missing');
+      input.focus();
+      input.value='lúa';
+      input.dispatchEvent(new w.Event('input',{bubbles:true}));
+      await sleep(0);
+      record('focus global search', ()=>{
+        assert(d.activeElement===input,'global search lost focus');
+        assert(input.isConnected,'global search node replaced');
+        assert(visibleResults(d,'library-results') < d.querySelectorAll('#library-results [data-result]').length,'global search did not filter');
+        return 'shell input retained; results filtered';
+      });
+      input.value=''; input.dispatchEvent(new w.Event('input',{bubbles:true}));
+    }
+
+    // 4. Overlay cleanup on route change.
+    restore(w, seed);
+    w.openModal('<div>QA modal</div>');
+    await nav(w,'guest','home');
+    record('modal closes on route change', ()=>{
+      const root=w.document.getElementById('modal-root');
+      assert(root && !root.innerHTML.trim(),'modal root not cleared');
+      assert(w.document.body.style.overflow==='','body scroll lock not released');
+      return 'modal root empty';
+    });
+    w.openNotifPanel();
+    await nav(w,'student','s-dashboard');
+    record('notification closes on route change', ()=>{
+      const p=w.document.getElementById('notif-panel');
+      assert(p && !p.classList.contains('open'),'notification panel still open');
+      return 'panel closed';
+    });
+
+    // 5. CRUD + core flows.
+    restore(w, seed);
+    await nav(w,'student','s-calendar');
+    {
+      const before=w.getState().seasons[0].phases.length;
+      w.openAddPhaseModal('2026-03-10');
+      w.document.getElementById('phName').value='QA kiểm tra giai đoạn';
+      w.document.getElementById('phProg').value='25';
+      w.savePhase();
+      record('CRUD thêm giai đoạn', ()=>{
+        assert(w.getState().seasons[0].phases.length===before+1,'phase not added');
+        return `${before} → ${before+1}`;
+      });
+    }
+    await nav(w,'student','s-journal');
+    {
+      const before=w.getState().cropJournals.length;
+      w.openJournalModal();
+      w.document.getElementById('jStage').value='QA giai đoạn';
+      w.document.getElementById('jAction').value='QA kiểm tra công việc';
+      w.saveJournal('');
+      record('CRUD thêm nhật ký', ()=>{
+        assert(w.getState().cropJournals.length===before+1,'journal not added');
+        return `${before} → ${before+1}`;
+      });
+    }
+    await nav(w,'student','s-diagnose');
+    {
+      const pest=w.getState().pests.find(p=>p.name.includes('Sâu cuốn lá')) || w.getState().pests[0];
+      const d=w.document;
+      d.getElementById('diagCropSel').value=pest.cropId;
+      d.getElementById('diagSymptoms').value='Lá quăn dọc gân, có sâu non trong lá';
+      w.runDiagnose();
+      await sleep(20);
+      record('chẩn đoán triệu chứng', ()=>{
+        const text=d.getElementById('app').textContent;
+        assert(text.includes(pest.name),'diagnosis result not shown: '+pest.name);
+        return pest.name;
+      });
+    }
+    await nav(w,'student','s-exercises');
+    {
+      const s=w.getState(), ex=s.exercises[0];
+      w.openExercise(ex.id);
+      const qs=s.exerciseQuestions.filter(q=>q.ex===ex.id);
+      const answers={}; qs.forEach(q=>answers[q.id]=q.answer);
+      s._answers=answers;
+      w.submitExercise(ex.id);
+      record('nộp bài + lời giải', ()=>{
+        const res=w.document.getElementById('exResult');
+        assert(res && res.textContent.includes(qs.length+'/'+qs.length),'full-score result missing');
+        assert(w.document.querySelectorAll('.q-explain').length>=qs.length,'explanations missing');
+        const mine=w.getState().submissions.find(x=>x.exerciseId===ex.id);
+        assert(mine && mine.score===10,'submission score not saved');
+        return `${qs.length}/${qs.length}, score 10`;
+      });
+    }
+    await nav(w,'teacher','t-grading');
+    {
+      const sub=w.getState().submissions.find(x=>x.status==='Chờ chấm') || w.getState().submissions[0];
+      w.openGradeModal(sub.id);
+      w.document.getElementById('gScore').value='9';
+      w.document.getElementById('gFb').value='QA phản hồi giảng viên';
+      w.saveGrade(sub.id);
+      record('giảng viên chấm bài', ()=>{
+        const saved=w.getState().submissions.find(x=>x.id===sub.id);
+        assert(saved.score===9 && saved.feedback==='QA phản hồi giảng viên','grade not saved');
+        return `${sub.id} = 9`;
+      });
+    }
+
+    // 6. Viewport sweep.
+    restore(w, seed);
+    const frame = document.getElementById('frame');
+    for(const vp of VIEWPORTS){
+      frame.style.width=vp.w+'px'; frame.style.height=vp.h+'px';
+      await sleep(60);
+      for(const [role,route] of Object.entries({guest:'home',student:'s-dashboard',teacher:'t-dashboard',admin:'a-dashboard'})){
+        const d=await nav(w,role,route);
+        record(`viewport ${vp.label} ${vp.w}px · ${role}`, ()=>{
+          verifyScreen(d, vp.label+' '+role);
+          const bodyWidth=d.body.scrollWidth || d.documentElement.scrollWidth;
+          assert(bodyWidth <= vp.w+60, `horizontal overflow ${bodyWidth} > ${vp.w+60}`);
+          return `${vp.w}×${vp.h}, body ${bodyWidth}px`;
+        });
+        report.viewportsTested++;
+      }
+    }
+    frame.style.width='1440px'; frame.style.height='900px';
+    record('iframe app console', ()=>{
+      const errors=(w.__qaConsoleErrors||[]).slice();
+      report.consoleErrors=errors;
+      assert(errors.length===0, errors.join(' | '));
+      return 'no console errors';
+    });
+  }catch(e){
+    record('QA runner', ()=>{ throw e; });
+  }finally{
+    report.finished=new Date().toISOString();
+    report.durationMs=Date.now()-t0;
+    window.QA_REPORT=report;
+    statusEl.textContent=`Xong: ${report.checks.filter(c=>c.ok).length}/${report.checks.length} đạt`;
+    write();
+  }
+  return report;
+}
+window.runQA=runQA;
+document.getElementById('run').addEventListener('click',()=>{ runQA(); });
+document.getElementById('open').addEventListener('click',()=>{ window.open('index.html','_blank'); });
+</script>
+</body>
+</html>

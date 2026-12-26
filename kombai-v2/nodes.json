@@ -1,0 +1,57 @@
+[
+    {
+        "key":  "08-teacher-overview",
+        "id":  "var_1edc42a0152d",
+        "label":  "08 · Giảng viên — Tổng quan lớp CSE122",
+        "width":  1440,
+        "content_height":  1000,
+        "body":  "C:\\Users\\ducan\\OneDrive\\Documents\\Default Project\\agriacademy-figma\\kombai-v2\\nodes\\08-teacher-overview.html",
+        "screenshot":  "C:\\Users\\ducan\\OneDrive\\Documents\\Default Project\\agriacademy-figma\\kombai-v2\\screenshots\\08-teacher-overview.jpg",
+        "preview":  "http://127.0.0.1:18947/api/workspaces/ws_2744cb475d739722/canvas/.kombai/canvas/agriacademy-student.canvas/nodes/var_1edc42a0152d/preview?viewport=desktop",
+        "preview_width":  1280
+    },
+    {
+        "key":  "09-teacher-review",
+        "id":  "var_4dab7637bf98",
+        "label":  "09 · Giảng viên — Duyệt nhật ký \u0026amp; chấm bài",
+        "width":  1440,
+        "content_height":  1000,
+        "body":  "C:\\Users\\ducan\\OneDrive\\Documents\\Default Project\\agriacademy-figma\\kombai-v2\\nodes\\09-teacher-review.html",
+        "screenshot":  "C:\\Users\\ducan\\OneDrive\\Documents\\Default Project\\agriacademy-figma\\kombai-v2\\screenshots\\09-teacher-review.jpg",
+        "preview":  "http://127.0.0.1:18947/api/workspaces/ws_2744cb475d739722/canvas/.kombai/canvas/agriacademy-student.canvas/nodes/var_4dab7637bf98/preview?viewport=desktop",
+        "preview_width":  1280
+    },
+    {
+        "key":  "10-admin-content",
+        "id":  "var_cdc079ab1d6b",
+        "label":  "10 · Quản trị — Nội dung \u0026amp; người dùng",
+        "width":  1440,
+        "content_height":  1000,
+        "body":  "C:\\Users\\ducan\\OneDrive\\Documents\\Default Project\\agriacademy-figma\\kombai-v2\\nodes\\10-admin-content.html",
+        "screenshot":  "C:\\Users\\ducan\\OneDrive\\Documents\\Default Project\\agriacademy-figma\\kombai-v2\\screenshots\\10-admin-content.jpg",
+        "preview":  "http://127.0.0.1:18947/api/workspaces/ws_2744cb475d739722/canvas/.kombai/canvas/agriacademy-student.canvas/nodes/var_cdc079ab1d6b/preview?viewport=desktop",
+        "preview_width":  1280
+    },
+    {
+        "key":  "11-visitor-public",
+        "id":  "var_6b4dfbe8a6b3",
+        "label":  "11 · Khách — Trang công khai khoá học",
+        "width":  1440,
+        "content_height":  1000,
+        "body":  "C:\\Users\\ducan\\OneDrive\\Documents\\Default Project\\agriacademy-figma\\kombai-v2\\nodes\\11-visitor-public.html",
+        "screenshot":  "C:\\Users\\ducan\\OneDrive\\Documents\\Default Project\\agriacademy-figma\\kombai-v2\\screenshots\\11-visitor-public.jpg",
+        "preview":  "http://127.0.0.1:18947/api/workspaces/ws_2744cb475d739722/canvas/.kombai/canvas/agriacademy-student.canvas/nodes/var_6b4dfbe8a6b3/preview?viewport=desktop",
+        "preview_width":  1280
+    },
+    {
+        "key":  "12-visitor-library",
+        "id":  "var_c544657fbc92",
+        "label":  "12 · Khách — Thư viện cây trồng \u0026amp; sâu bệnh",
+        "width":  1440,
+        "content_height":  1000,
+        "body":  "C:\\Users\\ducan\\OneDrive\\Documents\\Default Project\\agriacademy-figma\\kombai-v2\\nodes\\12-visitor-library.html",
+        "screenshot":  "C:\\Users\\ducan\\OneDrive\\Documents\\Default Project\\agriacademy-figma\\kombai-v2\\screenshots\\12-visitor-library.jpg",
+        "preview":  "http://127.0.0.1:18947/api/workspaces/ws_2744cb475d739722/canvas/.kombai/canvas/agriacademy-student.canvas/nodes/var_c544657fbc92/preview?viewport=desktop",
+        "preview_width":  1280
+    }
+]

@@ -1,0 +1,17 @@
+file '01-home.png'
+duration 6
+file '02-library.png'
+duration 6
+file '03-calendar.png'
+duration 6
+file '04-journal.png'
+duration 6
+file '05-diagnose.png'
+duration 6
+file '06-exercises.png'
+duration 6
+file '07-teacher.png'
+duration 6
+file '08-admin.png'
+duration 6
+file '08-admin.png'

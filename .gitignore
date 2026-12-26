@@ -1,0 +1,8 @@
+# Bản sao lưu cục bộ, không đưa vào kho
+app.js.bak
+*.bak
+
+# Hệ điều hành / trình soạn thảo
+.DS_Store
+Thumbs.db
+desktop.ini
