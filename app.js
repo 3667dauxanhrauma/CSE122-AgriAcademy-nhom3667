@@ -1,23 +1,24 @@
 // AgriAcademy Interactive Prototype
 // Roles: guest, student, teacher, admin
-const STORE_KEY = 'agriacademy_v1';
+const STORE_KEY = 'agriacademy_v2';
 const todayISO = () => new Date().toISOString().slice(0,10);
 
 const seed = {
   users: [
-    {id:'u1', role:'student', name:'Lưu Hồng Đức', email:'duc.lh@sv.edu.vn', class:'67ANM1', avatar:'D'},
-    {id:'u2', role:'student', name:'Nguyễn Đình Sang', email:'sang.nd@sv.edu.vn', class:'67ANM1', avatar:'S'},
-    {id:'u3', role:'student', name:'Trần Huy Đức An', email:'an.thd@sv.edu.vn', class:'67ANM1', avatar:'A'},
-    {id:'u4', role:'teacher', name:'ThS. Phạm Thu Hằng', email:'hang.pt@agri.edu.vn', dept:'Khoa Trồng trọt', avatar:'H'},
-    {id:'u5', role:'admin', name:'Quản trị hệ thống', email:'admin@agriacademy.vn', dept:'TT CNTT', avatar:'Q'},
+    {id:'u1', role:'student', name:'Lưu Hồng Đức', email:'duc.lh@sv.edu.vn', class:'67ANM1', avatar:'D', status:'active', password:'123456'},
+    {id:'u2', role:'student', name:'Nguyễn Đình Sang', email:'sang.nd@sv.edu.vn', class:'67ANM1', avatar:'S', status:'active', password:'123456'},
+    {id:'u3', role:'student', name:'Trần Huy Đức An', email:'an.thd@sv.edu.vn', class:'67ANM1', avatar:'A', status:'active', password:'123456'},
+    {id:'u4', role:'teacher', name:'ThS. Phạm Thu Hằng', email:'hang.pt@agri.edu.vn', dept:'Khoa Trồng trọt', avatar:'H', status:'active', password:'123456'},
+    {id:'u5', role:'admin', name:'Quản trị hệ thống', email:'admin@agriacademy.vn', dept:'TT CNTT', avatar:'Q', status:'active', password:'123456'},
+    {id:'u6', role:'student', name:'Phạm Minh Tuấn', email:'tuan.pm@sv.edu.vn', class:'67ANM2', avatar:'T', status:'locked', password:'123456'},
   ],
   crops: [
-    {id:'c1', name:'Lúa nước', latin:'Oryza sativa', region:'Đồng bằng sông Hồng', season:'Vụ Xuân', duration:'120-135 ngày', water:'Cao', difficulty:'Trung bình', image:'https://images.unsplash.com/photo-1530507629858-e4977d30e9e0?w=1200&q=80&auto=format&fit=crop', tags:['Lương thực','Thủy canh'], careSteps:['Làm đất & ngâm ủ giống','Gieo mạ','Cấy','Đẻ nhánh & làm cỏ','Làm đòng - trỗ bông','Thu hoạch'], note:'Cây lương thực chủ lực, cần quản lý nước theo từng giai đoạn và theo dõi sâu cuốn lá, rầy nâu.'},
-    {id:'c2', name:'Cà chua', latin:'Solanum lycopersicum', region:'Lâm Đồng / Ngoại thành', season:'Đông Xuân', duration:'90-120 ngày', water:'Trung bình', difficulty:'Trung bình', image:'https://images.unsplash.com/photo-1592841200221-a6898f307baa?w=1200&q=80&auto=format&fit=crop', tags:['Rau ăn quả','Nhà lưới'], careSteps:['Ươm giống','Trồng & bắc giàn','Tỉa cành - buộc dây','Ra hoa đậu quả','Thu hoạch'], note:'Nhạy cảm với bệnh héo xanh, sương mai; cần tỉa cành và thoát nước tốt.'},
-    {id:'c3', name:'Ngô (Bắp)', latin:'Zea mays', region:'Tây Nguyên', season:'Hè Thu', duration:'95-110 ngày', water:'Trung bình', difficulty:'Dễ', image:'https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=1200&q=80&auto=format&fit=crop', tags:['Cây hàng năm','Ngũ cốc'], careSteps:['Làm đất & gieo hạt','Chăm sóc cây con','Bón thúc & vun xới','Trỗ cờ - phun râu','Thu hoạch'], note:'Cần đất tơi xốp, đủ ánh sáng; theo dõi sâu keo mùa thu giai đoạn lá.'},
-    {id:'c4', name:'Sầu riêng', latin:'Durio zibethinus', region:'Tây Nguyên / Miền Tây', season:'Vụ nghịch', duration:'5-7 năm cho trái', water:'Trung bình', difficulty:'Khó', image:'https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=1200&q=80&auto=format&fit=crop', tags:['Cây ăn quả','Lâu năm'], careSteps:['Chọn giống & trồng','Tạo tán','Nuôi bông','Bao trái & chăm sóc','Thu hoạch'], note:'Giá trị kinh tế cao, cần quản lý bộ rễ, thoát nước và phòng nấm Phytophthora.'},
-    {id:'c5', name:'Rau xà lách', latin:'Lactuca sativa', region:'Đà Lạt / Đồng bằng', season:'Quanh năm', duration:'45-55 ngày', water:'Trung bình', difficulty:'Dễ', image:'https://images.unsplash.com/photo-1622206151226-18ca2c9ab4a1?w=1200&q=80&auto=format&fit=crop', tags:['Rau ăn lá','Thủy canh'], careSteps:['Ươm hạt','Trồng','Chăm sóc dinh dưỡng','Thu hoạch'], note:'Chu kỳ ngắn, phù hợp mô hình thủy canh/nhà màng; cần kiểm soát sâu ăn lá.'},
-    {id:'c6', name:'Cà phê Robusta', latin:'Coffea canephora', region:'Tây Nguyên', season:'Vụ chính', duration:'3 năm cho trái', water:'Trung bình', difficulty:'Trung bình', image:'https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=1200&q=80&auto=format&fit=crop', tags:['Cây công nghiệp','Lâu năm'], careSteps:['Trồng & che bóng','Tỉa cành tạo tán','Quản lý nước/tưới','Thu hoạch & sơ chế'], note:'Cần phân bón cân đối, tưới đúng kỳ; theo dõi rệp sáp và nấm gỉ sắt.'},
+    {id:'c1', name:'Lúa nước', latin:'Oryza sativa', region:'Đồng bằng sông Hồng', season:'Vụ Xuân', duration:'120-135 ngày', water:'Cao', difficulty:'Trung bình', status:'approved', rejectReason:'', image:'https://images.unsplash.com/photo-1530507629858-e4977d30e9e0?w=1200&q=80&auto=format&fit=crop', tags:['Lương thực','Thủy canh'], careSteps:['Làm đất & ngâm ủ giống','Gieo mạ','Cấy','Đẻ nhánh & làm cỏ','Làm đòng - trỗ bông','Thu hoạch'], note:'Cây lương thực chủ lực, cần quản lý nước theo từng giai đoạn và theo dõi sâu cuốn lá, rầy nâu.'},
+    {id:'c2', name:'Cà chua', latin:'Solanum lycopersicum', region:'Lâm Đồng / Ngoại thành', season:'Đông Xuân', duration:'90-120 ngày', water:'Trung bình', difficulty:'Trung bình', status:'approved', rejectReason:'', image:'https://images.unsplash.com/photo-1592841200221-a6898f307baa?w=1200&q=80&auto=format&fit=crop', tags:['Rau ăn quả','Nhà lưới'], careSteps:['Ươm giống','Trồng & bắc giàn','Tỉa cành - buộc dây','Ra hoa đậu quả','Thu hoạch'], note:'Nhạy cảm với bệnh héo xanh, sương mai; cần tỉa cành và thoát nước tốt.'},
+    {id:'c3', name:'Ngô (Bắp)', latin:'Zea mays', region:'Tây Nguyên', season:'Hè Thu', duration:'95-110 ngày', water:'Trung bình', difficulty:'Dễ', status:'approved', rejectReason:'', image:'https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=1200&q=80&auto=format&fit=crop', tags:['Cây hàng năm','Ngũ cốc'], careSteps:['Làm đất & gieo hạt','Chăm sóc cây con','Bón thúc & vun xới','Trỗ cờ - phun râu','Thu hoạch'], note:'Cần đất tơi xốp, đủ ánh sáng; theo dõi sâu keo mùa thu giai đoạn lá.'},
+    {id:'c4', name:'Sầu riêng', latin:'Durio zibethinus', region:'Tây Nguyên / Miền Tây', season:'Vụ nghịch', duration:'5-7 năm cho trái', water:'Trung bình', difficulty:'Khó', status:'pending', rejectReason:'', image:'https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=1200&q=80&auto=format&fit=crop', tags:['Cây ăn quả','Lâu năm'], careSteps:['Chọn giống & trồng','Tạo tán','Nuôi bông','Bao trái & chăm sóc','Thu hoạch'], note:'Giá trị kinh tế cao, cần quản lý bộ rễ, thoát nước và phòng nấm Phytophthora.'},
+    {id:'c5', name:'Rau xà lách', latin:'Lactuca sativa', region:'Đà Lạt / Đồng bằng', season:'Quanh năm', duration:'45-55 ngày', water:'Trung bình', difficulty:'Dễ', status:'approved', rejectReason:'', image:'https://images.unsplash.com/photo-1622206151226-18ca2c9ab4a1?w=1200&q=80&auto=format&fit=crop', tags:['Rau ăn lá','Thủy canh'], careSteps:['Ươm hạt','Trồng','Chăm sóc dinh dưỡng','Thu hoạch'], note:'Chu kỳ ngắn, phù hợp mô hình thủy canh/nhà màng; cần kiểm soát sâu ăn lá.'},
+    {id:'c6', name:'Cà phê Robusta', latin:'Coffea canephora', region:'Tây Nguyên', season:'Vụ chính', duration:'3 năm cho trái', water:'Trung bình', difficulty:'Trung bình', status:'rejected', rejectReason:'Thiếu quy trình chăm sóc chi tiết theo giai đoạn ra hoa/kết trái.', image:'https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=1200&q=80&auto=format&fit=crop', tags:['Cây công nghiệp','Lâu năm'], careSteps:['Trồng & che bóng','Tỉa cành tạo tán','Quản lý nước/tưới','Thu hoạch & sơ chế'], note:'Cần phân bón cân đối, tưới đúng kỳ; theo dõi rệp sáp và nấm gỉ sắt.'},
   ],
   seasons: [
     {id:'s1', cropId:'c1', crop:'Lúa nước', region:'Đồng bằng sông Hồng', start:'2026-01-15', owner:'u1', phases:[
@@ -43,11 +44,11 @@ const seed = {
     {id:'j4', seasonId:'s2', crop:'Cà chua', date:'2026-02-25', stage:'Trồng & bắc giàn', action:'Trồng cây con, bắc cọc tre', note:'Mật độ 25.000 cây/ha, phủ màng giữ ẩm.', issue:'Không', photo:'https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?w=900&q=80&auto=format&fit=crop', author:'Lưu Hồng Đức'},
   ],
   pests: [
-    {id:'pe1', name:'Sâu cuốn lá lúa', cropId:'c1', crop:'Lúa nước', harmLevel:'Cao', symptoms:['lá quăn dọc gân','lá có vệt trắng','sâu non trong lá cuốn','lá bị khô mép'], signs:'Lá non bị cuốn lại thành ống, bên trong có sâu non màu xanh nhạt.', remedy:'Giữ ruộng sạch cỏ, bảo tồn thiên địch; phun thuốc khi mật độ vượt ngưỡng (20% lá bị hại). Không phun sớm khi lúa còn nhỏ.', prevention:'Gieo sạ tập trung, bón N cân đối, không bón thừa đạm.', image:'https://images.unsplash.com/photo-1416339306562-f3d12fefd36f?w=900&q=80&auto=format&fit=crop'},
-    {id:'pe2', name:'Rầy nâu', cropId:'c1', crop:'Lúa nước', harmLevel:'Rất cao', symptoms:['lá vàng úa','cháy rầy từng đám','cây héo khô','rầy tập trung gốc lúa'], signs:'Rầy hút nhựa ở gốc làm lúa vàng, khô từng đám (cháy rầy).', remedy:'Vét rầy kết hợp nước, dùng giống kháng rầy, phun thuốc đặc hiệu khi mật độ cao; không phun tràn lan.', prevention:'Không gieo sạ dày, bón N hợp lý, thăm đồng thường xuyên.', image:'https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=900&q=80&auto=format&fit=crop'},
-    {id:'pe3', name:'Bệnh héo xanh vi khuẩn', cropId:'c2', crop:'Cà chua', harmLevel:'Cao', symptoms:['héo cả cây nhanh','lá xanh nhưng héo','thân cắt ra có nhựa trắng','ruột thân nâu'], signs:'Cây héo rũ nhanh vào trưa nắng dù đất đủ ẩm; cắt thân thấy dịch nhầy.', remedy:'Nhổ bỏ cây bệnh, xử lý đất bằng vôi; luân canh với cây họ khác; dùng giống kháng.', prevention:'Trồng trên luống cao, thoát nước tốt, không tưới úng.', image:'https://images.unsplash.com/photo-1591857177580-dc82b9ac4e1e?w=900&q=80&auto=format&fit=crop'},
-    {id:'pe4', name:'Sâu keo mùa thu', cropId:'c3', crop:'Ngô (Bắp)', harmLevel:'Cao', symptoms:['lá bị thủng','đục nón lá','phân sâu dạng mùn','lá non rách vụn'], signs:'Sâu ăn phá nón lá, để lại phân giống mùn cưa; lá bị thủng hàng loạt.', remedy:'Thăm đồng sớm (giai đoạn 3-5 lá), bắt sâu thủ công; phun sinh học/hoá học khi vượt ngưỡng.', prevention:'Gieo tập trung, vệ sinh tàn dư, bảo tồn ong ký sinh.', image:'https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=900&q=80&auto=format&fit=crop'},
-    {id:'pe5', name:'Bệnh đốm lá', cropId:'c2', crop:'Cà chua', harmLevel:'Trung bình', symptoms:['đốm nâu trên lá','lá vàng rụng','đốm có viền đậm','lan từ lá dưới lên'], signs:'Đốm tròn nâu có vòng đồng tâm trên lá già, sau lan lên lá trên.', remedy:'Tỉa lá bệnh, tăng thông thoáng; phun thuốc gốc đồng/mancozeb theo khuyến cáo.', prevention:'Không tưới phun lên lá, luân canh, dùng giống sạch bệnh.', image:'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=900&q=80&auto=format&fit=crop'},
+    {id:'pe1', name:'Sâu cuốn lá lúa', cropId:'c1', crop:'Lúa nước', harmLevel:'Cao', status:'approved', rejectReason:'', symptoms:['lá quăn dọc gân','lá có vệt trắng','sâu non trong lá cuốn','lá bị khô mép'], signs:'Lá non bị cuốn lại thành ống, bên trong có sâu non màu xanh nhạt.', remedy:'Giữ ruộng sạch cỏ, bảo tồn thiên địch; phun thuốc khi mật độ vượt ngưỡng (20% lá bị hại). Không phun sớm khi lúa còn nhỏ.', prevention:'Gieo sạ tập trung, bón N cân đối, không bón thừa đạm.', image:'https://images.unsplash.com/photo-1416339306562-f3d12fefd36f?w=900&q=80&auto=format&fit=crop'},
+    {id:'pe2', name:'Rầy nâu', cropId:'c1', crop:'Lúa nước', harmLevel:'Rất cao', status:'approved', rejectReason:'', symptoms:['lá vàng úa','cháy rầy từng đám','cây héo khô','rầy tập trung gốc lúa'], signs:'Rầy hút nhựa ở gốc làm lúa vàng, khô từng đám (cháy rầy).', remedy:'Vét rầy kết hợp nước, dùng giống kháng rầy, phun thuốc đặc hiệu khi mật độ cao; không phun tràn lan.', prevention:'Không gieo sạ dày, bón N hợp lý, thăm đồng thường xuyên.', image:'https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=900&q=80&auto=format&fit=crop'},
+    {id:'pe3', name:'Bệnh héo xanh vi khuẩn', cropId:'c2', crop:'Cà chua', harmLevel:'Cao', status:'approved', rejectReason:'', symptoms:['héo cả cây nhanh','lá xanh nhưng héo','thân cắt ra có nhựa trắng','ruột thân nâu'], signs:'Cây héo rũ nhanh vào trưa nắng dù đất đủ ẩm; cắt thân thấy dịch nhầy.', remedy:'Nhổ bỏ cây bệnh, xử lý đất bằng vôi; luân canh với cây họ khác; dùng giống kháng.', prevention:'Trồng trên luống cao, thoát nước tốt, không tưới úng.', image:'https://images.unsplash.com/photo-1591857177580-dc82b9ac4e1e?w=900&q=80&auto=format&fit=crop'},
+    {id:'pe4', name:'Sâu keo mùa thu', cropId:'c3', crop:'Ngô (Bắp)', harmLevel:'Cao', status:'pending', rejectReason:'', symptoms:['lá bị thủng','đục nón lá','phân sâu dạng mùn','lá non rách vụn'], signs:'Sâu ăn phá nón lá, để lại phân giống mùn cưa; lá bị thủng hàng loạt.', remedy:'Thăm đồng sớm (giai đoạn 3-5 lá), bắt sâu thủ công; phun sinh học/hoá học khi vượt ngưỡng.', prevention:'Gieo tập trung, vệ sinh tàn dư, bảo tồn ong ký sinh.', image:'https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=900&q=80&auto=format&fit=crop'},
+    {id:'pe5', name:'Bệnh đốm lá', cropId:'c2', crop:'Cà chua', harmLevel:'Trung bình', status:'rejected', rejectReason:'Cần bổ sung ảnh thực địa và nguồn khuyến cáo BVTV địa phương.', symptoms:['đốm nâu trên lá','lá vàng rụng','đốm có viền đậm','lan từ lá dưới lên'], signs:'Đốm tròn nâu có vòng đồng tâm trên lá già, sau lan lên lá trên.', remedy:'Tỉa lá bệnh, tăng thông thoáng; phun thuốc gốc đồng/mancozeb theo khuyến cáo.', prevention:'Không tưới phun lên lá, luân canh, dùng giống sạch bệnh.', image:'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=900&q=80&auto=format&fit=crop'},
   ],
   lessons: [
     {id:'l1', title:'Tổng quan về cây lúa và vụ mùa', crop:'Lúa nước', type:'Bài giảng', duration:'45 phút', status:'Đã xuất bản', updated:'2026-03-10', views:128, author:'ThS. Phạm Thu Hằng'},
@@ -85,19 +86,72 @@ const seed = {
   settings: { schoolYear:'2025-2026', semester:'HK2', allowRegister:true, aiAssist:true },
 };
 
+function normalizeState(s){
+  const d = structuredClone(seed);
+  if(!s || typeof s !== 'object') return d;
+  const merged = Object.assign(d, s);
+  merged.users = (merged.users && merged.users.length ? merged.users : d.users).map(u=>({
+    status:'active', password:'123456', avatar:(u.name||'U').trim().charAt(0).toUpperCase() || 'U', ...u,
+    email:(u.email||'').toLowerCase(),
+  }));
+  merged.crops = (merged.crops && merged.crops.length ? merged.crops : d.crops).map(c=>({status:'approved', rejectReason:'', tags:c.tags||['Cây trồng'], careSteps:c.careSteps||[], ...c}));
+  merged.pests = (merged.pests && merged.pests.length ? merged.pests : d.pests).map(p=>({status:'approved', rejectReason:'', symptoms:p.symptoms||[], ...p}));
+  merged.pestReports = (merged.pestReports || d.pestReports).map(p=>({status: p.status || 'pending', ...p}));
+  merged.settings = Object.assign({}, d.settings, merged.settings||{});
+  if(!merged.session) merged.session = null;
+  if(Array.isArray(merged._allUsers) && merged._allUsers.length){
+    merged._allUsers.forEach(u=>{
+      const nu = {status:'active', password:'123456', avatar:(u.name||'U').trim().charAt(0).toUpperCase()||'U', ...u, email:(u.email||'').toLowerCase()};
+      if(!merged.users.find(x=>x.id===nu.id || (x.email && x.email===nu.email))) merged.users.push(nu);
+    });
+    delete merged._allUsers;
+  }
+  return merged;
+}
 function loadState(){
-  try { const s = JSON.parse(localStorage.getItem(STORE_KEY)); if (s && s.crops) return s; } catch(e){}
-  return structuredClone(seed);
+  try {
+    const raw = JSON.parse(localStorage.getItem(STORE_KEY));
+    if (raw && typeof raw === 'object') return normalizeState(raw);
+  } catch(e){}
+  try {
+    const old = JSON.parse(localStorage.getItem('agriacademy_v1'));
+    if(old && old.crops) { const m=normalizeState(old); localStorage.setItem(STORE_KEY, JSON.stringify(m)); return m; }
+  } catch(e){}
+  return normalizeState(structuredClone(seed));
 }
 let state = loadState();
 function saveState(){ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
-function resetState(){ state = structuredClone(seed); saveState(); render(); }
+function resetState(){ state = normalizeState(structuredClone(seed)); saveState(); render(); toast('Đã đặt lại dữ liệu mẫu.'); }
 
+function currentUser(){
+  if(state.session && state.session.userId){
+    const u = state.users.find(x=>x.id===state.session.userId);
+    if(u && u.status !== 'locked') return u;
+  }
+  return {id:'guest', role:'guest', name:'Khách tham quan', email:'', avatar:'K', status:'active'};
+}
+function isAuthed(){ return !!(state.session && state.session.userId) && !!state.users.find(x=>x.id===state.session.userId && x.status!=='locked'); }
+function requireRole(role){ return isAuthed() && currentUser().role === role; }
+function logout(){ state.session=null; state.role='guest'; saveState(); toast('Đã đăng xuất.'); setRoute('login'); }
+window.logout = logout;
+
+function loginWithPassword(email, password){
+  const e=(email||'').trim().toLowerCase();
+  const p=(password||'').trim();
+  const u = state.users.find(x=>(x.email||'').toLowerCase()===e);
+  if(!u || String(u.password||'') !== p) return {ok:false, msg:'Email hoặc mật khẩu không đúng.'};
+  if(u.status === 'locked') return {ok:false, msg:'Tài khoản đã bị khóa. Vui lòng liên hệ quản trị viên.'};
+  state.session = {userId:u.id, at: new Date().toISOString()};
+  state.role = u.role;
+  saveState();
+  return {ok:true, user:u};
+}
 const ROUTES = {
   guest: [
     {id:'home', label:'Trang chủ', icon:'home'},
     {id:'library', label:'Thư viện cây trồng', icon:'leaf'},
     {id:'guide', label:'Hướng dẫn lịch mùa vụ', icon:'calendar'},
+    {id:'login', label:'Đăng nhập', icon:'users'},
   ],
   student: [
     {id:'s-dashboard', label:'Bảng điều khiển', icon:'home'},
@@ -123,6 +177,7 @@ const ROUTES = {
 
 const ROLE_LABEL = {guest:'Khách', student:'Sinh viên', teacher:'Giảng viên', admin:'Quản trị viên'};
 const ROLE_DEFAULT = {guest:'home', student:'s-dashboard', teacher:'t-dashboard', admin:'a-dashboard'};
+const ROUTE_ROLE = {home:'guest',library:'guest',guide:'guest',login:'guest','403':'guest','404':'guest','s-dashboard':'student','s-calendar':'student','s-journal':'student','s-diagnose':'student','s-exercises':'student','t-dashboard':'teacher','t-crops':'teacher','t-lessons':'teacher','t-grading':'teacher','t-reports':'teacher','a-dashboard':'admin','a-users':'admin','a-pests':'admin','a-config':'admin'};
 function uid(p='id'){ return p + '_' + Math.random().toString(36).slice(2,9); }
 function fmtDate(iso){ if(!iso) return ''; const d=new Date(iso+'T00:00:00'); return d.toLocaleDateString('vi-VN'); }
 function monthName(d){ return 'Tháng ' + (d.getMonth()+1) + '/' + d.getFullYear(); }
@@ -184,10 +239,15 @@ function pestListItemHTML(p){
   </div>`;
 }
 function cropRowHTML(c){
-  return `<tr data-result data-search="${searchBlob([c.name,c.latin,c.region,c.season,...c.tags,c.note])}">
-    <td><div style="display:flex;align-items:center;gap:12px"><img src="${esc(c.image)}" style="width:46px;height:46px;border-radius:12px;object-fit:cover"/><div><div class="table-title">${esc(c.name)}</div><div class="table-sub">${esc(c.latin)}</div></div></div></td>
-    <td>${esc(c.region)}</td><td><span class="pill green">${esc(c.season)}</span></td><td>${esc(c.duration)}</td><td>${esc(c.difficulty)}</td><td>${esc(c.water)}</td>
-    <td><div style="display:flex;gap:6px"><button class="btn btn-secondary btn-sm" onclick="openCropModal('${c.id}')">Sửa</button><button class="btn btn-ghost btn-sm" style="color:#c75f50" onclick="deleteCrop('${c.id}')">Xóa</button></div></td>
+  return `<tr data-result data-search="${searchBlob([c.name,c.latin,c.region,c.season,...(c.tags||[]),c.note,c.status,c.rejectReason])}">
+    <td><div style="display:flex;align-items:center;gap:12px"><img src="${esc(c.image)}" style="width:46px;height:46px;border-radius:12px;object-fit:cover"/><div><div class="table-title">${esc(c.name)}</div><div class="table-sub">${esc(c.latin||'')}</div></div></div></td>
+    <td>${esc(c.region)}</td><td><span class="pill green">${esc(c.season)}</span></td><td>${esc(c.duration||'-')}</td><td>${statusPill(c.status||'approved')}</td><td>${esc(c.water||'-')}</td>
+    <td><div style="display:flex;gap:6px;flex-wrap:wrap">
+      ${(c.status||'approved')!=='approved'?`<button class="btn btn-primary btn-sm" onclick="approveCrop('${c.id}')">Duyệt</button>`:''}
+      ${(c.status||'approved')!=='rejected'?`<button class="btn btn-secondary btn-sm" onclick="rejectCrop('${c.id}')">Từ chối</button>`:''}
+      <button class="btn btn-secondary btn-sm" onclick="openCropModal('${c.id}')">Sửa</button>
+      <button class="btn btn-ghost btn-sm" style="color:#c75f50" onclick="deleteCrop('${c.id}')">Xóa</button>
+    </div></td>
   </tr>`;
 }
 function pestRowHTML(p){
@@ -204,9 +264,17 @@ function toast(msg, type='ok'){
   const el=document.createElement('div'); el.className='toast '+type; el.textContent=msg; box.appendChild(el);
   setTimeout(()=>{ el.style.opacity='0'; el.style.transform='translateY(8px)'; setTimeout(()=>el.remove(),250); }, 2200);
 }
-function getRoute(){ const h=location.hash.replace('#/',''); return h || ROLE_DEFAULT[state.role||'guest']; }
+function getRoute(){
+  const raw = location.hash.replace('#/','').replace(/^\/+/, '');
+  const path = raw.split('?')[0];
+  return path || ROLE_DEFAULT[state.role||'guest'];
+}
+function getRouteQuery(){
+  const raw = location.hash.replace('#/','');
+  const q = raw.split('?')[1] || '';
+  return Object.fromEntries(new URLSearchParams(q).entries());
+}
 function setRoute(r){ location.hash = '#/' + r; }
-function currentUser(){ return state.users.find(u=>u.role===state.role) || state.users[0]; }
 
 window.addEventListener('hashchange', render);
 
@@ -298,6 +366,7 @@ function shell(content, pageTitle, breadcrumb){
               <div class="user-role">${ROLE_LABEL[role]}</div>
             </div>
             <div class="avatar" title="${esc(user.name)}">${esc(user.avatar||'U')}</div>
+            ${isAuthed() ? `<button class="btn btn-secondary btn-sm" onclick="logout()" title="Đăng xuất">Đăng xuất</button>` : `<button class="btn btn-primary btn-sm" onclick="setRoute('login')">Đăng nhập</button>`}
           </div>
         </div>
       </header>
@@ -312,11 +381,12 @@ function shell(content, pageTitle, breadcrumb){
 }
 
 function switchRole(role){
-  state.role = role;
-  state.q = '';
-  saveState();
-  setRoute(ROLE_DEFAULT[role]);
+  if(role === 'guest'){ state.role='guest'; state.q=''; saveState(); setRoute(ROLE_DEFAULT[role]); return; }
+  if(isAuthed() && currentUser().role === role){ state.role = role; state.q=''; saveState(); setRoute(ROLE_DEFAULT[role]); return; }
+  state.role = 'guest'; state.q=''; state.pendingRole = role; saveState();
+  setRoute('login?role=' + encodeURIComponent(role));
 }
+window.switchRole = switchRole;
 function handleGlobalSearch(v){
   state.q = v;
   // Update only the result list so the search input keeps focus and caret.
@@ -977,7 +1047,7 @@ window.deleteJournal = function(id){
   saveState(); render(); toast('Đã xóa nhật ký.');
 }
 function pageStudentDiagnose(){
-  const crops = state.crops;
+  const crops = state.crops.filter(c=>(c.status||'approved')==='approved');
   const symptomsInput = state.diagSymptoms || '';
   const selectedCrop = state.diagCropSel || '';
   const results = diagnosePests(selectedCrop, symptomsInput);
@@ -1279,7 +1349,7 @@ function pageTeacherDashboard(){
 
 function pageTeacherCrops(){
   // All rows are rendered once; refreshResults() hides non-matching rows.
-  const list = state.crops;
+  const list = state.crops.filter(c=> (isAuthed() && (currentUser().role==='admin'||currentUser().role==='teacher')) ? true : (c.status||'approved')==='approved');
   return `
     <div class="page-header">
       <div><h1 class="page-title">Quản lý cây trồng</h1><p class="page-sub">Tạo/sửa/xóa hồ sơ cây trồng, quy trình chăm sóc, vùng trồng và mùa vụ. Dữ liệu phục vụ thư viện và lịch mùa vụ của sinh viên.</p></div>
@@ -1290,7 +1360,7 @@ function pageTeacherCrops(){
     </div>
     <div class="card card-pad">
       <div class="table-wrap"><table>
-        <thead><tr><th>Cây trồng</th><th>Vùng</th><th>Mùa vụ</th><th>Thời gian</th><th>Độ khó</th><th>Nước</th><th>Thao tác</th></tr></thead>
+        <thead><tr><th>Cây trồng</th><th>Vùng</th><th>Mùa vụ</th><th>Thời gian</th><th>Trạng thái</th><th>Nước</th><th>Thao tác</th></tr></thead>
         <tbody id="t-crops-results">
           ${list.map(c=>cropRowHTML(c)).join('')}
           <tr class="filter-empty" hidden><td colspan="7">${emptyState('Không tìm thấy cây trồng','Thử đổi từ khóa tìm kiếm.')}</td></tr>
@@ -1330,8 +1400,14 @@ window.saveCrop = function(id){
   const careSteps=document.getElementById('cSteps').value.split('\n').map(s=>s.trim()).filter(Boolean);
   const err=document.getElementById('cErr');
   if(!name||!region||!season||!note){ err.style.display='block'; err.textContent='Vui lòng nhập tên, vùng, mùa vụ và mô tả.'; return; }
-  if(id){ Object.assign(state.crops.find(x=>x.id===id),{name,latin,region,season,duration,water,difficulty,image,note,careSteps}); toast('Đã cập nhật hồ sơ cây trồng.'); }
-  else { state.crops.unshift({id:uid('c'),name,latin,region,season,duration,water,difficulty,image,note,careSteps,tags:['Mới thêm']}); toast('Đã thêm cây trồng.'); }
+  if(id){
+    const cur = state.crops.find(x=>x.id===id);
+    Object.assign(cur,{name,latin,region,season,duration,water,difficulty,image,note,careSteps});
+    toast('Đã cập nhật hồ sơ cây trồng.');
+  } else {
+    state.crops.unshift({id:uid('c'),name,latin,region,season,duration,water,difficulty,image,note,careSteps,tags:['Mới thêm'],status:'pending',rejectReason:''});
+    toast('Đã thêm cây trồng (chờ quản trị duyệt).');
+  }
   saveState(); closeModal(); render();
 }
 window.deleteCrop = function(id){ if(!confirm('Xóa hồ sơ cây trồng này?')) return; state.crops=state.crops.filter(c=>c.id!==id); saveState(); render(); toast('Đã xóa cây trồng.'); }
@@ -1443,101 +1519,220 @@ function pageTeacherReports(){
     </div>`;
 }
 /* ---------- ADMIN PAGES ---------- */
+function statusPill(status){
+  const map = {approved:['green','Đã duyệt'], pending:['gold','Chờ duyệt'], rejected:['red','Bị từ chối'], archived:['gray','Lưu trữ'], active:['green','Hoạt động'], locked:['red','Bị khóa']};
+  const m = map[status] || ['gray', status || '—'];
+  return `<span class="pill ${m[0]}">${m[1]}</span>`;
+}
+
 function pageAdminDashboard(){
+  const users = state.users || [];
+  const crops = state.crops || [];
+  const pests = state.pests || [];
+  const reports = state.pestReports || [];
+  const pendingCrops = crops.filter(c=>(c.status||'approved')==='pending');
+  const pendingPests = pests.filter(p=>(p.status||'approved')==='pending');
+  const pendingReports = reports.filter(p=>(p.status||'pending')==='pending');
+  const byRole = {
+    student: users.filter(u=>u.role==='student').length,
+    teacher: users.filter(u=>u.role==='teacher').length,
+    admin: users.filter(u=>u.role==='admin').length,
+  };
   return `
-    <div class="page-header"><div><h1 class="page-title">Bảng điều khiển quản trị</h1><p class="page-sub">Quản trị tài khoản, cấu hình hệ thống, duyệt thư viện sâu bệnh và theo dõi hoạt động toàn hệ thống AgriAcademy.</p></div>
+    <div class="page-header"><div><h1 class="page-title">Bảng điều khiển quản trị</h1><p class="page-sub">Theo dõi người dùng theo vai trò, duyệt cây trồng từ giảng viên (M11 → M02) và duyệt hồ sơ/báo cáo sâu bệnh (M16 → M08).</p></div>
       <div class="header-actions"><button class="btn btn-primary" onclick="setRoute('a-users')">${icon('users')} Quản lý người dùng</button></div></div>
     <div class="grid-4">
-      ${kpi('users','green','Tổng người dùng', state.users.length+38, 'Sinh viên/GV/Admin', 'Hoạt động')}
-      ${kpi('leaf','gold','Cây trồng', state.crops.length, 'Hồ sơ trong thư viện', 'Đã duyệt')}
-      ${kpi('bug','terra','Hồ sơ sâu bệnh', state.pests.length, state.pestReports.filter(p=>p.status==='Chờ duyệt').length+' báo cáo chờ duyệt', 'Cần xem')}
-      ${kpi('chart','blue','Lượt hoạt động', 1260, 'Nhật ký + bài nộp + chẩn đoán', 'Tháng này')}
+      ${kpi('users','green','Tổng người dùng', users.length, `SV ${byRole.student} · GV ${byRole.teacher} · QT ${byRole.admin}`, 'Theo vai trò')}
+      ${kpi('leaf','gold','Cây chờ duyệt', pendingCrops.length, `${crops.filter(c=>(c.status||'approved')==='approved').length} đã duyệt / ${crops.length} tổng`, pendingCrops.length?'Cần xử lý':'Ổn định')}
+      ${kpi('bug','terra','Hồ sơ sâu bệnh chờ duyệt', pendingPests.length, `${pests.filter(p=>(p.status||'approved')==='approved').length} hồ sơ đã duyệt`, pendingPests.length?'Cần xem':'Ổn định')}
+      ${kpi('chart','blue','Báo cáo chẩn đoán', pendingReports.length, `${reports.length} báo cáo tổng`, pendingReports.length?'Chờ duyệt':'Đã xử lý')}
     </div>
+
     <div class="grid-2">
       <div class="card card-pad">
-        <div class="card-header"><div><h2 class="card-title">Báo cáo cần duyệt</h2><p class="card-sub">Ca chẩn đoán sâu bệnh do sinh viên gửi lên.</p></div><button class="btn btn-secondary btn-sm" onclick="setRoute('a-pests')">Quản lý sâu bệnh</button></div>
-        <div class="table-wrap"><table><thead><tr><th>Người gửi</th><th>Cây</th><th>Kết quả gợi ý</th><th>Trạng thái</th><th></th></tr></thead>
-        <tbody>${state.pestReports.map(p=>`<tr>
-          <td class="table-title">${esc(p.reporter)}</td><td>${esc(p.crop)}</td><td>${esc(p.result)}</td>
-          <td><span class="pill ${p.status==='Đã xử lý'?'green':'gold'}">${esc(p.status)}</span></td>
-          <td>${p.status!=='Đã xử lý'?`<button class="btn btn-primary btn-sm" onclick="resolveReport('${p.id}')">Duyệt</button>`:'<span style="color:#6a786d;font-size:12px">Xong</span>'}</td>
+        <div class="card-header"><div><h2 class="card-title">Hàng chờ duyệt cây trồng (M14)</h2><p class="card-sub">Cây do giảng viên gửi lên. Duyệt để sinh viên thấy ở M02/M08; từ chối phải có lý do.</p></div><span class="pill ${pendingCrops.length?'gold':'green'}">${pendingCrops.length} chờ duyệt</span></div>
+        <div class="table-wrap"><table><thead><tr><th>Cây trồng</th><th>Vùng/Mùa vụ</th><th>Trạng thái</th><th>Lý do từ chối</th><th>Thao tác</th></tr></thead>
+        <tbody>${crops.map(c=>`<tr>
+          <td><div class="table-title">${esc(c.name)}</div><div class="table-sub">${esc(c.latin||'')}</div></td>
+          <td>${esc(c.region||'-')}<div class="table-sub">${esc(c.season||'')}</div></td>
+          <td>${statusPill(c.status||'approved')}</td>
+          <td style="max-width:220px">${esc(c.rejectReason||'-')}</td>
+          <td><div style="display:flex;gap:6px;flex-wrap:wrap">
+            ${(c.status||'approved')!=='approved'?`<button class="btn btn-primary btn-sm" onclick="approveCrop('${c.id}')">Duyệt</button>`:''}
+            ${(c.status||'approved')!=='rejected'?`<button class="btn btn-secondary btn-sm" onclick="rejectCrop('${c.id}')">Từ chối</button>`:''}
+          </div></td>
         </tr>`).join('')}</tbody></table></div>
       </div>
+
       <div class="card card-pad">
-        <div class="card-header"><div><h2 class="card-title">Tình trạng hệ thống</h2><p class="card-sub">Cấu hình và trạng thái mô phỏng.</p></div><button class="btn btn-secondary btn-sm" onclick="setRoute('a-config')">Cấu hình</button></div>
+        <div class="card-header"><div><h2 class="card-title">Thống kê theo vai trò</h2><p class="card-sub">Dữ liệu lấy từ danh sách người dùng thực tế.</p></div><button class="btn btn-secondary btn-sm" onclick="setRoute('a-users')">Mở M15</button></div>
         <div class="list">
-          <div class="list-item"><div class="list-icon green">⚙️</div><div><div class="list-title">Năm học hiện tại</div><div class="list-text">${esc(state.settings.schoolYear)} · ${esc(state.settings.semester)}</div></div><span class="pill green">Đang mở</span></div>
-          <div class="list-item"><div class="list-icon gold">📝</div><div><div class="list-title">Đăng ký bài tập lớn</div><div class="list-text">Cho phép sinh viên đăng ký/điều chỉnh nhóm.</div></div><span class="pill ${state.settings.allowRegister?'green':'gray'}">${state.settings.allowRegister?'Bật':'Tắt'}</span></div>
-          <div class="list-item"><div class="list-icon blue">🤖</div><div><div class="list-title">Hỗ trợ AI chẩn đoán</div><div class="list-text">Gợi ý sâu bệnh theo triệu chứng (rule-based mô phỏng).</div></div><span class="pill ${state.settings.aiAssist?'green':'gray'}">${state.settings.aiAssist?'Bật':'Tắt'}</span></div>
-          <div class="list-item"><div class="list-icon green">💾</div><div><div class="list-title">Dữ liệu mock API</div><div class="list-text">Lưu LocalStorage, có thể đặt lại về db.json mẫu.</div></div><span class="pill lime">Sẵn sàng</span></div>
+          ${[['Sinh viên',byRole.student,'green','Tài khoản học tập, làm bài, nhật ký'],['Giảng viên',byRole.teacher,'gold','Soạn bài, quản lý cây/lịch, chấm bài'],['Quản trị viên',byRole.admin,'terra','Phân quyền, duyệt nội dung, cấu hình']].map(r=>`
+            <div class="list-item"><div class="list-icon ${r[2]}">${icon('users')}</div><div style="flex:1"><div class="list-title">${r[0]}</div><div class="list-text">${r[3]}</div></div><span class="pill ${r[2]}">${r[1]}</span></div>`).join('')}
         </div>
+        <div class="note-box" style="margin-top:14px"><div class="note-box-title">Luồng cần demo (SV3)</div><div class="note-box-text">Tạo tài khoản → duyệt hồ sơ sâu bệnh/cây → kiểm tra kết quả tra cứu (M08/M02) → thử đăng nhập tài khoản bị khóa/từ chối.</div></div>
       </div>
+    </div>
+
+    <div class="card card-pad">
+      <div class="card-header"><div><h2 class="card-title">Báo cáo chẩn đoán sâu bệnh từ sinh viên</h2><p class="card-sub">Duyệt để xác nhận xử lý; có thể từ chối khi thiếu thông tin.</p></div><button class="btn btn-secondary btn-sm" onclick="setRoute('a-pests')">Mở M16</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Người gửi</th><th>Cây</th><th>Triệu chứng/Kết quả</th><th>Ngày</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+      <tbody>${reports.map(p=>`<tr>
+        <td class="table-title">${esc(p.reporter||'-')}</td>
+        <td>${esc(p.crop||'-')}</td>
+        <td><div class="table-title">${esc(p.result||'-')}</div><div class="table-sub">${esc(p.symptom||'')}</div></td>
+        <td>${fmtDate(p.created)}</td>
+        <td>${statusPill(p.status||'pending')}</td>
+        <td><div style="display:flex;gap:6px;flex-wrap:wrap">
+          ${(p.status||'pending')!=='approved'?`<button class="btn btn-primary btn-sm" onclick="setReportStatus('${p.id}','approved')">Duyệt</button>`:''}
+          ${(p.status||'pending')!=='rejected'?`<button class="btn btn-secondary btn-sm" onclick="setReportStatus('${p.id}','rejected')">Từ chối</button>`:''}
+        </div></td>
+      </tr>`).join('') || `<tr><td colspan="6">${emptyState('Chưa có báo cáo','Báo cáo từ M08 sẽ hiện ở đây.')}</td></tr>`}</tbody></table></div>
     </div>`;
 }
-window.resolveReport=function(id){ const p=state.pestReports.find(x=>x.id===id); if(p){p.status='Đã xử lý'; saveState(); render(); toast('Đã duyệt báo cáo.');} }
+window.approveCrop=function(id){ const c=state.crops.find(x=>x.id===id); if(!c) return; c.status='approved'; c.rejectReason=''; saveState(); render(); toast('Đã duyệt cây trồng.'); }
+window.rejectCrop=function(id){ const c=state.crops.find(x=>x.id===id); if(!c) return; const reason=prompt('Nhập lý do từ chối cây trồng:', c.rejectReason||'Thiếu thông tin quy trình/nguồn gốc.'); if(reason===null) return; c.status='rejected'; c.rejectReason=reason.trim()||'Bị từ chối'; saveState(); render(); toast('Đã từ chối cây trồng.'); }
+window.setReportStatus=function(id,status){ const p=state.pestReports.find(x=>x.id===id); if(!p) return; if(status==='rejected'){ const reason=prompt('Lý do từ chối báo cáo (có thể để trống):', p.rejectReason||''); if(reason===null) return; p.rejectReason=(reason||'').trim(); } p.status=status; saveState(); render(); toast(status==='approved'?'Đã duyệt báo cáo.':'Đã từ chối báo cáo.'); }
 
 function pageAdminUsers(){
-  const all = [...state.users,
-    {id:'u6',role:'student',name:'Phạm Minh Tuấn',email:'tuan.pm@sv.edu.vn',class:'67ANM2',avatar:'T'},
-    {id:'u7',role:'student',name:'Ngô Thị Lan',email:'lan.nt@sv.edu.vn',class:'67ANM2',avatar:'L'},
-    {id:'u8',role:'teacher',name:'TS. Nguyễn Văn Bình',email:'binh.nv@agri.edu.vn',dept:'Khoa Bảo vệ TV',avatar:'B'},
-  ];
-  // keep admin list stable in state for CRUD demo
-  if(!state._allUsers) state._allUsers = all;
-  const list = state._allUsers;
+  const q=(state.userQ||'').toLowerCase().trim();
+  const roleFilter=state.userRoleFilter||'all';
+  const statusFilter=state.userStatusFilter||'all';
+  const list=(state.users||[]).filter(u=>{
+    const hay=`${u.name||''} ${u.email||''} ${u.class||''} ${u.dept||''}`.toLowerCase();
+    return (!q || hay.includes(q)) && (roleFilter==='all'||u.role===roleFilter) && (statusFilter==='all'||(u.status||'active')===statusFilter);
+  });
   return `
-    <div class="page-header"><div><h1 class="page-title">Quản lý người dùng</h1><p class="page-sub">Tạo, sửa, phân quyền và quản lý tài khoản sinh viên/giảng viên/quản trị.</p></div>
+    <div class="page-header"><div><h1 class="page-title">Quản lý người dùng</h1><p class="page-sub">Tạo, sửa, đổi vai trò, khóa/mở khóa tài khoản. Kiểm tra email trùng và tài khoản bị khóa không đăng nhập được.</p></div>
       <div class="header-actions"><button class="btn btn-primary" onclick="openUserModal()">${icon('plus')} Thêm người dùng</button></div></div>
+    <div class="card card-pad">
+      <div class="filters">
+        <label class="field" style="flex:1;min-width:220px"><span>Tìm kiếm</span><input class="input" value="${esc(state.userQ||'')}" oninput="state.userQ=this.value; render()" placeholder="Tên, email, lớp/đơn vị..."/></label>
+        <label class="field" style="min-width:180px"><span>Vai trò</span><select class="input" onchange="state.userRoleFilter=this.value; render()"><option value="all">Tất cả</option>${['student','teacher','admin'].map(r=>`<option value="${r}" ${roleFilter===r?'selected':''}>${ROLE_LABEL[r]}</option>`).join('')}</select></label>
+        <label class="field" style="min-width:180px"><span>Trạng thái</span><select class="input" onchange="state.userStatusFilter=this.value; render()"><option value="all">Tất cả</option><option value="active" ${statusFilter==='active'?'selected':''}>Hoạt động</option><option value="locked" ${statusFilter==='locked'?'selected':''}>Bị khóa</option></select></label>
+      </div>
+    </div>
     <div class="card card-pad"><div class="table-wrap"><table>
       <thead><tr><th>Người dùng</th><th>Email</th><th>Vai trò</th><th>Đơn vị/Lớp</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
       <tbody>${list.map(u=>`<tr>
-        <td><div style="display:flex;align-items:center;gap:12px"><div class="avatar" style="width:38px;height:38px;font-size:13px">${esc(u.avatar||u.name[0])}</div><div class="table-title">${esc(u.name)}</div></div></td>
+        <td><div style="display:flex;align-items:center;gap:12px"><div class="avatar" style="width:38px;height:38px;font-size:13px">${esc(u.avatar||u.name?.[0]||'U')}</div><div><div class="table-title">${esc(u.name)}</div><div class="table-sub">ID: ${esc(u.id)}</div></div></div></td>
         <td>${esc(u.email)}</td>
         <td><span class="pill ${u.role==='admin'?'red':u.role==='teacher'?'blue':u.role==='student'?'green':'gray'}">${ROLE_LABEL[u.role]||u.role}</span></td>
         <td>${esc(u.class||u.dept||'-')}</td>
-        <td><span class="pill green">Hoạt động</span></td>
-        <td><div style="display:flex;gap:6px"><button class="btn btn-secondary btn-sm" onclick="openUserModal('${u.id}')">Sửa</button><button class="btn btn-ghost btn-sm" style="color:#c75f50" onclick="deleteUser('${u.id}')">Xóa</button></div></td>
-      </tr>`).join('')}</tbody>
+        <td>${statusPill(u.status||'active')}</td>
+        <td><div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="btn btn-secondary btn-sm" onclick="openUserModal('${u.id}')">Sửa</button>
+          <button class="btn btn-secondary btn-sm" onclick="toggleUserLock('${u.id}')">${(u.status||'active')==='locked'?'Mở khóa':'Khóa'}</button>
+          <button class="btn btn-ghost btn-sm" style="color:#c75f50" onclick="deleteUser('${u.id}')">Xóa</button>
+        </div></td>
+      </tr>`).join('') || `<tr><td colspan="6">${emptyState('Không có người dùng phù hợp','Thử đổi bộ lọc hoặc từ khóa.')}</td></tr>`}</tbody>
     </table></div></div>`;
 }
 window.openUserModal=function(id){
-  const list = state._allUsers || [];
-  const u=list.find(x=>x.id===id);
+  const u=(state.users||[]).find(x=>x.id===id);
   openModal(`<div class="modal-head"><div><div class="modal-eyebrow">Người dùng</div><h3 class="modal-title">${u?'Cập nhật người dùng':'Thêm người dùng'}</h3></div><button class="icon-btn" onclick="closeModal()">✕</button></div>
   <div class="modal-body"><div class="form-grid">
     <label class="field"><span>Họ tên *</span><input class="input" id="uName" value="${esc(u?.name||'')}"/></label>
     <label class="field"><span>Email *</span><input class="input" id="uEmail" type="email" value="${esc(u?.email||'')}"/></label>
     <label class="field"><span>Vai trò</span><select class="input" id="uRole">${['student','teacher','admin'].map(r=>`<option value="${r}" ${u?.role===r?'selected':''}>${ROLE_LABEL[r]}</option>`).join('')}</select></label>
     <label class="field"><span>Lớp / Đơn vị</span><input class="input" id="uUnit" value="${esc(u?.class||u?.dept||'')}"/></label>
+    <label class="field"><span>Trạng thái</span><select class="input" id="uStatus"><option value="active" ${(u?.status||'active')==='active'?'selected':''}>Hoạt động</option><option value="locked" ${u?.status==='locked'?'selected':''}>Bị khóa</option></select></label>
+    <label class="field"><span>Mật khẩu ${u?'(để trống nếu giữ nguyên)':'*'}</span><input class="input" id="uPass" type="text" value="${esc(u?.password||'123456')}"/></label>
   </div><div id="uErr" class="form-error" style="display:none"></div></div>
   <div class="modal-foot"><button class="btn btn-secondary" onclick="closeModal()">Hủy</button><button class="btn btn-primary" onclick="saveUser('${u?.id||''}')">Lưu</button></div>`);
 }
 window.saveUser=function(id){
-  const name=document.getElementById('uName').value.trim(); const email=document.getElementById('uEmail').value.trim();
-  const role=document.getElementById('uRole').value; const unit=document.getElementById('uUnit').value.trim();
+  const name=document.getElementById('uName').value.trim();
+  const email=document.getElementById('uEmail').value.trim().toLowerCase();
+  const role=document.getElementById('uRole').value;
+  const unit=document.getElementById('uUnit').value.trim();
+  const status=document.getElementById('uStatus').value;
+  const password=document.getElementById('uPass').value.trim();
   const err=document.getElementById('uErr');
-  if(!name||!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ err.style.display='block'; err.textContent='Vui lòng nhập họ tên và email hợp lệ.'; return; }
-  const list=state._allUsers;
-  if(id){ const u=list.find(x=>x.id===id); Object.assign(u,{name,email,role,avatar:name.trim()[0].toUpperCase()}); if(role==='student'){u.class=unit; delete u.dept;} else {u.dept=unit; delete u.class;} toast('Đã cập nhật người dùng.'); }
-  else { const u={id:uid('u'),name,email,role,avatar:name.trim()[0].toUpperCase()}; if(role==='student') u.class=unit; else u.dept=unit; list.unshift(u); toast('Đã thêm người dùng.'); }
+  const show=(m)=>{ err.style.display='block'; err.textContent=m; };
+  if(!name||!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ show('Vui lòng nhập họ tên và email hợp lệ.'); return; }
+  const dup = state.users.find(x=>(x.email||'').toLowerCase()===email && x.id!==id);
+  if(dup){ show('Email đã tồn tại trong hệ thống. Vui lòng dùng email khác.'); return; }
+  if(!id && !password){ show('Vui lòng nhập mật khẩu cho tài khoản mới.'); return; }
+  if(id){
+    const u=state.users.find(x=>x.id===id); if(!u) return;
+    Object.assign(u,{name,email,role,status,avatar:name.trim().charAt(0).toUpperCase()});
+    if(password) u.password=password;
+    if(role==='student'){u.class=unit; delete u.dept;} else {u.dept=unit; delete u.class;}
+    if(u.status==='locked' && state.session && state.session.userId===u.id){ state.session=null; }
+    toast('Đã cập nhật người dùng.');
+  } else {
+    const u={id:uid('u'),name,email,role,status,password:password||'123456',avatar:name.trim().charAt(0).toUpperCase()};
+    if(role==='student') u.class=unit; else u.dept=unit;
+    state.users.unshift(u); toast('Đã thêm người dùng.');
+  }
   saveState(); closeModal(); render();
 }
-window.deleteUser=function(id){ if(!confirm('Xóa người dùng này?')) return; state._allUsers=(state._allUsers||[]).filter(u=>u.id!==id); saveState(); render(); toast('Đã xóa người dùng.'); }
+window.toggleUserLock=function(id){
+  const u=state.users.find(x=>x.id===id); if(!u) return;
+  if(u.id===currentUser().id){ toast('Không thể tự khóa tài khoản đang đăng nhập.', 'warn'); return; }
+  u.status = (u.status||'active')==='locked' ? 'active' : 'locked';
+  if(u.status==='locked' && state.session && state.session.userId===u.id) state.session=null;
+  saveState(); render(); toast(u.status==='locked'?'Đã khóa tài khoản.':'Đã mở khóa tài khoản.');
+}
+window.deleteUser=function(id){
+  const u=state.users.find(x=>x.id===id); if(!u) return;
+  if(u.id===currentUser().id){ toast('Không thể xóa tài khoản đang đăng nhập.', 'warn'); return; }
+  if(!confirm(`Xóa người dùng "${u.name}"?`)) return;
+  state.users = state.users.filter(x=>x.id!==id); saveState(); render(); toast('Đã xóa người dùng.');
+}
 
 function pageAdminPests(){
-  // All rows are rendered once; refreshResults() hides non-matching rows.
-  const list=state.pests;
+  const q=(state.pestQ ?? state.q ?? '').toLowerCase().trim();
+  const statusFilter=state.pestStatusFilter||'all';
+  const list=(state.pests||[]).filter(p=>{
+    const hay=`${p.name||''} ${p.crop||''} ${(p.symptoms||[]).join(' ')} ${p.signs||''}`.toLowerCase();
+    return (!q || hay.includes(q)) && (statusFilter==='all' || (p.status||'approved')===statusFilter);
+  });
   return `
-    <div class="page-header"><div><h1 class="page-title">Quản lý thư viện sâu bệnh</h1><p class="page-sub">Duyệt và quản lý hồ sơ sâu bệnh, triệu chứng, mức độ thiệt hại và biện pháp phòng trị. Đây là nguồn dữ liệu cho tính năng chẩn đoán.</p></div>
+    <div class="page-header"><div><h1 class="page-title">Quản lý thư viện sâu bệnh</h1><p class="page-sub">CRUD hồ sơ sâu bệnh. Chỉ hồ sơ <b>Đã duyệt</b> mới được dùng ở màn hình chẩn đoán M08.</p></div>
       <div class="header-actions"><button class="btn btn-primary" onclick="openPestModal()">${icon('plus')} Thêm hồ sơ sâu bệnh</button></div></div>
-    <div class="card card-pad"><div class="filters"><label class="field" style="flex:1;min-width:240px"><span>Tìm sâu bệnh</span><input class="input" value="${esc(state.q||'')}" oninput="state.q=this.value; refreshResults()" placeholder="Tên, triệu chứng, cây trồng..."/></label></div></div>
+    <div class="card card-pad"><div class="filters">
+      <label class="field" style="flex:1;min-width:240px"><span>Tìm sâu bệnh</span><input class="input" value="${esc(state.pestQ ?? state.q ?? '')}" oninput="state.pestQ=this.value; state.q=this.value; render()" placeholder="Tên, triệu chứng, cây trồng..."/></label>
+      <label class="field" style="min-width:190px"><span>Trạng thái</span><select class="input" onchange="state.pestStatusFilter=this.value; render()">
+        <option value="all">Tất cả</option>
+        <option value="pending" ${statusFilter==='pending'?'selected':''}>Chờ duyệt</option>
+        <option value="approved" ${statusFilter==='approved'?'selected':''}>Đã duyệt</option>
+        <option value="rejected" ${statusFilter==='rejected'?'selected':''}>Bị từ chối</option>
+        <option value="archived" ${statusFilter==='archived'?'selected':''}>Lưu trữ</option>
+      </select></label>
+    </div></div>
     <div class="card card-pad"><div class="table-wrap"><table>
-      <thead><tr><th>Sâu bệnh</th><th>Cây trồng</th><th>Mức hại</th><th>Triệu chứng chính</th><th>Thao tác</th></tr></thead>
-      <tbody id="a-pests-results">
-        ${list.map(p=>pestRowHTML(p)).join('')}
-        <tr class="filter-empty" hidden><td colspan="5">${emptyState('Không tìm thấy sâu bệnh','Thử đổi từ khóa tìm kiếm.')}</td></tr>
+      <thead><tr><th>Sâu bệnh</th><th>Cây trồng</th><th>Mức hại</th><th>Triệu chứng chính</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+      <tbody>
+        ${list.map(p=>`<tr>
+          <td><div class="table-title">${esc(p.name)}</div><div class="table-sub">${esc((p.signs||'')).slice(0,70)}</div></td>
+          <td>${esc(p.crop||'-')}</td>
+          <td><span class="pill ${p.harmLevel==='Rất cao'?'red':p.harmLevel==='Cao'?'gold':'gray'}">${esc(p.harmLevel||'-')}</span></td>
+          <td style="max-width:260px">${(p.symptoms||[]).slice(0,3).map(s=>`<span class="pill gray" style="margin:2px 4px 2px 0">${esc(s)}</span>`).join('')}</td>
+          <td>${statusPill(p.status||'approved')} ${p.rejectReason?`<div class="table-sub">Lý do: ${esc(p.rejectReason)}</div>`:''}</td>
+          <td><div style="display:flex;gap:6px;flex-wrap:wrap">
+            ${(p.status||'approved')!=='approved'?`<button class="btn btn-primary btn-sm" onclick="setPestStatus('${p.id}','approved')">Duyệt</button>`:''}
+            ${(p.status||'approved')!=='rejected'?`<button class="btn btn-secondary btn-sm" onclick="setPestStatus('${p.id}','rejected')">Từ chối</button>`:''}
+            ${(p.status||'approved')!=='archived'?`<button class="btn btn-secondary btn-sm" onclick="setPestStatus('${p.id}','archived')">Lưu trữ</button>`:''}
+            <button class="btn btn-secondary btn-sm" onclick="openPestModal('${p.id}')">Sửa</button>
+            <button class="btn btn-ghost btn-sm" style="color:#c75f50" onclick="deletePest('${p.id}')">Xóa</button>
+          </div></td>
+        </tr>`).join('') || `<tr><td colspan="6">${emptyState('Không có hồ sơ phù hợp','Thử đổi bộ lọc hoặc thêm hồ sơ mới.')}</td></tr>`}
       </tbody>
     </table></div></div>`;
+}
+window.setPestStatus=function(id,status){
+  const p=state.pests.find(x=>x.id===id); if(!p) return;
+  if(status==='rejected'){
+    const reason=prompt('Nhập lý do từ chối hồ sơ sâu bệnh:', p.rejectReason||'Thiếu ảnh minh họa/nguồn khuyến cáo.');
+    if(reason===null) return;
+    p.rejectReason = reason.trim() || 'Bị từ chối';
+  } else if(status==='approved') {
+    p.rejectReason='';
+  }
+  p.status=status; saveState(); render();
+  toast(status==='approved'?'Đã duyệt hồ sơ sâu bệnh.':status==='rejected'?'Đã từ chối hồ sơ.':'Đã lưu trữ hồ sơ.');
 }
 window.openPestModal=function(id){
   const p=state.pests.find(x=>x.id===id);
@@ -1546,23 +1741,29 @@ window.openPestModal=function(id){
     <label class="field"><span>Tên sâu bệnh *</span><input class="input" id="pName" value="${esc(p?.name||'')}"/></label>
     <label class="field"><span>Cây trồng</span><select class="input" id="pCrop">${state.crops.map(c=>`<option value="${c.id}" ${p?.cropId===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label>
     <label class="field"><span>Mức hại</span><select class="input" id="pHarm">${['Thấp','Trung bình','Cao','Rất cao'].map(v=>`<option ${p?.harmLevel===v?'selected':''}>${v}</option>`).join('')}</select></label>
-    <label class="field"><span>URL ảnh</span><input class="input" id="pImg" value="${esc(p?.image||'')}"/></label>
+    <label class="field"><span>Trạng thái</span><select class="input" id="pStatus">${[['pending','Chờ duyệt'],['approved','Đã duyệt'],['rejected','Bị từ chối'],['archived','Lưu trữ']].map(([v,l])=>`<option value="${v}" ${(p?.status||'pending')===v?'selected':''}>${l}</option>`).join('')}</select></label>
+    <label class="field full"><span>URL ảnh</span><input class="input" id="pImg" value="${esc(p?.image||'')}"/></label>
     <label class="field full"><span>Triệu chứng (phân tách bằng dấu phẩy) *</span><input class="input" id="pSym" value="${esc((p?.symptoms||[]).join(', '))}" placeholder="lá vàng, đốm nâu..."/></label>
     <label class="field full"><span>Dấu hiệu</span><textarea class="input" id="pSigns" rows="2">${esc(p?.signs||'')}</textarea></label>
     <label class="field full"><span>Biện pháp xử lý</span><textarea class="input" id="pRemedy" rows="2">${esc(p?.remedy||'')}</textarea></label>
     <label class="field full"><span>Phòng ngừa</span><textarea class="input" id="pPrev" rows="2">${esc(p?.prevention||'')}</textarea></label>
+    <label class="field full"><span>Lý do từ chối (nếu có)</span><input class="input" id="pReason" value="${esc(p?.rejectReason||'')}" placeholder="Nhập lý do khi từ chối"/></label>
   </div><div id="pErr" class="form-error" style="display:none"></div></div>
   <div class="modal-foot"><button class="btn btn-secondary" onclick="closeModal()">Hủy</button><button class="btn btn-primary" onclick="savePest('${p?.id||''}')">Lưu</button></div>`);
 }
 window.savePest=function(id){
   const name=document.getElementById('pName').value.trim(); const cropId=document.getElementById('pCrop').value;
   const crop=state.crops.find(c=>c.id===cropId); const harmLevel=document.getElementById('pHarm').value;
+  const status=document.getElementById('pStatus').value;
   const image=document.getElementById('pImg').value.trim() || 'https://images.unsplash.com/photo-1416339306562-f3d12fefd36f?w=900&q=80&auto=format&fit=crop';
   const symptoms=document.getElementById('pSym').value.split(',').map(s=>s.trim()).filter(Boolean);
   const signs=document.getElementById('pSigns').value.trim(); const remedy=document.getElementById('pRemedy').value.trim(); const prevention=document.getElementById('pPrev').value.trim();
+  const rejectReason=document.getElementById('pReason').value.trim();
   const err=document.getElementById('pErr'); if(!name||symptoms.length===0){err.style.display='block'; err.textContent='Nhập tên và ít nhất 1 triệu chứng.'; return;}
-  if(id){ Object.assign(state.pests.find(x=>x.id===id),{name,cropId,crop:crop?.name||'',harmLevel,image,symptoms,signs,remedy,prevention}); toast('Đã cập nhật hồ sơ sâu bệnh.'); }
-  else { state.pests.unshift({id:uid('pe'),name,cropId,crop:crop?.name||'',harmLevel,image,symptoms,signs,remedy,prevention}); toast('Đã thêm hồ sơ sâu bệnh.'); }
+  if(status==='rejected' && !rejectReason){ err.style.display='block'; err.textContent='Khi từ chối cần nhập lý do.'; return; }
+  const payload={name,cropId,crop:crop?.name||'',harmLevel,status,image,symptoms,signs,remedy,prevention,rejectReason: status==='rejected'?rejectReason:''};
+  if(id){ Object.assign(state.pests.find(x=>x.id===id), payload); toast('Đã cập nhật hồ sơ sâu bệnh.'); }
+  else { state.pests.unshift({id:uid('pe'), ...payload}); toast('Đã thêm hồ sơ sâu bệnh.'); }
   saveState(); closeModal(); render();
 }
 window.deletePest=function(id){ if(!confirm('Xóa hồ sơ sâu bệnh này?')) return; state.pests=state.pests.filter(x=>x.id!==id); saveState(); render(); toast('Đã xóa.'); }
@@ -1610,22 +1811,115 @@ function openModal(html, cls=''){
 function closeModal(){ const root=document.getElementById('modal-root'); if(root) root.innerHTML=''; document.body.style.overflow=''; }
 window.openModal=openModal; window.closeModal=closeModal;
 
+function pageLogin(){
+  const q = getRouteQuery();
+  const samples = [
+    {role:'student', email:'an.thd@sv.edu.vn', pass:'123456', label:'Sinh viên (An)'},
+    {role:'teacher', email:'hang.pt@agri.edu.vn', pass:'123456', label:'Giảng viên'},
+    {role:'admin', email:'admin@agriacademy.vn', pass:'123456', label:'Quản trị viên'},
+    {role:'student', email:'tuan.pm@sv.edu.vn', pass:'123456', label:'SV bị khóa (test)'},
+  ];
+  return `
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Đăng nhập hệ thống</h1>
+        <p class="page-sub">Chọn tài khoản mẫu hoặc nhập email/mật khẩu. Tài khoản bị khóa sẽ bị từ chối và không thể vào hệ thống.</p>
+      </div>
+      <div class="header-actions"><span class="pill blue">Mật khẩu mẫu: 123456</span></div>
+    </div>
+    <div class="grid-2">
+      <div class="card card-pad">
+        <div class="card-header"><div><h2 class="card-title">Đăng nhập</h2><p class="card-sub">Dành cho Sinh viên / Giảng viên / Quản trị.</p></div></div>
+        <div class="form-grid">
+          <label class="field full"><span>Email *</span><input class="input" id="loginEmail" type="email" placeholder="vd: admin@agriacademy.vn" value="${esc(q.email||'')}"/></label>
+          <label class="field full"><span>Mật khẩu *</span><input class="input" id="loginPass" type="password" placeholder="Nhập mật khẩu" value="123456"/></label>
+        </div>
+        <div id="loginErr" class="form-error" style="display:none;margin-top:10px"></div>
+        <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+          <button class="btn btn-primary" onclick="submitLogin()">${icon('users')} Đăng nhập</button>
+          <button class="btn btn-secondary" onclick="setRoute('home')">Về trang chủ</button>
+        </div>
+        <div class="note-box" style="margin-top:16px"><div class="note-box-title">Phân quyền</div><div class="note-box-text">Sau khi đăng nhập, hệ thống tự chuyển đúng bảng điều khiển theo vai trò. Tài khoản bị khóa sẽ thấy thông báo từ chối.</div></div>
+      </div>
+      <div class="card card-pad">
+        <div class="card-header"><div><h2 class="card-title">Tài khoản mẫu</h2><p class="card-sub">Bấm để điền nhanh.</p></div></div>
+        <div class="list">
+          ${samples.map(s=>`
+            <div class="list-item" style="cursor:pointer" onclick="fillLogin('${esc(s.email)}','${esc(s.pass)}')">
+              <div class="list-icon ${s.role==='admin'?'terra':s.role==='teacher'?'gold':'green'}">${s.role==='admin'?'Q':s.role==='teacher'?'GV':'SV'}</div>
+              <div style="flex:1">
+                <div class="list-title">${esc(s.label)}</div>
+                <div class="list-text">${esc(s.email)} / ${esc(s.pass)}</div>
+              </div>
+              <span class="pill ${s.email==='tuan.pm@sv.edu.vn'?'red':'gray'}">${s.email==='tuan.pm@sv.edu.vn'?'Bị khóa':'Hoạt động'}</span>
+            </div>`).join('')}
+        </div>
+      </div>
+    </div>`;
+}
+window.fillLogin=function(email, pass){ const e=document.getElementById('loginEmail'); const p=document.getElementById('loginPass'); if(e) e.value=email; if(p) p.value=pass; }
+window.submitLogin=function(){
+  const email=(document.getElementById('loginEmail')?.value||'').trim();
+  const pass=(document.getElementById('loginPass')?.value||'').trim();
+  const err=document.getElementById('loginErr');
+  if(!email || !pass){ err.style.display='block'; err.textContent='Vui lòng nhập email và mật khẩu.'; return; }
+  const r = loginWithPassword(email, pass);
+  if(!r.ok){ err.style.display='block'; err.textContent=r.msg; return; }
+  toast('Đăng nhập thành công: ' + r.user.name);
+  setRoute(ROLE_DEFAULT[r.user.role] || 'home');
+}
+
+function page403(){
+  return `<div class="card card-pad" style="max-width:760px;margin:30px auto;text-align:center">
+    <div style="font-size:48px;margin-bottom:10px">🔒</div>
+    <h1 class="page-title" style="margin-bottom:8px">403 - Không có quyền truy cập</h1>
+    <p class="page-sub" style="margin-bottom:18px">Bạn cần đăng nhập đúng vai trò để xem trang này.</p>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <button class="btn btn-primary" onclick="setRoute('login')">Đăng nhập</button>
+      <button class="btn btn-secondary" onclick="setRoute('home')">Về trang chủ</button>
+    </div>
+  </div>`;
+}
+function page404(){
+  return `<div class="card card-pad" style="max-width:760px;margin:30px auto;text-align:center">
+    <div style="font-size:48px;margin-bottom:10px">🌿</div>
+    <h1 class="page-title" style="margin-bottom:8px">404 - Không tìm thấy trang</h1>
+    <p class="page-sub" style="margin-bottom:18px">Đường dẫn không tồn tại trong AgriAcademy.</p>
+    <button class="btn btn-primary" onclick="setRoute('home')">Về trang chủ</button>
+  </div>`;
+}
+
 function render(){
   if(!state.role) state.role='guest';
-  // A full render replaces the whole shell; clear any stale overlay first so a
-  // modal or notification panel can never hide the newly selected screen.
   closeModal(); closeNotifPanel();
   const route = getRoute();
-  // guard route to role
-  const allowed = (ROUTES[state.role]||ROUTES.guest).map(r=>r.id);
-  const r = allowed.includes(route) ? route : ROLE_DEFAULT[state.role];
-  if(r!==route){ setRoute(r); return; }
+  const roleNeeded = ROUTE_ROLE[route];
+  let r = route;
+  let forced = null;
+
+  if(!roleNeeded && route !== ''){
+    forced = {content:page404(), title:'404', bc:'Không tìm thấy trang'};
+  } else if(roleNeeded && roleNeeded !== 'guest'){
+    if(!isAuthed() || currentUser().role !== roleNeeded){
+      forced = {content:page403(), title:'403', bc:'Không có quyền truy cập'};
+      if(!isAuthed()) { state.pendingRole = roleNeeded; }
+    } else {
+      state.role = roleNeeded;
+    }
+  } else {
+    if(isAuthed()) state.role = currentUser().role;
+    else state.role = 'guest';
+  }
 
   let content='', title='', bc='';
-  switch(r){
+  if(forced){ content = forced.content; title = forced.title; bc = forced.bc; }
+  else switch(r){
+    case '403': title='403'; bc='Không có quyền truy cập'; content=page403(); break;
+    case '404': title='404'; bc='Không tìm thấy trang'; content=page404(); break;
     case 'home': title='Trang chủ'; bc='Trang chủ'; content=pageGuestHome(); break;
     case 'library': title='Thư viện cây trồng'; bc='Thư viện cây trồng'; content=pageLibrary(); break;
     case 'guide': title='Hướng dẫn lịch mùa vụ'; bc='Hướng dẫn lịch mùa vụ'; content=pageGuide(); break;
+    case 'login': title='Đăng nhập'; bc='Đăng nhập'; content=pageLogin(); break;
     case 's-dashboard': title='Bảng điều khiển'; bc='Sinh viên / Bảng điều khiển'; content=pageStudentDashboard(); break;
     case 's-calendar': title='Lịch mùa vụ'; bc='Sinh viên / Lịch mùa vụ'; content=pageStudentCalendar(); break;
     case 's-journal': title='Nhật ký canh tác'; bc='Sinh viên / Nhật ký canh tác'; content=pageStudentJournal(); break;
@@ -1640,16 +1934,18 @@ function render(){
     case 'a-users': title='Người dùng'; bc='Quản trị / Quản lý người dùng'; content=pageAdminUsers(); break;
     case 'a-pests': title='Sâu bệnh'; bc='Quản trị / Thư viện sâu bệnh'; content=pageAdminPests(); break;
     case 'a-config': title='Cấu hình'; bc='Quản trị / Cấu hình hệ thống'; content=pageAdminConfig(); break;
-    default: content=pageGuestHome(); title='Trang chủ'; bc='Trang chủ';
+    default: content=page404(); title='404'; bc='Không tìm thấy trang';
   }
   document.getElementById('app').innerHTML = shell(content, title, bc);
-  // Apply persisted search/filter state immediately after the initial node build.
-  // Later keystrokes use refreshResults() only, so no nodes are recreated.
   refreshResults();
   window.scrollTo(0, 0);
 }
+
 window.render = render;
 
 // init
-if(!location.hash) location.hash = '#/' + ROLE_DEFAULT[state.role||'guest'];
+if(!location.hash) {
+  const def = (window.__AGRI_DEFAULT_ROUTE__ || ROLE_DEFAULT[state.role||'guest']);
+  location.hash = '#/' + def;
+}
 render();
