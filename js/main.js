@@ -6,6 +6,7 @@ const teacherSearch = document.createElement('input');
 teacherSearch.type = 'search';
 teacherSearch.placeholder = 'Tìm trang giảng viên…';
 teacherSearch.setAttribute('aria-label', 'Tìm trang giảng viên');
+teacherSearch.style.maxWidth = '220px';
 const teacherHome = document.createElement('button');
 teacherHome.type = 'button';
 teacherHome.textContent = 'Về tổng quan lớp';
@@ -16,6 +17,8 @@ if (session) {
   if (accountBtn) session.insertBefore(teacherSearch, accountBtn);
   if (accountBtn) session.insertBefore(teacherHome, accountBtn);
 }
+teacherSearch.hidden = true;
+teacherHome.hidden = true;
 function filterTeacherPages() {
   const q = teacherSearch && teacherSearch.value ? teacherSearch.value.trim().toLowerCase() : '';
   Array.from(list.options).forEach(o => {
@@ -95,6 +98,8 @@ function draw(){
  if((teacher&&accounts.user.role!==1)||(adminPage&&accounts.user.role!==2)){go(landing());return}
  room=guest?'home':teacher?'gv':adminPage?'admin':'sv'
  sessionBar.hidden=!accounts.user
+ teacherSearch.hidden = !(accounts.user && room==='gv')
+ teacherHome.hidden = !(accounts.user && room==='gv')
  if(accounts.user){
   $('#workspace').textContent=accounts.roles[accounts.user.role]
   $('#workspace').href='#'+landing()
