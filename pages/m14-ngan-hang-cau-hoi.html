@@ -1,20 +1,53 @@
 <!DOCTYPE html>
-<html lang="vi"><head><link rel="stylesheet" href="../css/fonts.css"><link rel="stylesheet" href="../css/icons.css">
+<html lang="vi"><head><meta charset="utf-8">
+<script>
+/* AgriAcademy single-file bundle · internal routing shim · page: teacher-question-bank.html */
+(function () {
+  var PAGE = 'teacher-question-bank.html';
+  window.__AA_PAGE__ = PAGE;
+  function send(msg) { try { window.parent.postMessage(msg, '*'); } catch (e) {} }
+  window.__AA_ROUTE__ = function (url) { send({ __aa: 'route', page: String(url == null ? '' : url) }); };
+  window.__AA_ERRORS__ = [];
+  window.addEventListener('error', function (ev) {
+    var m = String((ev && ev.message) || 'error');
+    window.__AA_ERRORS__.push(m);
+    send({ __aa: 'error', page: PAGE, message: m });
+  });
+  window.addEventListener('unhandledrejection', function (ev) {
+    var r = ev && ev.reason, m = 'rejection: ' + String((r && r.message) || r || '');
+    window.__AA_ERRORS__.push(m);
+    send({ __aa: 'error', page: PAGE, message: m });
+  });
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button) return;
+    var t = e.target, a = t && t.closest ? t.closest('a[href]') : null;
+    if (!a || a.hasAttribute('download')) return;
+    var raw = a.getAttribute('href') || '';
+    if (!raw || raw.charAt(0) === '#' || /^(javascript|mailto|tel|data):/i.test(raw)) return;
+    if (a.target && a.target !== '_self') return;
+    var file = raw.split('#')[0].split('?')[0].split('/').pop();
+    if (!/\.html$/i.test(file)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    window.__AA_ROUTE__(file);
+  }, true);
+})();
+</script>
   <meta charset="utf-8">
+<title>M14 · Ngân hàng câu hỏi — AgriAcademy</title>
   <meta name="kombai-design-canvas" content="true">
-
-
-
-
-
-
+  
+  
+  
+  
+  
+  
   <style>html, body { margin: 0; padding: 0; } #root { display: contents; }</style>
-<style>.tbl table{min-width:820px}</style>
-
+<style>.tbl table{min-width:820px}</style>
 </head><body>
   <div id="root"><style>
-
-
+@import url("../css/fonts.css");
+@import url("../css/icons.css");
 :root{
   --side:#0A2A1B;--side-on:#1C4C34;
   --bg:#EFF4E9;--card:#fff;--line:#DCE4D6;--line-soft:#E9EFE3;
@@ -152,215 +185,215 @@ tbody tr:hover .rowact{opacity:1}
 ::-webkit-scrollbar-thumb{background:#D3DECB;border-radius:6px;border:3px solid #fff}
 ::-webkit-scrollbar-track{background:transparent}
 </style>
-<div class="app">
-<aside class="side">
-<div class="brand">
-<span class="brand-mark"><i class="ti ti-plant-2"></i></span>
-<div class="brand-txt"><strong>AgriAcademy</strong><span>NÔNG NGHIỆP · CSE122</span></div>
+<div class="app" data-kid="1">
+<aside class="side" data-kid="1-1">
+<div class="brand" data-kid="1-1-1">
+<span class="brand-mark" data-kid="1-1-1-1"><i class="ti ti-plant-2" data-kid="1-1-1-1-1"></i></span>
+<div class="brand-txt" data-kid="1-1-1-2"><strong data-kid="1-1-1-2-1">AgriAcademy</strong><span data-kid="1-1-1-2-2">NÔNG NGHIỆP · CSE122</span></div>
 </div>
-<div class="season">
-<span class="season-label">VỤ ĐANG XEM</span>
-<button class="season-pick">
-<span class="crop-ico"><i class="ti ti-plant-2"></i></span>
-<span><strong>Lúa — Đông Xuân</strong><small>Ngày 56/125 · Đẻ nhánh</small></span>
-<i class="ti ti-chevron-down"></i>
+<div class="season" data-kid="1-1-2">
+<span class="season-label" data-kid="1-1-2-1">VỤ ĐANG XEM</span>
+<button class="season-pick" data-kid="1-1-2-2">
+<span class="crop-ico" data-kid="1-1-2-2-1"><i class="ti ti-plant-2" data-kid="1-1-2-2-1-1"></i></span>
+<span data-kid="1-1-2-2-2"><strong data-kid="1-1-2-2-2-1">Lúa — Đông Xuân</strong><small data-kid="1-1-2-2-2-2">Ngày 56/125 · Đẻ nhánh</small></span>
+<i class="ti ti-chevron-down" data-kid="1-1-2-2-3"></i>
 </button>
 </div>
-<nav class="nav">
-<p class="nav-label">GIẢNG DẠY</p>
-<a class="nav-item"><i class="ti ti-layout-dashboard"></i>Tổng quan lớp</a>
-<a class="nav-item"><i class="ti ti-users"></i>Lớp CSE122</a>
-<a class="nav-item"><i class="ti ti-notebook"></i>Bài giảng</a>
-<a class="nav-item on"><i class="ti ti-clipboard-text"></i>Bài tập</a>
-<a class="nav-item"><i class="ti ti-checklist"></i>Duyệt &amp; chấm<span class="nav-badge">8</span></a>
-<p class="nav-label">HỌC LIỆU</p>
-<a class="nav-item"><i class="ti ti-plant"></i>Hồ sơ cây trồng</a>
-<a class="nav-item"><i class="ti ti-bug"></i>Thư viện sâu bệnh</a>
-<p class="nav-label">BÁO CÁO</p>
-<a class="nav-item"><i class="ti ti-chart-line"></i>Tiến độ lớp</a>
-<a class="nav-item"><i class="ti ti-history"></i>Nhật ký hoạt động</a>
+<nav class="nav" data-kid="1-1-3">
+<p class="nav-label" data-kid="1-1-3-1">GIẢNG DẠY</p>
+<a class="nav-item" data-kid="1-1-3-2"><i class="ti ti-layout-dashboard" data-kid="1-1-3-2-1"></i>Tổng quan lớp</a>
+<a class="nav-item" data-kid="1-1-3-3"><i class="ti ti-users" data-kid="1-1-3-3-1"></i>Lớp CSE122</a>
+<a class="nav-item" data-kid="1-1-3-4"><i class="ti ti-notebook" data-kid="1-1-3-4-1"></i>Bài giảng</a>
+<a class="nav-item on" data-kid="1-1-3-5"><i class="ti ti-clipboard-text" data-kid="1-1-3-5-1"></i>Bài tập</a>
+<a class="nav-item" data-kid="1-1-3-6"><i class="ti ti-checklist" data-kid="1-1-3-6-1"></i>Duyệt &amp; chấm<span class="nav-badge" data-kid="1-1-3-6-2">8</span></a>
+<p class="nav-label" data-kid="1-1-3-7">HỌC LIỆU</p>
+<a class="nav-item" data-kid="1-1-3-8"><i class="ti ti-plant" data-kid="1-1-3-8-1"></i>Hồ sơ cây trồng</a>
+<a class="nav-item" data-kid="1-1-3-9"><i class="ti ti-bug" data-kid="1-1-3-9-1"></i>Thư viện sâu bệnh</a>
+<p class="nav-label" data-kid="1-1-3-10">BÁO CÁO</p>
+<a class="nav-item" data-kid="1-1-3-11"><i class="ti ti-chart-line" data-kid="1-1-3-11-1"></i>Tiến độ lớp</a>
+<a class="nav-item" data-kid="1-1-3-12"><i class="ti ti-history" data-kid="1-1-3-12-1"></i>Nhật ký hoạt động</a>
 </nav>
-<div class="side-foot">
-<div class="ava" style="background:#1D5238;color:#D8F0E1">TM</div>
-<div><strong>TS. Nguyễn Thị Mai</strong><small>Giảng viên · CSE122</small></div>
+<div class="side-foot" data-kid="1-1-4">
+<div class="ava" data-kid="1-1-4-1" style="background:#1D5238;color:#D8F0E1">TM</div>
+<div data-kid="1-1-4-2"><strong data-kid="1-1-4-2-1">TS. Nguyễn Thị Mai</strong><small data-kid="1-1-4-2-2">Giảng viên · CSE122</small></div>
 </div>
 </aside>
-<div class="main">
-<header class="topbar">
-<div class="search">
-<i class="ti ti-search"></i>
-<input aria-label="Tìm câu hỏi, bài tập, sinh viên" placeholder="Tìm câu hỏi, bài tập, sinh viên" type="search"/>
-<kbd>Ctrl K</kbd>
+<div class="main" data-kid="1-2">
+<header class="topbar" data-kid="1-2-1">
+<div class="search" data-kid="1-2-1-1">
+<i class="ti ti-search" data-kid="1-2-1-1-1"></i>
+<input aria-label="Tìm câu hỏi, bài tập, sinh viên" data-kid="1-2-1-1-2" placeholder="Tìm câu hỏi, bài tập, sinh viên" type="search"/>
+<kbd data-kid="1-2-1-1-3">Ctrl K</kbd>
 </div>
-<div class="top-actions">
-<button aria-label="Thông báo" class="icon-btn" title="Thông báo"><i class="ti ti-bell"></i><span class="dot"></span></button>
-<button aria-label="Trợ giúp" class="icon-btn" title="Trợ giúp"><i class="ti ti-help-circle"></i></button>
-<div class="ava top-ava" title="TS. Nguyễn Thị Mai">TM</div>
+<div class="top-actions" data-kid="1-2-1-2">
+<button aria-label="Thông báo" class="icon-btn" data-kid="1-2-1-2-1" title="Thông báo"><i class="ti ti-bell" data-kid="1-2-1-2-1-1"></i><span class="dot" data-kid="1-2-1-2-1-2"></span></button>
+<button aria-label="Trợ giúp" class="icon-btn" data-kid="1-2-1-2-2" title="Trợ giúp"><i class="ti ti-help-circle" data-kid="1-2-1-2-2-1"></i></button>
+<div class="ava top-ava" data-kid="1-2-1-2-3" title="TS. Nguyễn Thị Mai">TM</div>
 </div>
 </header>
-<main class="page">
-<div class="page-head">
-<div>
-<h1>Ngân hàng câu hỏi</h1>
-<p>CSE122 · 48 câu · dùng trong 5 bài tập · cập nhật 16/03</p>
+<main class="page" data-kid="1-2-2">
+<div class="page-head" data-kid="1-2-2-1">
+<div data-kid="1-2-2-1-1">
+<h1 data-kid="1-2-2-1-1-1">Ngân hàng câu hỏi</h1>
+<p data-kid="1-2-2-1-1-2">CSE122 · 48 câu · dùng trong 5 bài tập · cập nhật 16/03</p>
 </div>
-<div class="page-actions">
-<button class="btn"><i class="ti ti-upload"></i>Nhập từ tệp</button>
-<button class="btn primary"><i class="ti ti-plus"></i>Tạo câu hỏi</button>
+<div class="page-actions" data-kid="1-2-2-1-2">
+<button class="btn" data-kid="1-2-2-1-2-1"><i class="ti ti-upload" data-kid="1-2-2-1-2-1-1"></i>Nhập từ tệp</button>
+<button class="btn primary" data-kid="1-2-2-1-2-2"><i class="ti ti-plus" data-kid="1-2-2-1-2-2-1"></i>Tạo câu hỏi</button>
 </div>
 </div>
-<section class="filters card">
-<div class="f-search">
-<i class="ti ti-search"></i>
-<input aria-label="Tìm theo nội dung, đáp án" placeholder="Tìm theo nội dung, đáp án" type="search"/>
+<section class="filters card" data-kid="1-2-2-2">
+<div class="f-search" data-kid="1-2-2-2-1">
+<i class="ti ti-search" data-kid="1-2-2-2-1-1"></i>
+<input aria-label="Tìm theo nội dung, đáp án" data-kid="1-2-2-2-1-2" placeholder="Tìm theo nội dung, đáp án" type="search"/>
 </div>
-<select aria-label="Lọc theo cây trồng" class="f-select"><option>Cây Lúa</option><option>Ngô</option><option>Cà chua</option><option>Tất cả cây trồng</option></select>
-<select aria-label="Lọc theo giai đoạn" class="f-select"><option>Tất cả giai đoạn</option><option>Mạ</option><option>Đẻ nhánh</option><option>Làm đòng</option><option>Trổ – chín</option><option>Thu hoạch</option></select>
-<select aria-label="Lọc theo loại câu hỏi" class="f-select"><option>Tất cả loại câu</option><option>Chọn đáp án</option><option>Trả lời từng bước</option><option>Đoạn kỹ thuật</option></select>
-<select aria-label="Lọc theo bài giảng" class="f-select"><option>Tất cả bài giảng</option><option>Kiểm tra sâu bệnh</option><option>Bón phân đợt 1</option></select>
-<div class="spacer">Mới cập nhật trước</div>
+<select aria-label="Lọc theo cây trồng" class="f-select" data-kid="1-2-2-2-2"><option data-kid="1-2-2-2-2-1">Cây Lúa</option><option data-kid="1-2-2-2-2-2">Ngô</option><option data-kid="1-2-2-2-2-3">Cà chua</option><option data-kid="1-2-2-2-2-4">Tất cả cây trồng</option></select>
+<select aria-label="Lọc theo giai đoạn" class="f-select" data-kid="1-2-2-2-3"><option data-kid="1-2-2-2-3-1">Tất cả giai đoạn</option><option data-kid="1-2-2-2-3-2">Mạ</option><option data-kid="1-2-2-2-3-3">Đẻ nhánh</option><option data-kid="1-2-2-2-3-4">Làm đòng</option><option data-kid="1-2-2-2-3-5">Trổ – chín</option><option data-kid="1-2-2-2-3-6">Thu hoạch</option></select>
+<select aria-label="Lọc theo loại câu hỏi" class="f-select" data-kid="1-2-2-2-4"><option data-kid="1-2-2-2-4-1">Tất cả loại câu</option><option data-kid="1-2-2-2-4-2">Chọn đáp án</option><option data-kid="1-2-2-2-4-3">Trả lời từng bước</option><option data-kid="1-2-2-2-4-4">Đoạn kỹ thuật</option></select>
+<select aria-label="Lọc theo bài giảng" class="f-select" data-kid="1-2-2-2-5"><option data-kid="1-2-2-2-5-1">Tất cả bài giảng</option><option data-kid="1-2-2-2-5-2">Kiểm tra sâu bệnh</option><option data-kid="1-2-2-2-5-3">Bón phân đợt 1</option></select>
+<div class="spacer" data-kid="1-2-2-2-6">Mới cập nhật trước</div>
 </section>
-<div class="tabs">
-<button class="tab on">Tất cả <b>48</b></button>
-<button class="tab">Chưa dùng <b>12</b></button>
-<button class="tab warn">Thiếu đáp án <b>1</b></button>
-<button class="tab">Lưu trữ <b>6</b></button>
+<div class="tabs" data-kid="1-2-2-3">
+<button class="tab on" data-kid="1-2-2-3-1">Tất cả <b data-kid="1-2-2-3-1-1">48</b></button>
+<button class="tab" data-kid="1-2-2-3-2">Chưa dùng <b data-kid="1-2-2-3-2-1">12</b></button>
+<button class="tab warn" data-kid="1-2-2-3-3">Thiếu đáp án <b data-kid="1-2-2-3-3-1">1</b></button>
+<button class="tab" data-kid="1-2-2-3-4">Lưu trữ <b data-kid="1-2-2-3-4-1">6</b></button>
 </div>
-<div class="bank card">
-<div class="tbl">
-<table>
-<colgroup>
-<col style="width:38px"/><col style="width:auto"/><col style="width:132px"/><col style="width:142px"/><col style="width:122px"/><col style="width:86px"/><col style="width:36px"/>
+<div class="bank card" data-kid="1-2-2-4">
+<div class="tbl" data-kid="1-2-2-4-1">
+<table data-kid="1-2-2-4-1-1">
+<colgroup data-kid="1-2-2-4-1-1-1">
+<col data-kid="1-2-2-4-1-1-1-1" style="width:38px"/><col data-kid="1-2-2-4-1-1-1-2" style="width:auto"/><col data-kid="1-2-2-4-1-1-1-3" style="width:132px"/><col data-kid="1-2-2-4-1-1-1-4" style="width:142px"/><col data-kid="1-2-2-4-1-1-1-5" style="width:122px"/><col data-kid="1-2-2-4-1-1-1-6" style="width:86px"/><col data-kid="1-2-2-4-1-1-1-7" style="width:36px"/>
 </colgroup>
-<thead>
-<tr>
-<th><input aria-label="Chọn tất cả câu hỏi" class="cbx" id="selAll" type="checkbox"/></th>
-<th>Câu hỏi</th>
-<th>Loại câu</th>
-<th>Cây · giai đoạn</th>
-<th>Dùng trong</th>
-<th>Cập nhật</th>
-<th></th>
+<thead data-kid="1-2-2-4-1-1-2">
+<tr data-kid="1-2-2-4-1-1-2-1">
+<th data-kid="1-2-2-4-1-1-2-1-1"><input aria-label="Chọn tất cả câu hỏi" class="cbx" data-kid="1-2-2-4-1-1-2-1-1-1" id="selAll" type="checkbox"/></th>
+<th data-kid="1-2-2-4-1-1-2-1-2">Câu hỏi</th>
+<th data-kid="1-2-2-4-1-1-2-1-3">Loại câu</th>
+<th data-kid="1-2-2-4-1-1-2-1-4">Cây · giai đoạn</th>
+<th data-kid="1-2-2-4-1-1-2-1-5">Dùng trong</th>
+<th data-kid="1-2-2-4-1-1-2-1-6">Cập nhật</th>
+<th data-kid="1-2-2-4-1-1-2-1-7"></th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td><input aria-label="Chọn câu hỏi 1" class="cbx rowcbx" type="checkbox"/></td>
-<td class="qtext"><strong>Sâu cuốn lá gây hại ở bộ phận nào?</strong><span>4 phương án · đáp án B</span></td>
-<td><span class="chip mute">Chọn đáp án</span></td>
-<td class="muted">Lúa · Đẻ nhánh</td>
-<td class="used">Bài 21, Bài 19</td>
-<td class="muted">15/03</td>
-<td class="rowact"><i class="ti ti-dots" style="font-size:15px;color:#93A79A"></i></td>
+<tbody data-kid="1-2-2-4-1-1-3">
+<tr data-kid="1-2-2-4-1-1-3-1">
+<td data-kid="1-2-2-4-1-1-3-1-1"><input aria-label="Chọn câu hỏi 1" class="cbx rowcbx" data-kid="1-2-2-4-1-1-3-1-1-1" type="checkbox"/></td>
+<td class="qtext" data-kid="1-2-2-4-1-1-3-1-2"><strong data-kid="1-2-2-4-1-1-3-1-2-1">Sâu cuốn lá gây hại ở bộ phận nào?</strong><span data-kid="1-2-2-4-1-1-3-1-2-2">4 phương án · đáp án B</span></td>
+<td data-kid="1-2-2-4-1-1-3-1-3"><span class="chip mute" data-kid="1-2-2-4-1-1-3-1-3-1">Chọn đáp án</span></td>
+<td class="muted" data-kid="1-2-2-4-1-1-3-1-4">Lúa · Đẻ nhánh</td>
+<td class="used" data-kid="1-2-2-4-1-1-3-1-5">Bài 21, Bài 19</td>
+<td class="muted" data-kid="1-2-2-4-1-1-3-1-6">15/03</td>
+<td class="rowact" data-kid="1-2-2-4-1-1-3-1-7"><i class="ti ti-dots" data-kid="1-2-2-4-1-1-3-1-7-1" style="font-size:15px;color:#93A79A"></i></td>
 </tr>
-<tr>
-<td><input aria-label="Chọn câu hỏi 2" class="cbx rowcbx" type="checkbox"/></td>
-<td class="qtext"><strong>Ngưỡng phun trừ sâu cuốn lá trên lúa</strong><span>4 phương án · đáp án C</span></td>
-<td><span class="chip mute">Chọn đáp án</span></td>
-<td class="muted">Lúa · Đẻ nhánh</td>
-<td class="used">Bài 21</td>
-<td class="muted">15/03</td>
-<td class="rowact"><i class="ti ti-dots" style="font-size:15px;color:#93A79A"></i></td>
+<tr data-kid="1-2-2-4-1-1-3-2">
+<td data-kid="1-2-2-4-1-1-3-2-1"><input aria-label="Chọn câu hỏi 2" class="cbx rowcbx" data-kid="1-2-2-4-1-1-3-2-1-1" type="checkbox"/></td>
+<td class="qtext" data-kid="1-2-2-4-1-1-3-2-2"><strong data-kid="1-2-2-4-1-1-3-2-2-1">Ngưỡng phun trừ sâu cuốn lá trên lúa</strong><span data-kid="1-2-2-4-1-1-3-2-2-2">4 phương án · đáp án C</span></td>
+<td data-kid="1-2-2-4-1-1-3-2-3"><span class="chip mute" data-kid="1-2-2-4-1-1-3-2-3-1">Chọn đáp án</span></td>
+<td class="muted" data-kid="1-2-2-4-1-1-3-2-4">Lúa · Đẻ nhánh</td>
+<td class="used" data-kid="1-2-2-4-1-1-3-2-5">Bài 21</td>
+<td class="muted" data-kid="1-2-2-4-1-1-3-2-6">15/03</td>
+<td class="rowact" data-kid="1-2-2-4-1-1-3-2-7"><i class="ti ti-dots" data-kid="1-2-2-4-1-1-3-2-7-1" style="font-size:15px;color:#93A79A"></i></td>
 </tr>
-<tr class="on">
-<td><input aria-label="Chọn câu hỏi 3" checked="" class="cbx rowcbx" type="checkbox"/></td>
-<td class="qtext"><strong>Nhận diện triệu chứng sâu cuốn lá trên ruộng</strong><span>4 phương án · đáp án B</span></td>
-<td><span class="chip mute">Chọn đáp án</span></td>
-<td class="muted">Lúa · Đẻ nhánh</td>
-<td class="used">Bài 21</td>
-<td class="muted">15/03</td>
-<td class="rowact"><i class="ti ti-dots" style="font-size:15px;color:#93A79A"></i></td>
+<tr class="on" data-kid="1-2-2-4-1-1-3-3">
+<td data-kid="1-2-2-4-1-1-3-3-1"><input aria-label="Chọn câu hỏi 3" checked="" class="cbx rowcbx" data-kid="1-2-2-4-1-1-3-3-1-1" type="checkbox"/></td>
+<td class="qtext" data-kid="1-2-2-4-1-1-3-3-2"><strong data-kid="1-2-2-4-1-1-3-3-2-1">Nhận diện triệu chứng sâu cuốn lá trên ruộng</strong><span data-kid="1-2-2-4-1-1-3-3-2-2">4 phương án · đáp án B</span></td>
+<td data-kid="1-2-2-4-1-1-3-3-3"><span class="chip mute" data-kid="1-2-2-4-1-1-3-3-3-1">Chọn đáp án</span></td>
+<td class="muted" data-kid="1-2-2-4-1-1-3-3-4">Lúa · Đẻ nhánh</td>
+<td class="used" data-kid="1-2-2-4-1-1-3-3-5">Bài 21</td>
+<td class="muted" data-kid="1-2-2-4-1-1-3-3-6">15/03</td>
+<td class="rowact" data-kid="1-2-2-4-1-1-3-3-7"><i class="ti ti-dots" data-kid="1-2-2-4-1-1-3-3-7-1" style="font-size:15px;color:#93A79A"></i></td>
 </tr>
-<tr>
-<td><input aria-label="Chọn câu hỏi 4" class="cbx rowcbx" type="checkbox"/></td>
-<td class="qtext"><strong>Mực nước phù hợp sau bón phân đợt 1</strong><span>3 bước trả lời · đáp án mẫu</span></td>
-<td><span class="chip mute">Trả lời từng bước</span></td>
-<td class="muted">Lúa · Đẻ nhánh</td>
-<td class="used">Bài 22</td>
-<td class="muted">14/03</td>
-<td class="rowact"><i class="ti ti-dots" style="font-size:15px;color:#93A79A"></i></td>
+<tr data-kid="1-2-2-4-1-1-3-4">
+<td data-kid="1-2-2-4-1-1-3-4-1"><input aria-label="Chọn câu hỏi 4" class="cbx rowcbx" data-kid="1-2-2-4-1-1-3-4-1-1" type="checkbox"/></td>
+<td class="qtext" data-kid="1-2-2-4-1-1-3-4-2"><strong data-kid="1-2-2-4-1-1-3-4-2-1">Mực nước phù hợp sau bón phân đợt 1</strong><span data-kid="1-2-2-4-1-1-3-4-2-2">3 bước trả lời · đáp án mẫu</span></td>
+<td data-kid="1-2-2-4-1-1-3-4-3"><span class="chip mute" data-kid="1-2-2-4-1-1-3-4-3-1">Trả lời từng bước</span></td>
+<td class="muted" data-kid="1-2-2-4-1-1-3-4-4">Lúa · Đẻ nhánh</td>
+<td class="used" data-kid="1-2-2-4-1-1-3-4-5">Bài 22</td>
+<td class="muted" data-kid="1-2-2-4-1-1-3-4-6">14/03</td>
+<td class="rowact" data-kid="1-2-2-4-1-1-3-4-7"><i class="ti ti-dots" data-kid="1-2-2-4-1-1-3-4-7-1" style="font-size:15px;color:#93A79A"></i></td>
 </tr>
-<tr>
-<td><input aria-label="Chọn câu hỏi 5" class="cbx rowcbx" type="checkbox"/></td>
-<td class="qtext"><strong>Tính lượng NPK 16-16-8 cho ô 500 m²</strong><span>Đoạn kỹ thuật · 2 bước</span></td>
-<td><span class="chip mute">Đoạn kỹ thuật</span></td>
-<td class="muted">Lúa · Đẻ nhánh</td>
-<td class="used">Bài 20</td>
-<td class="muted">12/03</td>
-<td class="rowact"><i class="ti ti-dots" style="font-size:15px;color:#93A79A"></i></td>
+<tr data-kid="1-2-2-4-1-1-3-5">
+<td data-kid="1-2-2-4-1-1-3-5-1"><input aria-label="Chọn câu hỏi 5" class="cbx rowcbx" data-kid="1-2-2-4-1-1-3-5-1-1" type="checkbox"/></td>
+<td class="qtext" data-kid="1-2-2-4-1-1-3-5-2"><strong data-kid="1-2-2-4-1-1-3-5-2-1">Tính lượng NPK 16-16-8 cho ô 500 m²</strong><span data-kid="1-2-2-4-1-1-3-5-2-2">Đoạn kỹ thuật · 2 bước</span></td>
+<td data-kid="1-2-2-4-1-1-3-5-3"><span class="chip mute" data-kid="1-2-2-4-1-1-3-5-3-1">Đoạn kỹ thuật</span></td>
+<td class="muted" data-kid="1-2-2-4-1-1-3-5-4">Lúa · Đẻ nhánh</td>
+<td class="used" data-kid="1-2-2-4-1-1-3-5-5">Bài 20</td>
+<td class="muted" data-kid="1-2-2-4-1-1-3-5-6">12/03</td>
+<td class="rowact" data-kid="1-2-2-4-1-1-3-5-7"><i class="ti ti-dots" data-kid="1-2-2-4-1-1-3-5-7-1" style="font-size:15px;color:#93A79A"></i></td>
 </tr>
-<tr>
-<td><input aria-label="Chọn câu hỏi 6" class="cbx rowcbx" type="checkbox"/></td>
-<td class="qtext"><strong>Giai đoạn nào cần giữ nước nông 3–5 cm?</strong><span>4 phương án · đáp án A</span></td>
-<td><span class="chip mute">Chọn đáp án</span></td>
-<td class="muted">Lúa · Mạ</td>
-<td class="muted">Chưa dùng</td>
-<td class="muted">10/03</td>
-<td class="rowact"><i class="ti ti-dots" style="font-size:15px;color:#93A79A"></i></td>
+<tr data-kid="1-2-2-4-1-1-3-6">
+<td data-kid="1-2-2-4-1-1-3-6-1"><input aria-label="Chọn câu hỏi 6" class="cbx rowcbx" data-kid="1-2-2-4-1-1-3-6-1-1" type="checkbox"/></td>
+<td class="qtext" data-kid="1-2-2-4-1-1-3-6-2"><strong data-kid="1-2-2-4-1-1-3-6-2-1">Giai đoạn nào cần giữ nước nông 3–5 cm?</strong><span data-kid="1-2-2-4-1-1-3-6-2-2">4 phương án · đáp án A</span></td>
+<td data-kid="1-2-2-4-1-1-3-6-3"><span class="chip mute" data-kid="1-2-2-4-1-1-3-6-3-1">Chọn đáp án</span></td>
+<td class="muted" data-kid="1-2-2-4-1-1-3-6-4">Lúa · Mạ</td>
+<td class="muted" data-kid="1-2-2-4-1-1-3-6-5">Chưa dùng</td>
+<td class="muted" data-kid="1-2-2-4-1-1-3-6-6">10/03</td>
+<td class="rowact" data-kid="1-2-2-4-1-1-3-6-7"><i class="ti ti-dots" data-kid="1-2-2-4-1-1-3-6-7-1" style="font-size:15px;color:#93A79A"></i></td>
 </tr>
-<tr>
-<td><input aria-label="Chọn câu hỏi 7" class="cbx rowcbx" type="checkbox"/></td>
-<td class="qtext"><strong>Dấu hiệu bệnh đạo ôn trên lá lúa</strong><span>4 phương án · đáp án D</span></td>
-<td><span class="chip mute">Chọn đáp án</span></td>
-<td class="muted">Lúa · Đẻ nhánh</td>
-<td class="used">Bài 19</td>
-<td class="muted">08/03</td>
-<td class="rowact"><i class="ti ti-dots" style="font-size:15px;color:#93A79A"></i></td>
+<tr data-kid="1-2-2-4-1-1-3-7">
+<td data-kid="1-2-2-4-1-1-3-7-1"><input aria-label="Chọn câu hỏi 7" class="cbx rowcbx" data-kid="1-2-2-4-1-1-3-7-1-1" type="checkbox"/></td>
+<td class="qtext" data-kid="1-2-2-4-1-1-3-7-2"><strong data-kid="1-2-2-4-1-1-3-7-2-1">Dấu hiệu bệnh đạo ôn trên lá lúa</strong><span data-kid="1-2-2-4-1-1-3-7-2-2">4 phương án · đáp án D</span></td>
+<td data-kid="1-2-2-4-1-1-3-7-3"><span class="chip mute" data-kid="1-2-2-4-1-1-3-7-3-1">Chọn đáp án</span></td>
+<td class="muted" data-kid="1-2-2-4-1-1-3-7-4">Lúa · Đẻ nhánh</td>
+<td class="used" data-kid="1-2-2-4-1-1-3-7-5">Bài 19</td>
+<td class="muted" data-kid="1-2-2-4-1-1-3-7-6">08/03</td>
+<td class="rowact" data-kid="1-2-2-4-1-1-3-7-7"><i class="ti ti-dots" data-kid="1-2-2-4-1-1-3-7-7-1" style="font-size:15px;color:#93A79A"></i></td>
 </tr>
-<tr>
-<td><input aria-label="Chọn câu hỏi 8" class="cbx rowcbx" type="checkbox"/></td>
-<td class="qtext"><strong>Sâu đục thân gây hại nặng ở giai đoạn nào?</strong><span>4 phương án · đáp án B</span></td>
-<td><span class="chip mute">Chọn đáp án</span></td>
-<td class="muted">Lúa · Trổ – chín</td>
-<td class="muted">Chưa dùng</td>
-<td class="muted">05/03</td>
-<td class="rowact"><i class="ti ti-dots" style="font-size:15px;color:#93A79A"></i></td>
+<tr data-kid="1-2-2-4-1-1-3-8">
+<td data-kid="1-2-2-4-1-1-3-8-1"><input aria-label="Chọn câu hỏi 8" class="cbx rowcbx" data-kid="1-2-2-4-1-1-3-8-1-1" type="checkbox"/></td>
+<td class="qtext" data-kid="1-2-2-4-1-1-3-8-2"><strong data-kid="1-2-2-4-1-1-3-8-2-1">Sâu đục thân gây hại nặng ở giai đoạn nào?</strong><span data-kid="1-2-2-4-1-1-3-8-2-2">4 phương án · đáp án B</span></td>
+<td data-kid="1-2-2-4-1-1-3-8-3"><span class="chip mute" data-kid="1-2-2-4-1-1-3-8-3-1">Chọn đáp án</span></td>
+<td class="muted" data-kid="1-2-2-4-1-1-3-8-4">Lúa · Trổ – chín</td>
+<td class="muted" data-kid="1-2-2-4-1-1-3-8-5">Chưa dùng</td>
+<td class="muted" data-kid="1-2-2-4-1-1-3-8-6">05/03</td>
+<td class="rowact" data-kid="1-2-2-4-1-1-3-8-7"><i class="ti ti-dots" data-kid="1-2-2-4-1-1-3-8-7-1" style="font-size:15px;color:#93A79A"></i></td>
 </tr>
-<tr>
-<td><input aria-label="Chọn câu hỏi 9" class="cbx rowcbx" type="checkbox"/></td>
-<td class="qtext"><strong>Cách xử lý rơm rạ sau thu hoạch</strong><span>4 phương án · <b style="color:#A2721F;font-weight:600">chưa có đáp án đúng</b></span></td>
-<td><span class="chip mute">Chọn đáp án</span></td>
-<td class="muted">Lúa · Thu hoạch</td>
-<td class="muted">Chưa dùng</td>
-<td class="muted">02/03</td>
-<td class="rowact"><i class="ti ti-dots" style="font-size:15px;color:#93A79A"></i></td>
+<tr data-kid="1-2-2-4-1-1-3-9">
+<td data-kid="1-2-2-4-1-1-3-9-1"><input aria-label="Chọn câu hỏi 9" class="cbx rowcbx" data-kid="1-2-2-4-1-1-3-9-1-1" type="checkbox"/></td>
+<td class="qtext" data-kid="1-2-2-4-1-1-3-9-2"><strong data-kid="1-2-2-4-1-1-3-9-2-1">Cách xử lý rơm rạ sau thu hoạch</strong><span data-kid="1-2-2-4-1-1-3-9-2-2">4 phương án · <b data-kid="1-2-2-4-1-1-3-9-2-2-1" style="color:#A2721F;font-weight:600">chưa có đáp án đúng</b></span></td>
+<td data-kid="1-2-2-4-1-1-3-9-3"><span class="chip mute" data-kid="1-2-2-4-1-1-3-9-3-1">Chọn đáp án</span></td>
+<td class="muted" data-kid="1-2-2-4-1-1-3-9-4">Lúa · Thu hoạch</td>
+<td class="muted" data-kid="1-2-2-4-1-1-3-9-5">Chưa dùng</td>
+<td class="muted" data-kid="1-2-2-4-1-1-3-9-6">02/03</td>
+<td class="rowact" data-kid="1-2-2-4-1-1-3-9-7"><i class="ti ti-dots" data-kid="1-2-2-4-1-1-3-9-7-1" style="font-size:15px;color:#93A79A"></i></td>
 </tr>
 </tbody>
 </table>
-<div class="bulkbar">
-<strong>Đã chọn 1 câu</strong>
-<div class="acts">
-<button class="btn sm">Bỏ chọn</button>
-<button class="btn sm primary"><i class="ti ti-plus"></i>Thêm vào bài tập</button>
+<div class="bulkbar" data-kid="1-2-2-4-1-2">
+<strong data-kid="1-2-2-4-1-2-1">Đã chọn 1 câu</strong>
+<div class="acts" data-kid="1-2-2-4-1-2-2">
+<button class="btn sm" data-kid="1-2-2-4-1-2-2-1">Bỏ chọn</button>
+<button class="btn sm primary" data-kid="1-2-2-4-1-2-2-2"><i class="ti ti-plus" data-kid="1-2-2-4-1-2-2-2-1"></i>Thêm vào bài tập</button>
 </div>
 </div>
-<div class="tblfoot"><span>1–9 / 48 câu</span><button class="btn sm">Trang tiếp <i class="ti ti-arrow-right"></i></button></div>
+<div class="tblfoot" data-kid="1-2-2-4-1-3"><span data-kid="1-2-2-4-1-3-1">1–9 / 48 câu</span><button class="btn sm" data-kid="1-2-2-4-1-3-2">Trang tiếp <i class="ti ti-arrow-right" data-kid="1-2-2-4-1-3-2-1"></i></button></div>
 </div>
-<aside class="preview">
-<div class="pv-head"><span>CÂU HỎI ĐANG CHỌN</span><span class="chip ok">Đủ đáp án</span></div>
-<div class="pv-body">
-<p class="pv-q">Trên ruộng lúa giai đoạn đẻ nhánh, 22/50 khóm có lá bị cuốn thành ống dọc theo gân lá, mặt lá còn lại bị ăn trắng. Dấu hiệu này phù hợp với loài gây hại nào?</p>
-<div class="pv-meta"><span class="chip brand">Chọn đáp án</span><span class="chip mute">2 điểm</span><span class="chip mute">Lúa · Đẻ nhánh</span></div>
-<div class="pv-label">Phương án<span>Đáp án đúng: B</span></div>
-<div class="pv-opt"><span class="ltr">A</span><p>Rầy nâu (Nilaparvata lugens)</p></div>
-<div class="pv-opt correct"><span class="ltr">B</span><p>Sâu cuốn lá nhỏ (Cnaphalocrocis medinalis)</p></div>
-<div class="pv-opt"><span class="ltr">C</span><p>Bọ trĩ (Thrips palmi)</p></div>
-<div class="pv-opt"><span class="ltr">D</span><p>Sâu đục thân (Scirpophaga incertulas)</p></div>
-<div class="pv-label">Giải thích<span>3 bước</span></div>
-<div class="pv-steps">
-<div class="pv-step"><span class="n">1</span><span>Lá bị cuốn thành ống dọc gân lá, phần còn lại bị ăn trắng.</span></div>
-<div class="pv-step"><span class="n">2</span><span>Sâu non sống trong ống lá — đặc trưng của sâu cuốn lá nhỏ.</span></div>
-<div class="pv-step"><span class="n">3</span><span>Các loài còn lại gây vết khác: chích hút gốc, lá xoăn, chết đòng.</span></div>
+<aside class="preview" data-kid="1-2-2-4-2">
+<div class="pv-head" data-kid="1-2-2-4-2-1"><span data-kid="1-2-2-4-2-1-1">CÂU HỎI ĐANG CHỌN</span><span class="chip ok" data-kid="1-2-2-4-2-1-2">Đủ đáp án</span></div>
+<div class="pv-body" data-kid="1-2-2-4-2-2">
+<p class="pv-q" data-kid="1-2-2-4-2-2-1">Trên ruộng lúa giai đoạn đẻ nhánh, 22/50 khóm có lá bị cuốn thành ống dọc theo gân lá, mặt lá còn lại bị ăn trắng. Dấu hiệu này phù hợp với loài gây hại nào?</p>
+<div class="pv-meta" data-kid="1-2-2-4-2-2-2"><span class="chip brand" data-kid="1-2-2-4-2-2-2-1">Chọn đáp án</span><span class="chip mute" data-kid="1-2-2-4-2-2-2-2">2 điểm</span><span class="chip mute" data-kid="1-2-2-4-2-2-2-3">Lúa · Đẻ nhánh</span></div>
+<div class="pv-label" data-kid="1-2-2-4-2-2-3">Phương án<span data-kid="1-2-2-4-2-2-3-1">Đáp án đúng: B</span></div>
+<div class="pv-opt" data-kid="1-2-2-4-2-2-4"><span class="ltr" data-kid="1-2-2-4-2-2-4-1">A</span><p data-kid="1-2-2-4-2-2-4-2">Rầy nâu (Nilaparvata lugens)</p></div>
+<div class="pv-opt correct" data-kid="1-2-2-4-2-2-5"><span class="ltr" data-kid="1-2-2-4-2-2-5-1">B</span><p data-kid="1-2-2-4-2-2-5-2">Sâu cuốn lá nhỏ (Cnaphalocrocis medinalis)</p></div>
+<div class="pv-opt" data-kid="1-2-2-4-2-2-6"><span class="ltr" data-kid="1-2-2-4-2-2-6-1">C</span><p data-kid="1-2-2-4-2-2-6-2">Bọ trĩ (Thrips palmi)</p></div>
+<div class="pv-opt" data-kid="1-2-2-4-2-2-7"><span class="ltr" data-kid="1-2-2-4-2-2-7-1">D</span><p data-kid="1-2-2-4-2-2-7-2">Sâu đục thân (Scirpophaga incertulas)</p></div>
+<div class="pv-label" data-kid="1-2-2-4-2-2-8">Giải thích<span data-kid="1-2-2-4-2-2-8-1">3 bước</span></div>
+<div class="pv-steps" data-kid="1-2-2-4-2-2-9">
+<div class="pv-step" data-kid="1-2-2-4-2-2-9-1"><span class="n" data-kid="1-2-2-4-2-2-9-1-1">1</span><span data-kid="1-2-2-4-2-2-9-1-2">Lá bị cuốn thành ống dọc gân lá, phần còn lại bị ăn trắng.</span></div>
+<div class="pv-step" data-kid="1-2-2-4-2-2-9-2"><span class="n" data-kid="1-2-2-4-2-2-9-2-1">2</span><span data-kid="1-2-2-4-2-2-9-2-2">Sâu non sống trong ống lá — đặc trưng của sâu cuốn lá nhỏ.</span></div>
+<div class="pv-step" data-kid="1-2-2-4-2-2-9-3"><span class="n" data-kid="1-2-2-4-2-2-9-3-1">3</span><span data-kid="1-2-2-4-2-2-9-3-2">Các loài còn lại gây vết khác: chích hút gốc, lá xoăn, chết đòng.</span></div>
 </div>
-<div class="pv-label">Dùng trong</div>
-<div class="used-box">
-<div class="used-row"><strong>Bài 21 · Nhận biết sâu cuốn lá nhỏ</strong><span class="chip ok">Đang giao</span></div>
-<div class="used-row"><strong>Bài 19 · Kiểm tra sâu bệnh</strong><span class="chip mute">Đã chấm</span></div>
+<div class="pv-label" data-kid="1-2-2-4-2-2-10">Dùng trong</div>
+<div class="used-box" data-kid="1-2-2-4-2-2-11">
+<div class="used-row" data-kid="1-2-2-4-2-2-11-1"><strong data-kid="1-2-2-4-2-2-11-1-1">Bài 21 · Nhận biết sâu cuốn lá nhỏ</strong><span class="chip ok" data-kid="1-2-2-4-2-2-11-1-2">Đang giao</span></div>
+<div class="used-row" data-kid="1-2-2-4-2-2-11-2"><strong data-kid="1-2-2-4-2-2-11-2-1">Bài 19 · Kiểm tra sâu bệnh</strong><span class="chip mute" data-kid="1-2-2-4-2-2-11-2-2">Đã chấm</span></div>
 </div>
 </div>
-<div class="pv-foot">
-<button class="btn" style="flex:0 0 auto"><i class="ti ti-pencil"></i>Sửa</button>
-<button class="btn primary" style="white-space:nowrap"><i class="ti ti-plus"></i>Thêm vào đề</button>
+<div class="pv-foot" data-kid="1-2-2-4-2-3">
+<button class="btn" data-kid="1-2-2-4-2-3-1" style="flex:0 0 auto"><i class="ti ti-pencil" data-kid="1-2-2-4-2-3-1-1"></i>Sửa</button>
+<button class="btn primary" data-kid="1-2-2-4-2-3-2" style="white-space:nowrap"><i class="ti ti-plus" data-kid="1-2-2-4-2-3-2-1"></i>Thêm vào đề</button>
 </div>
 </aside>
 </div>
@@ -368,44 +401,900 @@ tbody tr:hover .rowact{opacity:1}
 </div>
 </div>
 <script>
-(function(){
-  var rows=[].slice.call(document.querySelectorAll('tbody tr'));
-  rows.forEach(function(r){
-    r.addEventListener('click',function(e){
-      if(e.target.classList.contains('cbx')) return;
-      rows.forEach(function(x){ x.classList.toggle('on', x===r); });
+/* ==== local-js/aa.js (inlined) ==== */
+/* AgriAcademy — tiện ích dùng chung cho bản local M09–M15 (thuần trình duyệt, không phụ thuộc). */
+(function () {
+  var NS = 'agri-local-';
+  var mem = {};
+
+  /* ---------- lưu trữ ---------- */
+  function log(action, detail) {
+    var raw = null;
+    try { raw = localStorage.getItem(NS + 'activity-log'); } catch (e) {}
+    if (raw == null) { try { raw = sessionStorage.getItem(NS + 'activity-log'); } catch (e) {} }
+    if (raw == null) raw = mem['activity-log'] || null;
+    var list = [];
+    try { list = raw ? JSON.parse(raw) : []; } catch (e) { list = []; }
+    if (!Array.isArray(list)) list = [];
+    list.unshift({
+      at: now(),
+      action: String(action || 'Thao tác').slice(0, 140),
+      detail: String(detail || '').slice(0, 700),
+      actor: 'TS. Nguyễn Thị Mai'
     });
-  });
-  function refreshBulk(){
-    var n=document.querySelectorAll('.rowcbx:checked').length;
-    var bar=document.querySelector('.bulkbar strong');
-    if(bar) bar.textContent='Đã chọn '+n+' câu';
+    store('activity-log', list.slice(0, 200));
   }
-  document.querySelectorAll('.rowcbx').forEach(function(c){
-    c.addEventListener('change',function(){
-      c.closest('tr').classList.toggle('on', c.checked);
-      refreshBulk();
-    });
-  });
-  var all=document.getElementById('selAll');
-  if(all){
-    all.addEventListener('change',function(){
-      document.querySelectorAll('.rowcbx').forEach(function(c){
-        c.checked=all.checked;
-        c.closest('tr').classList.toggle('on', c.checked);
+  function store(key, val) {
+    var raw = JSON.stringify(val);
+    mem[key] = raw;
+    try { localStorage.setItem(NS + key, raw); return true; }
+    catch (e) {
+      try {
+        localStorage.removeItem(NS + key); // đừng để bản cũ trong localStorage che bản mới
+        sessionStorage.setItem(NS + key, raw);
+      } catch (e2) {}
+      return false;
+    }
+  }
+  function load(key, def) {
+    var raw = null;
+    try { raw = localStorage.getItem(NS + key); } catch (e) {}
+    if (raw == null) { try { raw = sessionStorage.getItem(NS + key); } catch (e) {} }
+    if (raw == null) raw = (key in mem) ? mem[key] : null;
+    if (raw == null) return def;
+    try { return JSON.parse(raw); } catch (e) { return def; }
+  }
+  function del(key) {
+    delete mem[key];
+    try { localStorage.removeItem(NS + key); } catch (e) {}
+    try { sessionStorage.removeItem(NS + key); } catch (e) {}
+  }
+
+  /* ---------- tiện ích ---------- */
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function now() {
+    var d = new Date();
+    return pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+  function uid(p) { return (p || 'id') + '-' + Date.now().toString(36) + Math.floor(Math.random() * 1e4).toString(36); }
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function go(url) { if (window.__AA_ROUTE__) { window.__AA_ROUTE__(url); return; } window.location.href = url; }
+
+  /* ---------- CSS dùng chung (toast, modal, form, menu) ---------- */
+  function injectCss() {
+    if (document.getElementById('aa-css')) return;
+    var st = document.createElement('style');
+    st.id = 'aa-css';
+    st.textContent =
+      '.aa-toast-wrap{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99999;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}' +
+      '.aa-toast{background:#0A2A1B;color:#fff;font:600 12.5px/1.45 "VN",system-ui,sans-serif;padding:9px 14px;border-radius:10px;box-shadow:0 12px 30px -10px rgba(0,0,0,.45);max-width:560px;text-align:center}' +
+      '.aa-toast.ok{background:#14573A}.aa-toast.err{background:#8B3F33}.aa-toast.warn{background:#6C4E1E}' +
+      '.aa-mask{position:fixed;inset:0;background:rgba(8,26,17,.55);z-index:90000;display:grid;place-items:center;padding:24px}' +
+      '.aa-modal{background:#fff;border-radius:16px;width:min(480px,100%);max-height:88vh;display:flex;flex-direction:column;box-shadow:0 30px 80px -20px rgba(0,0,0,.5);color:#14261C;font:500 13px/1.5 "VN",system-ui,sans-serif;text-align:left}' +
+      '.aa-mh{padding:15px 18px 12px;border-bottom:1px solid #E9EFE3;display:flex;align-items:center;gap:10px}' +
+      '.aa-mh h3{font-size:15px;font-weight:700;flex:1;margin:0}' +
+      '.aa-mx{width:30px;height:30px;border-radius:8px;border:none;background:none;color:#6C8175;font-size:20px;line-height:1;cursor:pointer}' +
+      '.aa-mx:hover{background:#F1F6EC}' +
+      '.aa-mb{padding:14px 18px;overflow:auto;display:flex;flex-direction:column;gap:11px}' +
+      '.aa-mb p{margin:0}' +
+      '.aa-mf{padding:12px 18px;border-top:1px solid #E9EFE3;display:flex;justify-content:flex-end;gap:8px;background:#FCFDFA;border-radius:0 0 16px 16px}' +
+      '.aa-btn{height:34px;padding:0 13px;border-radius:9px;border:1px solid #DCE4D6;background:#fff;font:600 12.5px/1 "VN",system-ui,sans-serif;color:#14261C;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}' +
+      '.aa-btn:hover{border-color:#C3D3BE}.aa-btn.primary{background:#14573A;border-color:#14573A;color:#fff}' +
+      '.aa-btn.danger{border-color:#E7C1B7;color:#8B3F33}.aa-btn[disabled]{opacity:.5;cursor:not-allowed}' +
+      '.aa-field{display:flex;flex-direction:column;gap:4px}' +
+      '.aa-field>label{font-size:11.5px;font-weight:600;color:#6A7F72}' +
+      '.aa-field input,.aa-field select,.aa-field textarea{width:100%;box-sizing:border-box;border:1px solid #DCE4D6;border-radius:9px;background:#fff;padding:8px 10px;font:500 12.5px/1.5 "VN",system-ui,sans-serif;color:#14261C}' +
+      '.aa-field textarea{min-height:74px;resize:vertical}' +
+      '.aa-field input:focus,.aa-field select:focus,.aa-field textarea:focus{outline:none;border-color:#1F7A50;box-shadow:0 0 0 3px rgba(31,122,80,.13)}' +
+      '.aa-field .hint{font-size:11px;color:#87978D}' +
+      '.aa-check{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:500;cursor:pointer}' +
+      '.aa-check input{width:16px;height:16px;accent-color:#1F7A50}' +
+      '.aa-grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}' +
+      '.aa-ferr{display:none;color:#8B3F33;background:#FBE7E2;border-radius:8px;padding:7px 9px;font-size:11.5px;font-weight:500}' +
+      '.aa-ferr.on{display:block}' +
+      '.aa-menu{position:fixed;z-index:95000;background:#fff;border:1px solid #DCE4D6;border-radius:11px;box-shadow:0 18px 40px -16px rgba(10,42,27,.45);padding:5px;min-width:180px;font:500 12.5px/1.3 "VN",system-ui,sans-serif;color:#14261C}' +
+      '.aa-menu button{display:flex;width:100%;align-items:center;gap:8px;text-align:left;padding:8px 10px;border:none;background:none;border-radius:7px;font:inherit;color:inherit;cursor:pointer}' +
+      '.aa-menu button:hover{background:#F1F7EC}.aa-menu button.on{background:#E9F6EE;color:#14573A;font-weight:700}' +
+      '.aa-menu button.danger{color:#8B3F33}.aa-menu button[disabled]{opacity:.45;cursor:not-allowed}' +
+      '.aa-menu .sep{height:1px;background:#E9EFE3;margin:4px 2px}' +
+      '.aa-menu .lab{padding:6px 10px 3px;font-size:10.5px;font-weight:700;letter-spacing:.06em;color:#87978D;text-transform:uppercase}';
+    document.head.appendChild(st);
+  }
+
+  /* ---------- toast ---------- */
+  function toast(msg, kind, ms) {
+    injectCss();
+    var wrap = document.querySelector('.aa-toast-wrap');
+    if (!wrap) { wrap = document.createElement('div'); wrap.className = 'aa-toast-wrap'; document.body.appendChild(wrap); }
+    var t = document.createElement('div');
+    t.className = 'aa-toast' + (kind ? ' ' + kind : '');
+    t.textContent = msg;
+    wrap.appendChild(t);
+    setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, ms || (kind === 'err' ? 4200 : 2800));
+  }
+
+  /* ---------- modal ---------- */
+  function modal(opts) {
+    injectCss();
+    opts = opts || {};
+    var mask = document.createElement('div');
+    mask.className = 'aa-mask';
+    mask.innerHTML = '<div class="aa-modal" role="dialog" aria-modal="true" style="width:min(' + (opts.width || 480) + 'px,100%)">' +
+      '<div class="aa-mh"><h3></h3><button type="button" class="aa-mx" aria-label="Đóng">&times;</button></div>' +
+      '<div class="aa-mb"></div><div class="aa-mf"></div></div>';
+    mask.querySelector('.aa-mh h3').textContent = opts.title || '';
+    var body = mask.querySelector('.aa-mb');
+    var foot = mask.querySelector('.aa-mf');
+    if (typeof opts.html === 'string') body.innerHTML = opts.html;
+    else if (opts.body) body.appendChild(opts.body);
+    var closed = false;
+    function close() {
+      if (closed) return; closed = true;
+      document.removeEventListener('keydown', onKey, true);
+      if (mask.parentNode) mask.parentNode.removeChild(mask);
+      if (opts.onClose) opts.onClose();
+    }
+    function onKey(e) { if (e.key === 'Escape') { e.stopPropagation(); close(); } }
+    document.addEventListener('keydown', onKey, true);
+    mask.addEventListener('mousedown', function (e) { if (e.target === mask) close(); });
+    mask.querySelector('.aa-mx').addEventListener('click', close);
+    (opts.buttons || []).forEach(function (b) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'aa-btn' + (b.kind ? ' ' + b.kind : '');
+      btn.textContent = b.label;
+      btn.addEventListener('click', function () {
+        if (b.onClick) { var r = b.onClick(close, mask); if (r === false) return; }
+        if (b.close !== false) close();
       });
-      refreshBulk();
+      foot.appendChild(btn);
+    });
+    if (!opts.buttons || !opts.buttons.length) foot.style.display = 'none';
+    document.body.appendChild(mask);
+    var first = mask.querySelector('input,select,textarea,button.primary,.aa-mf button');
+    if (first && opts.focus !== false) setTimeout(function () { try { first.focus(); } catch (e) {} }, 30);
+    return { close: close, root: mask, body: body, foot: foot };
+  }
+  function confirm(opts, onOk) {
+    modal({
+      title: opts.title || 'Xác nhận',
+      width: opts.width || 440,
+      html: '<p>' + (opts.html || esc(opts.text || '')) + '</p>',
+      buttons: [
+        { label: opts.cancel || 'Hủy' },
+        { label: opts.ok || 'Đồng ý', kind: opts.danger ? 'primary' : 'primary', onClick: function () { if (onOk) onOk(); } }
+      ]
     });
   }
-  document.querySelectorAll('.tab').forEach(function(t){
-    t.addEventListener('click',function(){
-      document.querySelectorAll('.tab').forEach(function(x){ x.classList.toggle('on', x===t); });
+  function alert(title, html) { modal({ title: title, html: html, buttons: [{ label: 'Đóng', kind: 'primary' }] }); }
+
+  /* ---------- form ---------- */
+  function form(opts) {
+    var m = modal({ title: opts.title, width: opts.width || 460, buttons: [], focus: false });
+    var err = document.createElement('div'); err.className = 'aa-ferr';
+    var inputs = {};
+    var wrap = document.createElement('div');
+    wrap.style.display = 'flex'; wrap.style.flexDirection = 'column'; wrap.style.gap = '10px';
+    var gridOpen = false;
+    function ensureWrap() { if (gridOpen) { gridOpen = false; } }
+    (opts.fields || []).forEach(function (f, idx) {
+      if (f.grid === 'start') { wrap.insertAdjacentHTML('beforeend', '<div class="aa-grid2"></div>'); gridOpen = true; }
+      var target = gridOpen ? wrap.lastElementChild : wrap;
+      var row = document.createElement('div'); row.className = 'aa-field';
+      var id = 'aa-f-' + idx + '-' + Date.now();
+      var html = '';
+      if (f.type === 'checkbox') {
+        html = '<label class="aa-check"><input type="checkbox" id="' + id + '"' + (f.value ? ' checked' : '') + '> ' + esc(f.label) + '</label>';
+      } else {
+        html = '<label for="' + id + '">' + esc(f.label) + (f.required ? ' *' : '') + '</label>';
+        if (f.type === 'select') {
+          html += '<select id="' + id + '">' + (f.options || []).map(function (o) {
+            var val = typeof o === 'object' ? o.value : o, lab = typeof o === 'object' ? o.label : o;
+            return '<option value="' + esc(val) + '"' + (String(val) === String(f.value == null ? '' : f.value) ? ' selected' : '') + '>' + esc(lab) + '</option>';
+          }).join('') + '</select>';
+        } else if (f.type === 'textarea') {
+          html += '<textarea id="' + id + '" placeholder="' + esc(f.placeholder || '') + '">' + esc(f.value || '') + '</textarea>';
+        } else {
+          html += '<input id="' + id + '" type="' + esc(f.type || 'text') + '" value="' + esc(f.value == null ? '' : f.value) + '" placeholder="' + esc(f.placeholder || '') + '"' +
+            (f.min != null ? ' min="' + esc(f.min) + '"' : '') + (f.step ? ' step="' + esc(f.step) + '"' : '') + (f.required ? ' required' : '') + '>';
+        }
+        if (f.hint) html += '<span class="hint">' + esc(f.hint) + '</span>';
+      }
+      row.innerHTML = html;
+      target.appendChild(row);
+      var el = row.querySelector('#' + id);
+      inputs[f.name] = { el: el, f: f };
     });
+    m.body.appendChild(wrap);
+    m.body.appendChild(err);
+    m.foot.style.display = 'flex';
+    var cancel = document.createElement('button'); cancel.type = 'button'; cancel.className = 'aa-btn'; cancel.textContent = opts.cancel || 'Hủy';
+    cancel.addEventListener('click', m.close);
+    var ok = document.createElement('button'); ok.type = 'button'; ok.className = 'aa-btn primary'; ok.textContent = opts.submit || 'Lưu';
+    ok.addEventListener('click', function () {
+      err.className = 'aa-ferr';
+      var vals = {}, firstBad = null;
+      (opts.fields || []).forEach(function (f) {
+        var el = inputs[f.name].el;
+        var v = f.type === 'checkbox' ? el.checked : el.value.trim();
+        if (f.type === 'number' && v !== '') v = Number(v);
+        if (f.required && (v === '' || v == null || v === false)) { if (!firstBad) firstBad = { el: el, f: f }; }
+        vals[f.name] = v;
+      });
+      if (firstBad) {
+        err.textContent = 'Vui lòng nhập ' + firstBad.f.label.replace(/\s*\*$/, '').toLowerCase() + '.';
+        err.className = 'aa-ferr on'; firstBad.el.focus(); return;
+      }
+      var res;
+      try { res = opts.onSubmit ? opts.onSubmit(vals) : undefined; }
+      catch (ex) { res = ex && ex.message ? ex.message : 'Có lỗi khi lưu dữ liệu.'; }
+      if (typeof res === 'string' && res) { err.textContent = res; err.className = 'aa-ferr on'; return; }
+      if (res === false) return;
+      m.close();
+    });
+    m.foot.appendChild(cancel); m.foot.appendChild(ok);
+    if (opts.fields && opts.fields.length) {
+      var f0 = inputs[opts.fields[0].name];
+      setTimeout(function () { try { f0.el.focus(); if (f0.el.select && f0.f.type !== 'select' && f0.f.type !== 'checkbox') f0.el.select(); } catch (e) {} }, 30);
+    }
+    return m;
+  }
+
+  /* ---------- menu nổi neo theo phần tử ---------- */
+  var openMenu = null;
+  function closeMenu() { if (openMenu) { openMenu.remove(); openMenu = null; } }
+  function menu(anchor, items, opts) {
+    injectCss(); closeMenu();
+    opts = opts || {};
+    var el = document.createElement('div'); el.className = 'aa-menu';
+    items.forEach(function (it) {
+      if (it.sep) { var s = document.createElement('div'); s.className = 'sep'; el.appendChild(s); return; }
+      if (it.label && it.heading) { var l = document.createElement('div'); l.className = 'lab'; l.textContent = it.label; el.appendChild(l); return; }
+      var b = document.createElement('button'); b.type = 'button';
+      if (it.active) b.className = 'on';
+      if (it.danger) b.className = (b.className ? b.className + ' ' : '') + 'danger';
+      if (it.disabled) b.disabled = true;
+      b.textContent = (it.active ? '✓ ' : '') + it.label;
+      b.addEventListener('click', function (e) {
+        e.stopPropagation(); closeMenu();
+        if (it.onClick) it.onClick();
+      });
+      el.appendChild(b);
+    });
+    document.body.appendChild(el);
+    var r = anchor.getBoundingClientRect(), w = el.offsetWidth, h = el.offsetHeight;
+    var left = opts.align === 'right' ? r.right - w : r.left;
+    left = Math.max(8, Math.min(left, window.innerWidth - w - 8));
+    var top = r.bottom + 6; if (top + h > window.innerHeight - 8) top = Math.max(8, r.top - h - 6);
+    el.style.left = left + 'px'; el.style.top = top + 'px';
+    openMenu = el;
+    setTimeout(function () {
+      function onDoc(e) { if (el.contains(e.target)) return; closeMenu(); cleanup(); }
+      function onKey(e) { if (e.key === 'Escape') { closeMenu(); cleanup(); } }
+      function cleanup() { document.removeEventListener('mousedown', onDoc, true); document.removeEventListener('keydown', onKey, true); window.removeEventListener('resize', onDoc); }
+      document.addEventListener('mousedown', onDoc, true); document.addEventListener('keydown', onKey, true); window.addEventListener('resize', onDoc);
+    }, 0);
+    return el;
+  }
+
+  /* ---------- thông báo chuyển trang ---------- */
+  function flash(msg, kind) { store('flash', { msg: msg, kind: kind || 'ok' }); }
+  function showFlash() {
+    var f = load('flash', null);
+    if (f && f.msg) { del('flash'); setTimeout(function () { toast(f.msg, f.kind, 3600); }, 250); }
+  }
+
+  /* ---------- nối sidebar / topbar dùng chung ---------- */
+  var NAV = {
+    'Tổng quan lớp': 'teacher-dashboard.html',
+    'Bài giảng': 'teacher-lesson-manage.html',
+    'Bài tập': 'teacher-exercise-build.html',
+    'Duyệt & chấm': 'teacher-grading.html',
+    'Hồ sơ cây trồng': 'teacher-crop-manage.html'
+    ,'Lớp CSE122': 'gv-lop-cse122.html'
+    ,'Thư viện sâu bệnh': 'gv-thu-vien-sau-benh.html'
+    ,'Tiến độ lớp': 'gv-tien-do-lop.html'
+    ,'Nhật ký hoạt động': 'gv-nhat-ky-hoat-dong.html'
+  };
+  function wireSidebar() {
+    var items = document.querySelectorAll('.nav-item');
+    Array.prototype.forEach.call(items, function (a) {
+      var copy = a.cloneNode(true);
+      Array.prototype.forEach.call(copy.querySelectorAll('.nav-badge'), function (b) { b.parentNode.removeChild(b); });
+      var label = (copy.textContent || '').replace(/\s+/g, ' ').trim();
+      var target = NAV[label];
+      if (target) {
+        a.setAttribute('href', target);
+        a.style.cursor = 'pointer';
+      } else {
+        var href = a.getAttribute('href');
+        if (!href || href === '#') {
+          a.setAttribute('href', 'javascript:void(0)');
+          a.title = 'Màn này chưa có trong bộ local M09–M15';
+          a.addEventListener('click', function (e) {
+            e.preventDefault();
+            toast('Màn “' + label + '” chưa có trong bộ local M09–M15.', 'warn');
+          });
+        }
+      }
+    });
+  }
+  function wireTopbar() {
+    var bell = document.querySelector('.icon-btn[title="Thông báo"]');
+    if (bell) bell.addEventListener('click', function () {
+      var n = store('seen-bell', true);
+      bell.querySelector('.dot') && (bell.querySelector('.dot').style.display = 'none');
+      toast('Thông báo: 2 bài nộp mới chờ chấm · 1 yêu cầu bổ sung đã được phản hồi.', 'ok', 3600);
+    });
+    var help = document.querySelector('.icon-btn[title="Trợ giúp"]');
+    if (help) help.addEventListener('click', function () { toast('Dùng thanh bên để chuyển màn, hoặc tìm kiếm trong từng màn. Bộ local M09–M15 lưu dữ liệu trong trình duyệt.', 'ok', 3600); });
+    var ava = document.querySelector('.top-ava');
+    if (ava) ava.addEventListener('click', function () { toast('TS. Nguyễn Thị Mai · Giảng viên phụ trách CSE122 · Vụ Lúa — Đông Xuân 2026.', 'ok'); });
+    var season = document.querySelector('.season-pick');
+    if (season) season.addEventListener('click', function () { toast('Vụ đang xem: Lúa — Đông Xuân 2026 · Ngày 56/125 · Giai đoạn đẻ nhánh. Bộ local chỉ có vụ này.', 'ok'); });
+    document.addEventListener('keydown', function (e) {
+      if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) {
+        var inp = document.querySelector('.topbar .search input');
+        if (inp) { e.preventDefault(); inp.focus(); inp.select(); }
+      }
+    });
+  }
+  function ready(fn) {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn); else fn();
+  }
+
+  window.AA = {
+    store: store, load: load, del: del, esc: esc, now: now, uid: uid, clone: clone, go: go,
+    toast: toast, modal: modal, confirm: confirm, alert: alert, form: form, menu: menu, closeMenu: closeMenu,
+    flash: flash, wireSidebar: wireSidebar, wireTopbar: wireTopbar, ready: ready, log: log
+  };
+
+  ready(function () {
+    injectCss();
+    wireSidebar();
+    wireTopbar();
+    showFlash();
   });
-  refreshBulk();
 })();
+
 </script>
-</div>
+<script>
+/* ==== local-js/m14.js (inlined) ==== */
+/* M14 — Ngân hàng câu hỏi: dữ liệu thật, lọc/tìm kiếm/tab, chọn & thao tác hàng loạt, xem trước, sửa/thêm vào bài tập. */
+(function () {
+  var AA = window.AA, KEY = 'm14', PAGE = 9;
+  var TYPE_TEXT = { choice: 'Chọn đáp án', steps: 'Trả lời từng bước', essay: 'Đoạn kỹ thuật' };
+  var LETTERS = 'ABCDEFGH';
+  function U(title, status, cls) { return { title: title, status: status, cls: cls || 'mute' }; }
+  var DEFAULTS = [
+    { id: 'q1', body: 'Sâu cuốn lá gây hại ở bộ phận nào?', short: 'Sâu cuốn lá gây hại ở bộ phận nào?', type: 'choice', points: 2,
+      options: ['Gốc lúa, sát mặt nước', 'Lá lúa, mặt trên của lá', 'Bông lúa non', 'Rễ lúa'], correct: 1,
+      steps: ['Sâu non dùng tơ cuốn lá thành ống dọc theo gân lá.', 'Sâu ăn phần thịt lá còn lại, tạo vệt trắng trên mặt lá.', 'Gốc, bông và rễ là nơi gây hại của rầy nâu, sâu đục thân — không phải sâu cuốn lá.'],
+      crop: 'Lúa', stage: 'Đẻ nhánh', lecture: 'Kiểm tra sâu bệnh', updated: '15/03', archived: false,
+      used: [U('Bài 21 · Nhận biết sâu cuốn lá nhỏ', 'Đang giao', 'ok'), U('Bài 19 · Kiểm tra sâu bệnh', 'Đã chấm', 'mute')] },
+    { id: 'q2', body: 'Ngưỡng phun trừ sâu cuốn lá trên lúa', short: 'Ngưỡng phun trừ sâu cuốn lá trên lúa', type: 'choice', points: 2,
+      options: ['≥ 20% số khóm bị cuốn', '≥ 10% số lá bị hại', '≥ 5% số khóm bị cuốn', 'Khi thấy ≥ 1 ổ sâu'], correct: 2,
+      steps: ['Kiểm tra 5 điểm chéo góc, mỗi điểm 10 khóm.', 'Đếm số khóm có lá bị cuốn thành ống.', 'Phun khi tỷ lệ khóm bị cuốn đạt ≥ 5% ở giai đoạn đẻ nhánh.'],
+      crop: 'Lúa', stage: 'Đẻ nhánh', lecture: 'Kiểm tra sâu bệnh', updated: '15/03', archived: false,
+      used: [U('Bài 21 · Nhận biết sâu cuốn lá nhỏ', 'Đang giao', 'ok')] },
+    { id: 'q3', body: 'Trên ruộng lúa giai đoạn đẻ nhánh, 22/50 khóm có lá bị cuốn thành ống dọc theo gân lá, mặt lá còn lại bị ăn trắng. Dấu hiệu này phù hợp với loài gây hại nào?',
+      short: 'Nhận diện triệu chứng sâu cuốn lá trên ruộng', type: 'choice', points: 2,
+      options: ['Rầy nâu (Nilaparvata lugens)', 'Sâu cuốn lá nhỏ (Cnaphalocrocis medinalis)', 'Bọ trĩ (Thrips palmi)', 'Sâu đục thân (Scirpophaga incertulas)'], correct: 1,
+      steps: ['Lá bị cuốn thành ống dọc gân lá, phần còn lại bị ăn trắng.', 'Sâu non sống trong ống lá — đặc trưng của sâu cuốn lá nhỏ.', 'Các loài còn lại gây vết khác: chích hút gốc, lá xoăn, chết đòng.'],
+      crop: 'Lúa', stage: 'Đẻ nhánh', lecture: 'Kiểm tra sâu bệnh', updated: '15/03', archived: false,
+      used: [U('Bài 21 · Nhận biết sâu cuốn lá nhỏ', 'Đang giao', 'ok')] },
+    { id: 'q4', body: 'Mực nước phù hợp sau bón phân đợt 1', short: 'Mực nước phù hợp sau bón phân đợt 1', type: 'steps', points: 2,
+      options: ['Kiểm tra mực nước tại 3 điểm đại diện: đầu, giữa và cuối bờ thửa.', 'Giữ mực nước 3–5 cm trong 24 giờ sau bón để phân tan đều.', 'Điều chỉnh cống để duy trì mực nước ổn định, tránh thất thoát đạm.'], correct: 0,
+      steps: [],
+      crop: 'Lúa', stage: 'Đẻ nhánh', lecture: 'Bón phân đợt 1', updated: '14/03', archived: false,
+      used: [U('Bài 22 · Bón phân đợt 2', 'Đang giao', 'ok')] },
+    { id: 'q5', body: 'Tính lượng NPK 16-16-8 cho ô 500 m²', short: 'Tính lượng NPK 16-16-8 cho ô 500 m²', type: 'essay', points: 2,
+      options: ['Diện tích ô 500 m² = 0,05 ha. Lượng NPK cần: 10 kg cho 500 m² (tương đương 200 kg/ha).', 'Chia 10 kg thành hai lượt: 5 kg bón đợt 1 và 5 kg bón đợt 2, rải đều hai bên hàng.'], correct: 0,
+      steps: [],
+      crop: 'Lúa', stage: 'Đẻ nhánh', lecture: 'Bón phân đợt 1', updated: '12/03', archived: false,
+      used: [U('Bài 20 · Tính lượng phân bón', 'Bản nháp', 'warn')] },
+    { id: 'q6', body: 'Giai đoạn nào cần giữ nước nông 3–5 cm?', short: 'Giai đoạn nào cần giữ nước nông 3–5 cm?', type: 'choice', points: 2,
+      options: ['Giai đoạn mạ (sau gieo)', 'Giai đoạn đẻ nhánh', 'Giai đoạn làm đòng', 'Giai đoạn thu hoạch'], correct: 0,
+      steps: ['Sau gieo, giữ nước nông 3–5 cm giúp mạ bén rễ và hạn chế cỏ dại.', 'Giai đoạn đẻ nhánh cần giữ ẩm nhưng có thể rút nước phơi mặt ruộng.', 'Giai đoạn làm đòng cần nước 5–7 cm; trước thu hoạch rút nước dần.'],
+      crop: 'Lúa', stage: 'Mạ', lecture: 'Bón phân đợt 1', updated: '10/03', archived: false, used: [] },
+    { id: 'q7', body: 'Dấu hiệu bệnh đạo ôn trên lá lúa', short: 'Dấu hiệu bệnh đạo ôn trên lá lúa', type: 'choice', points: 2,
+      options: ['Lá bị cuốn thành ống dọc gân', 'Cây lùn, lá xanh đậm, chồi bên mọc nhiều', 'Vết bệnh hình bầu dục màu nâu, giữa xám trắng', 'Vết bệnh hình thoi, tâm xám, viền nâu, có thể có quầng vàng'], correct: 3,
+      steps: ['Bệnh đạo ôn gây vết bệnh hình thoi (hoặc hình bầu dục thuôn) trên lá.', 'Tâm vết bệnh xám trắng, viền nâu, có thể có quầng vàng.', 'Lá cuốn ống là sâu cuốn lá; cây lùn xanh đậm là bệnh vàng lùn – lùn xoắn lá.'],
+      crop: 'Lúa', stage: 'Đẻ nhánh', lecture: 'Kiểm tra sâu bệnh', updated: '08/03', archived: false,
+      used: [U('Bài 19 · Kiểm tra sâu bệnh', 'Đã chấm', 'mute')] },
+    { id: 'q8', body: 'Sâu đục thân gây hại nặng ở giai đoạn nào?', short: 'Sâu đục thân gây hại nặng ở giai đoạn nào?', type: 'choice', points: 2,
+      options: ['Giai đoạn mạ', 'Giai đoạn làm đòng – trổ bông', 'Giai đoạn đẻ nhánh sớm', 'Sau thu hoạch'], correct: 1,
+      steps: ['Sâu đục thân non nở rộ vào giai đoạn lúa làm đòng – trổ bông.', 'Sâu đục vào thân làm dảnh héo (deadheart) hoặc bông bạc (whitehead).', 'Giai đoạn mạ và sau thu hoạch mật độ sâu gây hại thấp hơn.'],
+      crop: 'Lúa', stage: 'Trổ – chín', lecture: 'Kiểm tra sâu bệnh', updated: '05/03', archived: false, used: [] },
+    { id: 'q9', body: 'Cách xử lý rơm rạ sau thu hoạch', short: 'Cách xử lý rơm rạ sau thu hoạch', type: 'choice', points: 2,
+      options: ['Đốt rơm rạ ngay trên ruộng', 'Vùi rơm rạ tươi vào đất ngay khi gặt', 'Ủ rơm rạ với chế phẩm vi sinh để làm phân hữu cơ', 'Bán toàn bộ rơm rạ tươi, không xử lý'], correct: -1,
+      steps: ['Rơm rạ nên được thu gom khỏi mặt ruộng hoặc vùi sau khi băm nhỏ.', 'Ủ với chế phẩm vi sinh giúp phân hủy nhanh, hạn chế nấm bệnh và trả lại dinh dưỡng cho đất.'],
+      crop: 'Lúa', stage: 'Thu hoạch', lecture: 'Bón phân đợt 1', updated: '02/03', archived: false, used: [] }
+  ];
+  var state = { tab: 'all', query: '', crop: 'Tất cả cây trồng', stage: 'Tất cả giai đoạn', type: 'Tất cả loại câu', lecture: 'Tất cả bài giảng' };
+  var db, previewId = 'q3', checked = {}, page = 0;
+  var qs = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
+  var el = function (s) { return document.querySelector(s); };
 
+  function loadDb() {
+    var d = AA.load(KEY, null);
+    if (!Array.isArray(d) || !d.length) return AA.clone(DEFAULTS);
+    d.forEach(function (q, i) {
+      if (!q.id) q.id = 'bank-' + AA.uid('q') + '-' + i;
+      if (!Array.isArray(q.options)) q.options = [];
+      if (!Array.isArray(q.steps)) q.steps = [];
+      if (!Array.isArray(q.used)) q.used = [];
+      if (!q.type) q.type = 'choice';
+      if (typeof q.correct !== 'number') q.correct = -1;
+      if (q.points == null) q.points = 2;
+      q.archived = !!q.archived;
+      if (!q.short) q.short = q.body;
+    });
+    return d;
+  }
+  function saveDb() {
+    var ok = AA.store(KEY, db);
+    if (!ok) AA.toast('Không ghi được vào bộ nhớ trình duyệt — dữ liệu chỉ tồn tại trong phiên này.', 'warn', 4000);
+  }
+  function letter(i) { return LETTERS[i] || String(i + 1); }
+  function hasAnswer(q) { return q.correct >= 0 && q.correct < q.options.length && !!(String(q.options[q.correct] || '').trim()); }
+  function typeText(q) { return TYPE_TEXT[q.type] || 'Chọn đáp án'; }
+  function today() { return AA.now().slice(0, 5); }
+  function usedShort(q) { return (q.used || []).map(function (u) { return String(u.title).split(' · ')[0]; }).join(', '); }
+  function usedLabel(q) {
+    if (!q.used || !q.used.length) return '';
+    return typeText(q) === 'Chọn đáp án' && hasAnswer(q)
+      ? q.options.length + ' phương án · đáp án ' + letter(q.correct)
+      : (q.type === 'steps' ? q.options.length + ' bước trả lời · đáp án mẫu' : 'Đoạn kỹ thuật · ' + q.options.length + ' bước');
+  }
+  function metaLine(q) {
+    if (!hasAnswer(q)) {
+      return q.options.length + ' phương án · <b style="color:#A2721F;font-weight:600">chưa có đáp án đúng</b>';
+    }
+    return usedLabel(q);
+  }
+  function hay(q) {
+    return [q.body, q.short, typeText(q), q.crop, q.stage, q.lecture, q.updated, q.options.join(' '), q.steps.join(' '), q.used.map(function (u) { return u.title; }).join(' ')].join(' ').toLowerCase();
+  }
+  function tabBase(tab) {
+    return db.filter(function (q) {
+      if (tab === 'archived') return q.archived;
+      if (q.archived) return false;
+      if (tab === 'unused') return !q.used.length;
+      if (tab === 'missing') return !hasAnswer(q);
+      return true;
+    });
+  }
+  function filteredAll() {
+    var q0 = state.query.trim().toLowerCase();
+    var wantCrop = state.crop.replace(/^Cây\s+/, '');
+    return tabBase(state.tab).filter(function (q) {
+      if (state.crop !== 'Tất cả cây trồng' && q.crop !== wantCrop) return false;
+      if (state.stage !== 'Tất cả giai đoạn' && q.stage !== state.stage) return false;
+      if (state.type !== 'Tất cả loại câu' && typeText(q) !== state.type) return false;
+      if (state.lecture !== 'Tất cả bài giảng' && q.lecture !== state.lecture) return false;
+      if (q0 && hay(q).indexOf(q0) < 0) return false;
+      return true;
+    });
+  }
+  function pageItems(list) { return list.slice(page * PAGE, page * PAGE + PAGE); }
+  function ensurePreview() {
+    var list = filteredAll();
+    if (previewId && list.some(function (q) { return q.id === previewId; })) {
+      var pages = Math.max(1, Math.ceil(list.length / PAGE));
+      if (page >= pages) page = pages - 1;
+      /* nếu câu đang chọn không nằm ở trang hiện tại, chuyển tới trang chứa nó */
+      var idx = list.map(function (q) { return q.id; }).indexOf(previewId);
+      page = Math.floor(idx / PAGE);
+      return;
+    }
+    if (page >= Math.max(1, Math.ceil(list.length / PAGE))) page = 0;
+    var items = pageItems(list);
+    previewId = items.length ? items[0].id : (list.length ? list[0].id : null);
+  }
+  function current() { return previewId ? db.filter(function (q) { return q.id === previewId; })[0] || null : null; }
+  function clearChecked() { checked = {}; }
+  function clearFilters() {
+    state.query = ''; state.crop = 'Tất cả cây trồng'; state.stage = 'Tất cả giai đoạn'; state.type = 'Tất cả loại câu'; state.lecture = 'Tất cả bài giảng';
+    var inputs = qs('.filters input, .filters select, .topbar .search input');
+    inputs.forEach(function (i) {
+      if (i.tagName === 'SELECT') i.selectedIndex = 0; else i.value = '';
+    });
+  }
 
-<script src="../js/teacher/dashboard.js"></script></body></html>
+  function fmtPts(n) { return String(n).replace('.', ',') + ' điểm'; }
+  function latestUpdated() {
+    var best = null, bestKey = -1;
+    db.forEach(function (q) {
+      var m = String(q.updated || '').match(/^(\d{1,2})\/(\d{1,2})/); if (!m) return;
+      var k = Number(m[2]) * 100 + Number(m[1]); if (k > bestKey) { bestKey = k; best = q.updated; }
+    });
+    return best || '—';
+  }
+  function renderHeader() {
+    var p = el('.page-head p'); if (!p) return;
+    var active = db.filter(function (q) { return !q.archived; }).length;
+    var ex = {};
+    db.forEach(function (q) { q.used.forEach(function (u) { ex[String(u.title).split(' · ')[0]] = 1; }); });
+    p.textContent = 'CSE122 · ' + active + ' câu · dùng trong ' + Object.keys(ex).length + ' bài tập · cập nhật ' + latestUpdated();
+  }
+  function renderTabs() {
+    var counts = { all: 0, unused: 0, missing: 0, archived: 0 }, keys = ['all', 'unused', 'missing', 'archived'];
+    counts.all = tabBase('all').length; counts.unused = tabBase('unused').length; counts.missing = tabBase('missing').length; counts.archived = tabBase('archived').length;
+    qs('.tabs .tab').forEach(function (t, i) {
+      t.classList.toggle('on', keys[i] === state.tab);
+      var b = t.querySelector('b'); if (b) b.textContent = counts[keys[i]];
+    });
+  }
+  function optHtml(q) {
+    var ok = hasAnswer(q);
+    if (q.type === 'choice') {
+      return q.options.map(function (o, i) { return '<div class="pv-opt' + (ok && i === q.correct ? ' correct' : '') + '"><span class="ltr">' + letter(i) + '</span><p>' + AA.esc(o || '—') + '</p></div>'; }).join('');
+    }
+    var ltrs = q.type === 'steps' ? function (i) { return String(i + 1); } : function (i) { return letter(i); };
+    return q.options.map(function (o, i) { return '<div class="pv-opt' + (ok && i === q.correct ? ' correct' : '') + '"><span class="ltr">' + ltrs(i) + '</span><p>' + AA.esc(o || '—') + '</p></div>'; }).join('');
+  }
+  function renderPreview() {
+    var box = el('.preview'); if (!box) return;
+    var q = current();
+    if (!q) {
+      box.innerHTML = '<div class="pv-head"><span>CÂU HỎI ĐANG CHỌN</span></div>' +
+        '<div class="pv-body"><div class="aa-pv-empty">Chọn một câu hỏi trong bảng để xem trước nội dung, đáp án và nơi đang sử dụng.</div></div>';
+      return;
+    }
+    var ok = hasAnswer(q);
+    var chip = ok ? '<span class="chip ok">Đủ đáp án</span>' : '<span class="chip bad">Thiếu đáp án</span>';
+    var html = '<div class="pv-head"><span>CÂU HỎI ĐANG CHỌN</span>' + chip + '</div><div class="pv-body">' +
+      '<p class="pv-q">' + AA.esc(q.body) + '</p>' +
+      '<div class="pv-meta"><span class="chip brand">' + AA.esc(typeText(q)) + '</span><span class="chip mute">' + fmtPts(q.points) + '</span>' +
+      '<span class="chip mute">' + AA.esc(q.crop) + ' · ' + AA.esc(q.stage) + '</span>' +
+      (q.lecture ? '<span class="chip mute">' + AA.esc(q.lecture) + '</span>' : '') + '</div>';
+    var label = 'Phương án', right = '';
+    if (q.type === 'choice') {
+      right = ok ? 'Đáp án đúng: ' + letter(q.correct) : 'Chưa chọn đáp án đúng';
+    } else if (q.type === 'steps') {
+      label = 'Các bước trả lời mẫu';
+      right = ok ? 'Đáp án mẫu: bước ' + (q.correct + 1) : 'Chưa chọn đáp án mẫu';
+    } else {
+      label = 'Đoạn kỹ thuật tham chiếu';
+      right = ok ? 'Đáp án mẫu' : 'Chưa chọn đáp án mẫu';
+    }
+    html += '<div class="pv-label">' + label + '<span>' + right + '</span></div>' + optHtml(q);
+    if (!ok) html += '<div class="aa-pv-warn"><i class="ti ti-alert-triangle"></i> CÂU HỎI CHƯA CÓ ĐÁP ÁN ĐÚNG — không thể dùng để chấm tự động cho đến khi chọn đáp án.</div>';
+    if (q.type === 'choice') {
+      var steps = q.steps || [];
+      html += '<div class="pv-label">Giải thích<span>' + (steps.length ? steps.length + ' bước' : 'Chưa có') + '</span></div>';
+      if (steps.length) html += '<div class="pv-steps">' + steps.map(function (s, i) {
+        return '<div class="pv-step"><span class="n">' + (i + 1) + '</span><span>' + AA.esc(s) + '</span></div>';
+      }).join('') + '</div>';
+      else html += '<div class="aa-pv-muted">Chưa có nội dung giải thích cho câu hỏi này.</div>';
+    }
+    html += '<div class="pv-label">Dùng trong</div><div class="used-box">' +
+      (q.used.length ? q.used.map(function (u) {
+        return '<div class="used-row"><strong>' + AA.esc(u.title) + '</strong><span class="chip ' + AA.esc(u.cls || 'mute') + '">' + AA.esc(u.status || '') + '</span></div>';
+      }).join('') : '<div class="used-row"><strong style="font-weight:500;color:#6C8175">Chưa dùng trong bài tập nào</strong></div>') + '</div></div>' +
+      '<div class="pv-foot"><button class="btn" data-pv="edit"><i class="ti ti-pencil"></i>Sửa</button>' +
+      '<button class="btn primary" data-pv="add"><i class="ti ti-plus"></i>Thêm vào đề</button></div>';
+    box.innerHTML = html;
+  }
+
+  function selectAllState(items) {
+    var all = qs('#selAll')[0]; if (!all) return;
+    var visibleIds = items.map(function (q) { return q.id; });
+    var n = visibleIds.filter(function (id) { return checked[id]; }).length;
+    all.checked = visibleIds.length > 0 && n === visibleIds.length;
+    all.indeterminate = n > 0 && n < visibleIds.length;
+    all.disabled = visibleIds.length === 0;
+  }
+  function updateBulk(items) {
+    var n = Object.keys(checked).filter(function (id) { return checked[id] && db.some(function (q) { return q.id === id; }); }).length;
+    var bar = el('.bulkbar'); if (!bar) return;
+    var strong = bar.querySelector('strong'); if (strong) strong.textContent = 'Đã chọn ' + n + ' câu';
+    qs('.bulkbar .btn').forEach(function (b) { b.disabled = n === 0; });
+    if (items) selectAllState(items);
+  }
+  function rowHtml(q) {
+    var ok = hasAnswer(q), isChecked = !!checked[q.id], used = usedShort(q);
+    var cls = []; if (q.id === previewId) cls.push('on'); if (isChecked) cls.push('bulk');
+    var attrs = ' data-id="' + AA.esc(q.id) + '"' + (cls.length ? ' class="' + cls.join(' ') + '"' : '');
+    var idx = db.indexOf(q) + 1;
+    return '<tr' + attrs + '>' +
+      '<td><input aria-label="Chọn câu hỏi ' + idx + '" class="cbx rowcbx" type="checkbox"' + (isChecked ? ' checked' : '') + '></td>' +
+      '<td class="qtext"><strong>' + AA.esc(q.short || q.body) + '</strong><span>' + metaLine(q) + '</span></td>' +
+      '<td><span class="chip mute">' + AA.esc(typeText(q)) + '</span></td>' +
+      '<td class="muted">' + AA.esc(q.crop) + ' · ' + AA.esc(q.stage) + '</td>' +
+      (used ? '<td class="used">' + AA.esc(used) + '</td>' : '<td class="muted">Chưa dùng</td>') +
+      '<td class="muted">' + AA.esc(q.updated || '—') + '</td>' +
+      '<td class="rowact"><button type="button" class="aa-rowdots" data-act="row-more" aria-label="Thao tác câu hỏi ' + idx + '" title="Thao tác khác"><i class="ti ti-dots"></i></button></td></tr>';
+  }
+  function renderTable() {
+    var list = filteredAll();
+    var pages = Math.max(1, Math.ceil(list.length / PAGE));
+    if (page >= pages) page = pages - 1; if (page < 0) page = 0;
+    var items = pageItems(list), tbody = el('.bank tbody'); if (!tbody) return;
+    if (!items.length) {
+      tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:34px 14px;color:#6C8175;font-size:12.5px;line-height:1.7">' +
+        (state.tab === 'archived' ? 'Chưa có câu hỏi nào trong kho lưu trữ.' : 'Không có câu hỏi phù hợp với bộ lọc hiện tại.') +
+        '<br><button type="button" class="btn sm" data-act="clear-filters" style="margin-top:8px"><i class="ti ti-filter-off"></i>Xóa bộ lọc</button></td></tr>';
+    } else {
+      tbody.innerHTML = items.map(rowHtml).join('');
+    }
+    var baseCount = tabBase(state.tab).length;
+    var countText = list.length ? ((page * PAGE + 1) + '–' + (page * PAGE + items.length) + ' / ' + list.length + ' câu' + (list.length !== baseCount ? ' (lọc từ ' + baseCount + ')' : '')) : '0 câu';
+    var foot = el('.tblfoot');
+    if (foot) {
+      foot.innerHTML = '<span>' + countText + (pages > 1 ? ' · Trang ' + (page + 1) + '/' + pages : '') + '</span>' +
+        '<div class="aa-pager">' +
+        '<button type="button" class="btn sm" data-act="prev-page"' + (page <= 0 ? ' disabled' : '') + '><i class="ti ti-arrow-left"></i>Trang trước</button>' +
+        '<button type="button" class="btn sm" data-act="next-page"' + (page >= pages - 1 ? ' disabled' : '') + '>Trang tiếp <i class="ti ti-arrow-right"></i></button></div>';
+    }
+    updateBulk(items);
+  }
+  function renderAll() {
+    ensurePreview();
+    renderHeader(); renderTabs(); renderTable(); renderPreview();
+  }
+
+  function sendToM12(ids, openAfter) {
+    var items = [];
+    ids.forEach(function (id) {
+      var q = db.filter(function (x) { return x.id === id; })[0]; if (!q) return;
+      items.push({ id: 'bank-' + q.id, body: q.body, type: q.type, points: Number(q.points) || 2, options: q.options.slice(), correct: q.correct, steps: (q.steps || []).slice() });
+    });
+    if (!items.length) { AA.toast('Chưa chọn câu hỏi nào.', 'warn'); return; }
+    var ex = AA.load('m12-import', []); if (!Array.isArray(ex)) ex = [];
+    items.forEach(function (it) { if (!ex.some(function (x) { return x && x.id === it.id; })) ex.push(it); });
+    AA.store('m12-import', ex);
+    if (openAfter) AA.store('m14-open', items[0].id);
+    if (openAfter) AA.log('Mở câu hỏi từ ngân hàng để sửa', items.length + ' câu · ' + items.map(function (it) { return String(it.body || '').replace(/\s+/g, ' ').slice(0, 70); }).join('; '));
+    AA.go('teacher-exercise-build.html');
+  }
+  function createNew() {
+    var ex = AA.load('m12-import', []); if (!Array.isArray(ex)) ex = [];
+    ex.push({ blank: true });
+    AA.store('m12-import', ex);
+    AA.log('Tạo câu hỏi mới', 'Mở biểu mẫu soạn câu hỏi trong Bài tập');
+    AA.go('teacher-exercise-build.html');
+  }
+  function duplicateQ(id) {
+    var q = db.filter(function (x) { return x.id === id; })[0]; if (!q) return;
+    var copy = AA.clone(q); copy.id = 'bank-' + AA.uid('q'); copy.used = []; copy.archived = false; copy.updated = today();
+    db.unshift(copy);
+    clearFilters(); state.tab = 'all'; clearChecked(); page = 0; previewId = copy.id;
+    saveDb(); renderAll();
+    AA.log('Nhân bản câu hỏi', String(q.short || q.body || '').replace(/\s+/g, ' ').slice(0, 80));
+    AA.toast('Đã nhân bản câu hỏi thành câu mới (chưa dùng trong bài tập nào).', 'ok');
+  }
+  function toggleArchiveQ(id) {
+    var q = db.filter(function (x) { return x.id === id; })[0]; if (!q) return;
+    q.archived = !q.archived; q.updated = today();
+    delete checked[q.id];
+    if (previewId === q.id) previewId = null;
+    page = 0; saveDb(); renderAll();
+    AA.log(q.archived ? 'Lưu trữ câu hỏi' : 'Khôi phục câu hỏi', String(q.short || q.body || '').replace(/\s+/g, ' ').slice(0, 80));
+    AA.toast(q.archived ? 'Đã chuyển câu hỏi vào kho lưu trữ.' : 'Đã khôi phục câu hỏi về ngân hàng đang dùng.', 'ok');
+  }
+  function deleteQ(id) {
+    var q = db.filter(function (x) { return x.id === id; })[0]; if (!q) return;
+    var note = q.used.length ? '<div style="margin-top:8px;color:#8B3F33;font-size:11.5px">Câu hỏi đang được dùng trong ' + q.used.length + ' bài tập (' + AA.esc(usedShort(q)) + '). Các bài tập vẫn giữ bản sao nội dung, nhưng liên kết tới ngân hàng sẽ mất.</div>' : '';
+    AA.confirm({ title: 'Xóa câu hỏi?', html: 'Xóa vĩnh viễn câu hỏi “' + AA.esc(q.short || q.body) + '”? Thao tác này không thể hoàn tác.' + note, ok: 'Xóa câu hỏi', danger: true }, function () {
+      var i = db.indexOf(q); db.splice(i, 1);
+      delete checked[q.id]; if (previewId === q.id) previewId = null;
+      page = 0; saveDb(); renderAll();
+      AA.log('Xóa câu hỏi khỏi ngân hàng', String(q.short || q.body || '').replace(/\s+/g, ' ').slice(0, 80) + (q.used.length ? ' · đang dùng trong ' + q.used.length + ' bài tập' : ''));
+      AA.toast('Đã xóa câu hỏi khỏi ngân hàng.', 'ok');
+    });
+  }
+  function rowMenu(btn, id) {
+    var q = db.filter(function (x) { return x.id === id; })[0]; if (!q) return;
+    AA.menu(btn, [
+      { label: 'Xem trước', onClick: function () { previewId = q.id; ensurePreview(); renderTable(); renderPreview(); } },
+      { label: 'Sửa câu hỏi', onClick: function () { sendToM12([q.id], true); } },
+      { label: 'Nhân bản câu hỏi', onClick: function () { duplicateQ(q.id); } },
+      { sep: true },
+      { label: q.archived ? 'Khôi phục câu hỏi' : 'Lưu trữ câu hỏi', onClick: function () { toggleArchiveQ(q.id); } },
+      { label: 'Xóa câu hỏi', danger: true, onClick: function () { deleteQ(q.id); } }
+    ], { align: 'right' });
+  }
+  function goPage(delta) {
+    var list = filteredAll(), pages = Math.max(1, Math.ceil(list.length / PAGE));
+    page = Math.max(0, Math.min(pages - 1, page + delta));
+    var items = pageItems(list); if (items.length) previewId = items[0].id;
+    renderTable(); renderPreview();
+  }
+  function clearSelection() {
+    clearChecked(); renderTable();
+    AA.toast('Đã bỏ chọn tất cả câu hỏi.', 'ok');
+  }
+  function bulkAdd() {
+    var ids = Object.keys(checked).filter(function (id) { return checked[id] && db.some(function (q) { return q.id === id; }); });
+    if (!ids.length) { AA.toast('Chọn ít nhất một câu hỏi để thêm vào bài tập.', 'warn'); return; }
+    sendToM12(ids, false);
+  }
+
+  function parseImport(text, fileName) {
+    var raw = String(text || '').replace(/^\uFEFF/, '').trim();
+    if (!raw) return { items: [], bad: 0 };
+    var out = [], bad = 0, i = 0;
+    if (raw.charAt(0) === '[') {
+      var arr;
+      try { arr = JSON.parse(raw); } catch (e) { return { items: [], bad: 1, error: 'Tệp JSON không hợp lệ.' }; }
+      if (!Array.isArray(arr)) return { items: [], bad: 1, error: 'Tệp JSON cần là một mảng câu hỏi.' };
+      var tm = { choice: 'choice', steps: 'steps', essay: 'essay', 'Chọn đáp án': 'choice', 'Trả lời từng bước': 'steps', 'Đoạn kỹ thuật': 'essay' };
+      arr.forEach(function (o) {
+        if (!o || !String(o.body || o.question || '').trim()) { bad++; return; }
+        var opts = Array.isArray(o.options) ? o.options.map(String) : [];
+        out.push({ id: 'bank-' + AA.uid('q'), body: String(o.body || o.question).trim(), short: String(o.short || o.body || o.question).trim(),
+          type: tm[o.type] || 'choice', points: Number(o.points) || 2, options: opts,
+          correct: typeof o.correct === 'number' && o.correct >= 0 && o.correct < opts.length ? o.correct : -1,
+          steps: Array.isArray(o.steps) ? o.steps.map(String) : [], crop: String(o.crop || 'Lúa').replace(/^Cây\s+/, ''),
+          stage: String(o.stage || 'Đẻ nhánh'), lecture: String(o.lecture || 'Kiểm tra sâu bệnh'), updated: today(), archived: false, used: [] });
+      });
+      return { items: out, bad: bad };
+    }
+    var lines = raw.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+    lines.forEach(function (line, idx) {
+      var sep = line.indexOf(';') >= 0 ? ';' : (line.indexOf('\t') >= 0 ? '\t' : ',');
+      var cols = line.split(sep).map(function (c) { return c.trim().replace(/^"|"$/g, ''); });
+      if (idx === 0 && /^(nội dung|câu hỏi|question|body)/i.test(cols[0])) return;
+      if (cols.length < 5 || !cols[0]) { bad++; return; }
+      var opts = [cols[1] || '', cols[2] || '', cols[3] || '', cols[4] || ''];
+      var ans = String(cols[5] || '').trim().toUpperCase(); var ci = ans.length === 1 ? LETTERS.indexOf(ans) : -1;
+      if (ci < 0 || ci > 3 || !opts[ci]) ci = -1;
+      out.push({ id: 'bank-' + AA.uid('q'), body: cols[0], short: cols[0], type: 'choice', points: 2, options: opts, correct: ci,
+        steps: [], crop: String(cols[6] || 'Lúa').replace(/^Cây\s+/, ''), stage: cols[7] || 'Đẻ nhánh', lecture: cols[8] || 'Kiểm tra sâu bệnh',
+        updated: today(), archived: false, used: [] });
+    });
+    return { items: out, bad: bad };
+  }
+  function handleImportFile(file) {
+    if (!file) return;
+    var fr = new FileReader();
+    fr.onerror = function () { AA.toast('Không đọc được tệp “' + file.name + '”.', 'err'); };
+    fr.onload = function () {
+      var res = parseImport(fr.result, file.name);
+      if (res.error) { AA.toast(res.error, 'err'); return; }
+      if (!res.items.length) { AA.toast('Không tìm thấy câu hỏi hợp lệ trong tệp “' + file.name + '”. Kiểm tra định dạng CSV/JSON.', 'err', 4200); return; }
+      db = res.items.reverse().concat(db);
+      state.tab = 'all'; clearFilters(); clearChecked(); page = 0; previewId = res.items[0].id;
+      saveDb(); renderAll();
+      AA.log('Nhập câu hỏi từ tệp', file.name + ' · ' + res.items.length + ' câu' + (res.bad ? ' · bỏ qua ' + res.bad + ' dòng không hợp lệ' : ''));
+      AA.toast('Đã nhập ' + res.items.length + ' câu hỏi từ tệp “' + file.name + '”' + (res.bad ? ' · bỏ qua ' + res.bad + ' dòng không hợp lệ' : '') + '.', 'ok', 4200);
+    };
+    fr.readAsText(file, 'utf-8');
+  }
+
+  /* ---------- khởi tạo & sự kiện ---------- */
+  function init() {
+    db = loadDb();
+    var css = document.createElement('style');
+    css.textContent =
+      '.aa-rowdots{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;color:#93A79A;margin-left:auto}' +
+      '.aa-rowdots:hover{background:#E9F6EE;color:#14573A}' +
+      '.rowact{opacity:.35}.bank tbody tr:hover .rowact,.bank tbody tr.on .rowact{opacity:1}' +
+      '.bank tbody tr.bulk td{background:#F5FAF1}.bank tbody tr.on td{background:var(--brand-soft)}' +
+      '.bank tbody tr.on td:first-child{box-shadow:inset 2px 0 0 var(--brand)}' +
+      '.aa-pager{display:flex;gap:6px;align-items:center}.aa-pager .btn[disabled]{opacity:.45;cursor:not-allowed}' +
+      '.aa-pv-empty{font-size:12.5px;color:#87978D;line-height:1.65;padding:26px 10px;text-align:center}' +
+      '.aa-pv-warn{display:flex;gap:6px;align-items:flex-start;margin-top:9px;background:#FFF1D2;color:#6C4E1E;border-radius:8px;padding:7px 9px;font-size:11px;line-height:1.5;font-weight:500}' +
+      '.aa-pv-warn i{font-size:14px;margin-top:1px;flex:0 0 14px}' +
+      '.aa-pv-muted{font-size:11.5px;color:#87978D;font-style:italic}' +
+      '.pv-opt .ltr{min-width:19px}.pv-meta .chip{height:20px}' +
+      '.bulkbar .btn[disabled]{opacity:.45;cursor:not-allowed}' +
+      '.filters .f-select{padding-right:22px}';
+    document.head.appendChild(css);
+
+    /* bộ lọc cây trồng: thêm lựa chọn “Tất cả cây trồng” ở đầu, mặc định chọn tất cả */
+    var selCrop = el('.f-select[aria-label="Lọc theo cây trồng"]');
+    if (selCrop) {
+      selCrop.innerHTML = '<option>Tất cả cây trồng</option><option>Cây Lúa</option><option>Ngô</option><option>Cà chua</option>';
+      selCrop.value = 'Tất cả cây trồng';
+    }
+
+    /* tệp nhập ẩn */
+    var fileInput = document.createElement('input');
+    fileInput.type = 'file'; fileInput.accept = '.csv,.txt,.json,text/csv,application/json,text/plain'; fileInput.style.display = 'none';
+    fileInput.addEventListener('change', function () {
+      var f = fileInput.files && fileInput.files[0]; fileInput.value = '';
+      if (f) handleImportFile(f);
+    });
+    document.body.appendChild(fileInput);
+
+    /* tìm kiếm: bộ lọc và topbar đồng bộ */
+    var fSearch = el('.f-search input'), topSearch = el('.topbar .search input');
+    if (fSearch) fSearch.addEventListener('input', function () {
+      state.query = fSearch.value; if (topSearch) topSearch.value = state.query;
+      page = 0; clearChecked(); renderAll();
+    });
+    if (topSearch) topSearch.addEventListener('input', function () {
+      state.query = topSearch.value; if (fSearch) fSearch.value = state.query;
+      page = 0; clearChecked(); renderAll();
+    });
+
+    /* các select lọc */
+    qs('.filters .f-select').forEach(function (sel) {
+      sel.addEventListener('change', function () {
+        var lab = sel.getAttribute('aria-label') || '';
+        if (lab.indexOf('cây trồng') >= 0) state.crop = sel.value;
+        else if (lab.indexOf('giai đoạn') >= 0) state.stage = sel.value;
+        else if (lab.indexOf('loại câu') >= 0) state.type = sel.value;
+        else if (lab.indexOf('bài giảng') >= 0) state.lecture = sel.value;
+        page = 0; clearChecked(); renderAll();
+      });
+    });
+
+    /* tab trạng thái */
+    var keys = ['all', 'unused', 'missing', 'archived'];
+    qs('.tabs .tab').forEach(function (t, i) {
+      t.addEventListener('click', function () {
+        state.tab = keys[i]; page = 0; previewId = null; clearChecked(); renderAll();
+      });
+    });
+
+    /* bảng: chọn dòng, checkbox, menu dòng, phân trang, xóa lọc */
+    var tbl = el('.bank .tbl');
+    tbl.addEventListener('click', function (e) {
+      var cf = e.target.closest('[data-act="clear-filters"]');
+      if (cf) { clearFilters(); clearChecked(); page = 0; previewId = null; renderAll(); return; }
+      var pv = e.target.closest('[data-act="prev-page"]'); if (pv) { if (!pv.disabled) goPage(-1); return; }
+      var nx = e.target.closest('[data-act="next-page"]'); if (nx) { if (!nx.disabled) goPage(1); return; }
+      var more = e.target.closest('[data-act="row-more"]');
+      if (more) { e.stopPropagation(); var mtr = more.closest('tr[data-id]'); if (mtr) rowMenu(more, mtr.getAttribute('data-id')); return; }
+      if (e.target.closest('input,button,a,select,textarea,label')) return;
+      var tr = e.target.closest('tr[data-id]'); if (!tr) return;
+      previewId = tr.getAttribute('data-id');
+      renderTable(); renderPreview();
+    });
+    tbl.addEventListener('change', function (e) {
+      var cb = e.target.closest('.rowcbx'); if (!cb) return;
+      var tr = cb.closest('tr[data-id]'); if (!tr) return;
+      var id = tr.getAttribute('data-id');
+      if (cb.checked) checked[id] = true; else delete checked[id];
+      tr.classList.toggle('bulk', cb.checked);
+      if (!cb.checked && previewId === id) tr.classList.remove('on');
+      updateBulk(pageItems(filteredAll()));
+    });
+    var selAll = el('#selAll');
+    if (selAll) selAll.addEventListener('change', function () {
+      var items = pageItems(filteredAll());
+      items.forEach(function (q) { if (selAll.checked) checked[q.id] = true; else delete checked[q.id]; });
+      renderTable();
+    });
+
+    /* thanh thao tác hàng loạt */
+    var bulk = el('.bulkbar');
+    if (bulk) bulk.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b || b.disabled) return;
+      var label = b.textContent.trim();
+      if (label.indexOf('Bỏ chọn') >= 0) clearSelection();
+      else if (label.indexOf('Thêm vào bài tập') >= 0) bulkAdd();
+    });
+
+    /* xem trước: Sửa / Thêm vào đề */
+    var preview = el('.preview');
+    if (preview) preview.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-pv]'); if (!b || !previewId) return;
+      if (b.getAttribute('data-pv') === 'edit') sendToM12([previewId], true);
+      else if (b.getAttribute('data-pv') === 'add') sendToM12([previewId], false);
+    });
+
+    /* đầu trang: nhập từ tệp / tạo câu hỏi */
+    var acts = el('.page-actions');
+    if (acts) acts.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      if (b.textContent.indexOf('Nhập từ tệp') >= 0) { fileInput.value = ''; fileInput.click(); }
+      else if (b.textContent.indexOf('Tạo câu hỏi') >= 0) createNew();
+    });
+
+    renderAll();
+  }
+  AA.ready(init);
+})();
+
+</script>
+</body></html>

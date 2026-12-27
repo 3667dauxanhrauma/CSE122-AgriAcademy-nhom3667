@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<script>
+/* AgriAcademy single-file bundle · internal routing shim · page: gv-tien-do-lop.html */
+(function () {
+  var PAGE = 'gv-tien-do-lop.html';
+  window.__AA_PAGE__ = PAGE;
+  function send(msg) { try { window.parent.postMessage(msg, '*'); } catch (e) {} }
+  window.__AA_ROUTE__ = function (url) { send({ __aa: 'route', page: String(url == null ? '' : url) }); };
+  window.__AA_ERRORS__ = [];
+  window.addEventListener('error', function (ev) {
+    var m = String((ev && ev.message) || 'error');
+    window.__AA_ERRORS__.push(m);
+    send({ __aa: 'error', page: PAGE, message: m });
+  });
+  window.addEventListener('unhandledrejection', function (ev) {
+    var r = ev && ev.reason, m = 'rejection: ' + String((r && r.message) || r || '');
+    window.__AA_ERRORS__.push(m);
+    send({ __aa: 'error', page: PAGE, message: m });
+  });
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button) return;
+    var t = e.target, a = t && t.closest ? t.closest('a[href]') : null;
+    if (!a || a.hasAttribute('download')) return;
+    var raw = a.getAttribute('href') || '';
+    if (!raw || raw.charAt(0) === '#' || /^(javascript|mailto|tel|data):/i.test(raw)) return;
+    if (a.target && a.target !== '_self') return;
+    var file = raw.split('#')[0].split('?')[0].split('/').pop();
+    if (!/\.html$/i.test(file)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    window.__AA_ROUTE__(file);
+  }, true);
+})();
+</script>
+  <meta charset="utf-8">
+<title>Tiến độ lớp · AgriAcademy</title>
+  <meta name="kombai-design-canvas" content="true">
+  
+  
+  
+  
+  
+  
+  <style>html, body { margin: 0; padding: 0; } #root { display: contents; }</style>
+</head><body data-gv-page="progress">
+  <div id="root"><style>
+@import url("../css/fonts.css");
+@import url("../css/icons.css");
+:root{
+  --side:#0A2A1B;--side-pick:#123A28;--side-on:#1C4C34;
+  --bg:#EFF4E9;--card:#fff;--line:#DCE4D6;--line-soft:#E9EFE3;
+  --ink:#14261C;--ink2:#566B5E;--ink3:#87978D;
+  --brand:#1F7A50;--brand-dk:#14573A;--brand-soft:#E6F4EB;
+  --amber-bg:#FFF1D2;--amber-ink:#6C4E1E;--red-bg:#FBE7E2;--red-ink:#8B3F33;
+  --ok-bg:#E2F5E6;--ok-ink:#205034;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'VN',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+i{font-size:18px;line-height:1}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+a{color:inherit;text-decoration:none}
+.app{display:flex;height:1000px;overflow:hidden}
+/* ---------- sidebar ---------- */
+.side{width:236px;flex:0 0 236px;background:var(--side);display:flex;flex-direction:column;color:#D8E7DE}
+.brand{display:flex;align-items:center;gap:10px;padding:16px 16px 12px}
+.brand-mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(150deg,#2E9C68,#166E46);display:grid;place-items:center;color:#EAF7EE;font-size:21px;box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.brand-txt strong{display:block;font-size:15px;font-weight:700;color:#fff;letter-spacing:-.01em}
+.brand-txt span{display:block;font-size:9.5px;letter-spacing:.13em;color:#7FA794;margin-top:3px;font-weight:600}
+.season{margin:6px 12px 4px;padding:10px;border-radius:12px;border:1px solid rgba(255,255,255,.11);background:rgba(255,255,255,.055)}
+.season-label{display:block;font-size:9.5px;letter-spacing:.13em;font-weight:600;color:#7FA794;margin-bottom:7px}
+.season-pick{display:flex;align-items:center;gap:9px;width:100%;text-align:left}
+.crop-ico{width:30px;height:30px;flex:0 0 30px;border-radius:9px;background:rgba(255,255,255,.12);display:grid;place-items:center;color:#BFE6CE;font-size:17px}
+.season-pick strong{display:block;font-size:12.5px;font-weight:600;color:#fff;white-space:nowrap}
+.season-pick small{display:block;font-size:10.5px;color:#9CBEA9;margin-top:2px;white-space:nowrap}
+.season-pick .ti-chevron-down{margin-left:auto;font-size:15px;color:#9CBEA9}
+.nav{padding-bottom:8px}
+.nav-label{font-size:9.5px;letter-spacing:.13em;font-weight:600;color:#6E9581;padding:14px 16px 6px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 16px;font-size:13.5px;font-weight:500;color:#C2D6C9;line-height:1.35}
+.nav-item i{font-size:18px;color:#93B7A2}
+.nav-item:hover{background:rgba(255,255,255,.05);color:#fff}
+.nav-item.on{background:var(--side-on);color:#fff;font-weight:600;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.nav-item.on i{color:#A8E6C0}
+.nav-badge{margin-left:auto;min-width:19px;height:19px;border-radius:6px;background:#D9A32E;color:#241A05;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 5px}
+.side-foot{margin-top:auto;display:flex;align-items:center;gap:10px;padding:14px 16px;border-top:1px solid rgba(255,255,255,.08)}
+.side-foot strong{display:block;font-size:12.5px;font-weight:600;color:#fff}
+.side-foot small{display:block;font-size:10.5px;color:#8FB29F;margin-top:1px}
+/* ---------- topbar ---------- */
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{height:60px;flex:0 0 60px;background:#fff;border-bottom:1px solid var(--line-soft);display:flex;align-items:center;gap:16px;padding:0 22px}
+.search{position:relative;flex:0 1 400px}
+.search i{position:absolute;left:11px;top:9px;font-size:16px;color:var(--ink3)}
+.search input{width:100%;height:36px;border:1px solid var(--line);border-radius:9px;background:#FAFCF8;padding:0 62px 0 34px;font-family:inherit;font-size:13px;color:var(--ink)}
+.search input::placeholder{color:var(--ink3)}
+.search kbd{position:absolute;right:9px;top:9px;height:19px;border:1px solid var(--line);background:#fff;border-radius:5px;font-family:inherit;font-size:10px;font-weight:600;color:var(--ink3);padding:0 5px;display:grid;place-items:center}
+.top-actions{margin-left:auto;display:flex;align-items:center;gap:6px}
+.icon-btn{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;color:#5E7366;position:relative}
+.icon-btn:hover{background:#F1F6EC}
+.icon-btn .dot{position:absolute;top:7px;right:8px;width:6px;height:6px;border-radius:50%;background:#C9563F;border:1.5px solid #fff}
+.ava{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;font-weight:700;background:#DDEBE1;color:#2C513C;letter-spacing:.01em}
+.top-ava{margin-left:6px;background:linear-gradient(150deg,#2C6B4C,#123B27);color:#EAF7EE}
+/* ---------- page ---------- */
+.page{flex:1;overflow-y:auto;padding:24px 28px 28px}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+h1{font-size:26px;font-weight:700;letter-spacing:-.015em;line-height:1.2}
+.page-head p{font-size:13px;color:var(--ink2);margin-top:5px}
+.page-actions{display:flex;gap:8px}
+.btn{height:36px;padding:0 13px;border-radius:9px;border:1px solid var(--line);background:#fff;font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;gap:7px;color:var(--ink);box-shadow:0 1px 1px rgba(10,42,27,.03)}
+.btn i{font-size:16px;color:#587467}
+.btn:hover{border-color:#C3D3BE}
+.btn.primary{background:var(--brand-dk);border-color:var(--brand-dk);color:#fff}
+.btn.primary i{color:#CDEEDB}
+.btn.primary:hover{background:#0F4630}
+.btn.sm{height:30px;font-size:12px;padding:0 10px;border-radius:8px}
+.btn.sm i{font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 2px rgba(10,42,27,.03),0 14px 30px -26px rgba(10,42,27,.5)}
+/* season */
+.season-card{padding:18px 20px 16px;margin-top:18px}
+.season-top{display:flex;align-items:flex-start;gap:14px}
+.crop-badge{width:44px;height:44px;flex:0 0 44px;border-radius:12px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-size:22px;border:1px solid #CFE7D7}
+.season-id h2{font-size:17px;font-weight:700;letter-spacing:-.01em}
+.season-id p{font-size:12.5px;color:var(--ink2);margin-top:4px}
+.season-id p b{font-weight:600;color:#31483A}
+.season-day{margin-left:auto;text-align:right;display:flex;flex-direction:column;align-items:flex-end}
+.season-day strong{font-size:27px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.season-day span{font-size:12px;color:var(--ink2);margin-top:3px}
+.season-day small{font-size:11.5px;color:var(--brand);font-weight:600;margin-top:6px;background:var(--brand-soft);padding:3px 8px;border-radius:6px}
+.phases{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:16px;border-top:1px solid var(--line-soft);padding-top:14px}
+.phase{padding-right:10px}
+.phase:last-child{padding-right:0}
+.ph-name{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--ink2)}
+.ph-name .ti-check{font-size:13px;color:var(--brand)}
+.phase.cur .ph-name{color:var(--brand-dk);font-weight:700}
+.phase.next .ph-name{color:var(--ink3)}
+.track{height:4px;border-radius:3px;background:#E4EADF;margin:8px 0 7px;position:relative;overflow:visible}
+.track span{position:absolute;left:0;top:0;height:4px;border-radius:3px;background:var(--brand)}
+.phase.next .track{background:#E9EDE4}
+.phase.cur .track span::after{content:"";position:absolute;right:-4px;top:-3px;width:10px;height:10px;border-radius:50%;background:#fff;border:2.5px solid var(--brand)}
+.ph-date{font-size:11px;color:var(--ink3);white-space:nowrap}
+.phase.cur .ph-date{color:var(--ink2)}
+/* grid */
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 338px;gap:16px;margin-top:16px;align-items:start}
+.col-main,.col-side{display:flex;flex-direction:column;gap:16px;min-width:0}
+.card-h{display:flex;align-items:center;gap:9px;padding:14px 18px;border-bottom:1px solid var(--line-soft)}
+.card-h .t{font-size:14.5px;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+.card-h .t i{font-size:17px;color:#6E8B7A}
+.card-h .r{margin-left:auto;display:flex;align-items:center;gap:8px}
+.meta{font-size:11.5px;color:var(--ink3)}
+.link{font-size:12px;font-weight:600;color:var(--brand-dk);display:inline-flex;align-items:center;gap:4px}
+.link i{font-size:14px}
+.chip{height:21px;padding:0 7px;border-radius:6px;font-size:11px;font-weight:600;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.chip.warn{background:var(--amber-bg);color:var(--amber-ink)}
+.chip.bad{background:var(--red-bg);color:var(--red-ink)}
+.chip.ok{background:var(--ok-bg);color:var(--ok-ink)}
+.chip.mute{background:#F0F3EC;color:#5F7266}
+.chip.count{background:#F1F6EC;color:#3E5B4A;border:1px solid #E2EAD9}
+/* queue */
+.q-row{display:flex;align-items:center;gap:12px;padding:13px 18px;border-top:1px solid var(--line-soft)}
+.q-row:first-of-type{border-top:none}
+.q-ico{width:32px;height:32px;flex:0 0 32px;border-radius:9px;background:#F4F8F0;border:1px solid var(--line-soft);display:grid;place-items:center;color:#4F7A5F;font-size:17px}
+.q-body{min-width:0}
+.q-body strong{display:block;font-size:13.5px;font-weight:600}
+.q-body span{display:block;font-size:11.5px;color:var(--ink2);margin-top:2px}
+.q-act{margin-left:auto;display:flex;gap:7px;align-items:center;flex:0 0 auto}
+/* journal list */
+.j-row{display:flex;align-items:center;gap:11px;padding:11px 18px;border-top:1px solid var(--line-soft)}
+.j-row:first-of-type{border-top:none}
+.j-name{font-size:13px;font-weight:600;line-height:1.35}
+.j-meta{font-size:11.5px;color:var(--ink2);margin-top:2px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.j-meta .sep{width:1px;height:10px;background:#D8E2D3}
+.j-time{margin-left:auto;text-align:right;flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.j-time b{font-size:11.5px;font-weight:600;color:var(--ink2);line-height:1.2}
+.j-time small{font-size:11px;color:var(--ink3)}
+.j-state{display:flex;align-items:center;gap:6px}
+/* progress */
+.p-row{display:flex;align-items:center;gap:10px;padding:10px 18px;border-top:1px solid var(--line-soft)}
+.p-row:first-of-type{border-top:none}
+.p-name{font-size:12.5px;font-weight:600}
+.p-date{font-size:11px;color:var(--ink3);margin-top:1px}
+.p-val{margin-left:auto;display:flex;align-items:center;gap:8px}
+.p-num{font-size:15px;font-weight:700;letter-spacing:-.01em;min-width:22px;text-align:right}
+.p-sub{background:#FAFCF7;padding-left:32px}
+.p-sub .p-name{font-weight:500;color:var(--ink2);font-size:12px}
+/* support */
+.s-row{display:flex;align-items:center;gap:10px;padding:11px 18px;border-top:1px solid var(--line-soft)}
+.s-row:first-of-type{border-top:none}
+.s-body{min-width:0}
+.s-body strong{display:block;font-size:12.5px;font-weight:600}
+.s-body span{display:block;font-size:11px;color:var(--ink2);margin-top:2px;line-height:1.4}
+.s-row .btn{margin-left:auto;flex:0 0 auto}
+.foot-link{padding:10px 18px;border-top:1px solid var(--line-soft);display:flex;align-items:center;justify-content:center}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:#D3DECB;border-radius:6px;border:3px solid var(--bg)}
+::-webkit-scrollbar-track{background:transparent}
+</style>
+<div class="app" data-kid="1">
+<aside class="side" data-kid="1-1">
+<div class="brand" data-kid="1-1-1">
+<span class="brand-mark" data-kid="1-1-1-1"><i class="ti ti-plant-2" data-kid="1-1-1-1-1"></i></span>
+<div class="brand-txt" data-kid="1-1-1-2"><strong data-kid="1-1-1-2-1">AgriAcademy</strong><span data-kid="1-1-1-2-2">NÔNG NGHIỆP · CSE122</span></div>
+</div>
+<div class="season" data-kid="1-1-2">
+<span class="season-label" data-kid="1-1-2-1">VỤ ĐANG XEM</span>
+<button class="season-pick" data-kid="1-1-2-2">
+<span class="crop-ico" data-kid="1-1-2-2-1"><i class="ti ti-plant-2" data-kid="1-1-2-2-1-1"></i></span>
+<span data-kid="1-1-2-2-2"><strong data-kid="1-1-2-2-2-1">Lúa — Đông Xuân</strong><small data-kid="1-1-2-2-2-2">Ngày 56/125 · Đẻ nhánh</small></span>
+<i class="ti ti-chevron-down" data-kid="1-1-2-2-3"></i>
+</button>
+</div>
+<nav class="nav" data-kid="1-1-3">
+<p class="nav-label" data-kid="1-1-3-1">GIẢNG DẠY</p>
+<a class="nav-item on" data-kid="1-1-3-2"><i class="ti ti-layout-dashboard" data-kid="1-1-3-2-1"></i>Tổng quan lớp</a>
+<a class="nav-item" data-kid="1-1-3-3"><i class="ti ti-users" data-kid="1-1-3-3-1"></i>Lớp CSE122</a>
+<a class="nav-item" data-kid="1-1-3-4"><i class="ti ti-notebook" data-kid="1-1-3-4-1"></i>Bài giảng</a>
+<a class="nav-item" data-kid="1-1-3-5"><i class="ti ti-clipboard-text" data-kid="1-1-3-5-1"></i>Bài tập</a>
+<a class="nav-item" data-kid="1-1-3-6"><i class="ti ti-checklist" data-kid="1-1-3-6-1"></i>Duyệt &amp; chấm<span class="nav-badge" data-kid="1-1-3-6-2">8</span></a>
+<p class="nav-label" data-kid="1-1-3-7">HỌC LIỆU</p>
+<a class="nav-item" data-kid="1-1-3-8"><i class="ti ti-plant" data-kid="1-1-3-8-1"></i>Hồ sơ cây trồng</a>
+<a class="nav-item" data-kid="1-1-3-9"><i class="ti ti-bug" data-kid="1-1-3-9-1"></i>Thư viện sâu bệnh</a>
+<p class="nav-label" data-kid="1-1-3-10">BÁO CÁO</p>
+<a class="nav-item" data-kid="1-1-3-11"><i class="ti ti-chart-line" data-kid="1-1-3-11-1"></i>Tiến độ lớp</a>
+<a class="nav-item" data-kid="1-1-3-12"><i class="ti ti-history" data-kid="1-1-3-12-1"></i>Nhật ký hoạt động</a>
+</nav>
+<div class="side-foot" data-kid="1-1-4">
+<div class="ava" data-kid="1-1-4-1" style="background:#1D5238;color:#D8F0E1">TM</div>
+<div data-kid="1-1-4-2"><strong data-kid="1-1-4-2-1">TS. Nguyễn Thị Mai</strong><small data-kid="1-1-4-2-2">Giảng viên · CSE122</small></div>
+</div>
+</aside>
+<div class="main" data-kid="1-2">
+<header class="topbar" data-kid="1-2-1">
+<div class="search" data-kid="1-2-1-1">
+<i class="ti ti-search" data-kid="1-2-1-1-1"></i>
+<input aria-label="Tìm sinh viên, nhật ký, bài nộp" data-kid="1-2-1-1-2" placeholder="Tìm sinh viên, nhật ký, bài nộp" type="search" value=""/>
+<kbd data-kid="1-2-1-1-3">Ctrl K</kbd>
+</div>
+<div class="top-actions" data-kid="1-2-1-2">
+<button aria-label="Thông báo" class="icon-btn" data-kid="1-2-1-2-1" title="Thông báo"><i class="ti ti-bell" data-kid="1-2-1-2-1-1"></i><span class="dot" data-kid="1-2-1-2-1-2"></span></button>
+<button aria-label="Trợ giúp" class="icon-btn" data-kid="1-2-1-2-2" title="Trợ giúp"><i class="ti ti-help-circle" data-kid="1-2-1-2-2-1"></i></button>
+<div class="ava top-ava" data-kid="1-2-1-2-3" title="TS. Nguyễn Thị Mai">TM</div>
+</div>
+</header>
+<main class="page" data-aa-page="1"></main>
+</div>
+</div>
+</div>
+<script>
+/* ==== local-js/aa.js (inlined) ==== */
+/* AgriAcademy — tiện ích dùng chung cho bản local M09–M15 (thuần trình duyệt, không phụ thuộc). */
+(function () {
+  var NS = 'agri-local-';
+  var mem = {};
+
+  /* ---------- lưu trữ ---------- */
+  function log(action, detail) {
+    var raw = null;
+    try { raw = localStorage.getItem(NS + 'activity-log'); } catch (e) {}
+    if (raw == null) { try { raw = sessionStorage.getItem(NS + 'activity-log'); } catch (e) {} }
+    if (raw == null) raw = mem['activity-log'] || null;
+    var list = [];
+    try { list = raw ? JSON.parse(raw) : []; } catch (e) { list = []; }
+    if (!Array.isArray(list)) list = [];
+    list.unshift({
+      at: now(),
+      action: String(action || 'Thao tác').slice(0, 140),
+      detail: String(detail || '').slice(0, 700),
+      actor: 'TS. Nguyễn Thị Mai'
+    });
+    store('activity-log', list.slice(0, 200));
+  }
+  function store(key, val) {
+    var raw = JSON.stringify(val);
+    mem[key] = raw;
+    try { localStorage.setItem(NS + key, raw); return true; }
+    catch (e) {
+      try {
+        localStorage.removeItem(NS + key); // đừng để bản cũ trong localStorage che bản mới
+        sessionStorage.setItem(NS + key, raw);
+      } catch (e2) {}
+      return false;
+    }
+  }
+  function load(key, def) {
+    var raw = null;
+    try { raw = localStorage.getItem(NS + key); } catch (e) {}
+    if (raw == null) { try { raw = sessionStorage.getItem(NS + key); } catch (e) {} }
+    if (raw == null) raw = (key in mem) ? mem[key] : null;
+    if (raw == null) return def;
+    try { return JSON.parse(raw); } catch (e) { return def; }
+  }
+  function del(key) {
+    delete mem[key];
+    try { localStorage.removeItem(NS + key); } catch (e) {}
+    try { sessionStorage.removeItem(NS + key); } catch (e) {}
+  }
+
+  /* ---------- tiện ích ---------- */
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function now() {
+    var d = new Date();
+    return pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+  function uid(p) { return (p || 'id') + '-' + Date.now().toString(36) + Math.floor(Math.random() * 1e4).toString(36); }
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function go(url) { if (window.__AA_ROUTE__) { window.__AA_ROUTE__(url); return; } window.location.href = url; }
+
+  /* ---------- CSS dùng chung (toast, modal, form, menu) ---------- */
+  function injectCss() {
+    if (document.getElementById('aa-css')) return;
+    var st = document.createElement('style');
+    st.id = 'aa-css';
+    st.textContent =
+      '.aa-toast-wrap{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99999;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}' +
+      '.aa-toast{background:#0A2A1B;color:#fff;font:600 12.5px/1.45 "VN",system-ui,sans-serif;padding:9px 14px;border-radius:10px;box-shadow:0 12px 30px -10px rgba(0,0,0,.45);max-width:560px;text-align:center}' +
+      '.aa-toast.ok{background:#14573A}.aa-toast.err{background:#8B3F33}.aa-toast.warn{background:#6C4E1E}' +
+      '.aa-mask{position:fixed;inset:0;background:rgba(8,26,17,.55);z-index:90000;display:grid;place-items:center;padding:24px}' +
+      '.aa-modal{background:#fff;border-radius:16px;width:min(480px,100%);max-height:88vh;display:flex;flex-direction:column;box-shadow:0 30px 80px -20px rgba(0,0,0,.5);color:#14261C;font:500 13px/1.5 "VN",system-ui,sans-serif;text-align:left}' +
+      '.aa-mh{padding:15px 18px 12px;border-bottom:1px solid #E9EFE3;display:flex;align-items:center;gap:10px}' +
+      '.aa-mh h3{font-size:15px;font-weight:700;flex:1;margin:0}' +
+      '.aa-mx{width:30px;height:30px;border-radius:8px;border:none;background:none;color:#6C8175;font-size:20px;line-height:1;cursor:pointer}' +
+      '.aa-mx:hover{background:#F1F6EC}' +
+      '.aa-mb{padding:14px 18px;overflow:auto;display:flex;flex-direction:column;gap:11px}' +
+      '.aa-mb p{margin:0}' +
+      '.aa-mf{padding:12px 18px;border-top:1px solid #E9EFE3;display:flex;justify-content:flex-end;gap:8px;background:#FCFDFA;border-radius:0 0 16px 16px}' +
+      '.aa-btn{height:34px;padding:0 13px;border-radius:9px;border:1px solid #DCE4D6;background:#fff;font:600 12.5px/1 "VN",system-ui,sans-serif;color:#14261C;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}' +
+      '.aa-btn:hover{border-color:#C3D3BE}.aa-btn.primary{background:#14573A;border-color:#14573A;color:#fff}' +
+      '.aa-btn.danger{border-color:#E7C1B7;color:#8B3F33}.aa-btn[disabled]{opacity:.5;cursor:not-allowed}' +
+      '.aa-field{display:flex;flex-direction:column;gap:4px}' +
+      '.aa-field>label{font-size:11.5px;font-weight:600;color:#6A7F72}' +
+      '.aa-field input,.aa-field select,.aa-field textarea{width:100%;box-sizing:border-box;border:1px solid #DCE4D6;border-radius:9px;background:#fff;padding:8px 10px;font:500 12.5px/1.5 "VN",system-ui,sans-serif;color:#14261C}' +
+      '.aa-field textarea{min-height:74px;resize:vertical}' +
+      '.aa-field input:focus,.aa-field select:focus,.aa-field textarea:focus{outline:none;border-color:#1F7A50;box-shadow:0 0 0 3px rgba(31,122,80,.13)}' +
+      '.aa-field .hint{font-size:11px;color:#87978D}' +
+      '.aa-check{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:500;cursor:pointer}' +
+      '.aa-check input{width:16px;height:16px;accent-color:#1F7A50}' +
+      '.aa-grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}' +
+      '.aa-ferr{display:none;color:#8B3F33;background:#FBE7E2;border-radius:8px;padding:7px 9px;font-size:11.5px;font-weight:500}' +
+      '.aa-ferr.on{display:block}' +
+      '.aa-menu{position:fixed;z-index:95000;background:#fff;border:1px solid #DCE4D6;border-radius:11px;box-shadow:0 18px 40px -16px rgba(10,42,27,.45);padding:5px;min-width:180px;font:500 12.5px/1.3 "VN",system-ui,sans-serif;color:#14261C}' +
+      '.aa-menu button{display:flex;width:100%;align-items:center;gap:8px;text-align:left;padding:8px 10px;border:none;background:none;border-radius:7px;font:inherit;color:inherit;cursor:pointer}' +
+      '.aa-menu button:hover{background:#F1F7EC}.aa-menu button.on{background:#E9F6EE;color:#14573A;font-weight:700}' +
+      '.aa-menu button.danger{color:#8B3F33}.aa-menu button[disabled]{opacity:.45;cursor:not-allowed}' +
+      '.aa-menu .sep{height:1px;background:#E9EFE3;margin:4px 2px}' +
+      '.aa-menu .lab{padding:6px 10px 3px;font-size:10.5px;font-weight:700;letter-spacing:.06em;color:#87978D;text-transform:uppercase}';
+    document.head.appendChild(st);
+  }
+
+  /* ---------- toast ---------- */
+  function toast(msg, kind, ms) {
+    injectCss();
+    var wrap = document.querySelector('.aa-toast-wrap');
+    if (!wrap) { wrap = document.createElement('div'); wrap.className = 'aa-toast-wrap'; document.body.appendChild(wrap); }
+    var t = document.createElement('div');
+    t.className = 'aa-toast' + (kind ? ' ' + kind : '');
+    t.textContent = msg;
+    wrap.appendChild(t);
+    setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, ms || (kind === 'err' ? 4200 : 2800));
+  }
+
+  /* ---------- modal ---------- */
+  function modal(opts) {
+    injectCss();
+    opts = opts || {};
+    var mask = document.createElement('div');
+    mask.className = 'aa-mask';
+    mask.innerHTML = '<div class="aa-modal" role="dialog" aria-modal="true" style="width:min(' + (opts.width || 480) + 'px,100%)">' +
+      '<div class="aa-mh"><h3></h3><button type="button" class="aa-mx" aria-label="Đóng">&times;</button></div>' +
+      '<div class="aa-mb"></div><div class="aa-mf"></div></div>';
+    mask.querySelector('.aa-mh h3').textContent = opts.title || '';
+    var body = mask.querySelector('.aa-mb');
+    var foot = mask.querySelector('.aa-mf');
+    if (typeof opts.html === 'string') body.innerHTML = opts.html;
+    else if (opts.body) body.appendChild(opts.body);
+    var closed = false;
+    function close() {
+      if (closed) return; closed = true;
+      document.removeEventListener('keydown', onKey, true);
+      if (mask.parentNode) mask.parentNode.removeChild(mask);
+      if (opts.onClose) opts.onClose();
+    }
+    function onKey(e) { if (e.key === 'Escape') { e.stopPropagation(); close(); } }
+    document.addEventListener('keydown', onKey, true);
+    mask.addEventListener('mousedown', function (e) { if (e.target === mask) close(); });
+    mask.querySelector('.aa-mx').addEventListener('click', close);
+    (opts.buttons || []).forEach(function (b) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'aa-btn' + (b.kind ? ' ' + b.kind : '');
+      btn.textContent = b.label;
+      btn.addEventListener('click', function () {
+        if (b.onClick) { var r = b.onClick(close, mask); if (r === false) return; }
+        if (b.close !== false) close();
+      });
+      foot.appendChild(btn);
+    });
+    if (!opts.buttons || !opts.buttons.length) foot.style.display = 'none';
+    document.body.appendChild(mask);
+    var first = mask.querySelector('input,select,textarea,button.primary,.aa-mf button');
+    if (first && opts.focus !== false) setTimeout(function () { try { first.focus(); } catch (e) {} }, 30);
+    return { close: close, root: mask, body: body, foot: foot };
+  }
+  function confirm(opts, onOk) {
+    modal({
+      title: opts.title || 'Xác nhận',
+      width: opts.width || 440,
+      html: '<p>' + (opts.html || esc(opts.text || '')) + '</p>',
+      buttons: [
+        { label: opts.cancel || 'Hủy' },
+        { label: opts.ok || 'Đồng ý', kind: opts.danger ? 'primary' : 'primary', onClick: function () { if (onOk) onOk(); } }
+      ]
+    });
+  }
+  function alert(title, html) { modal({ title: title, html: html, buttons: [{ label: 'Đóng', kind: 'primary' }] }); }
+
+  /* ---------- form ---------- */
+  function form(opts) {
+    var m = modal({ title: opts.title, width: opts.width || 460, buttons: [], focus: false });
+    var err = document.createElement('div'); err.className = 'aa-ferr';
+    var inputs = {};
+    var wrap = document.createElement('div');
+    wrap.style.display = 'flex'; wrap.style.flexDirection = 'column'; wrap.style.gap = '10px';
+    var gridOpen = false;
+    function ensureWrap() { if (gridOpen) { gridOpen = false; } }
+    (opts.fields || []).forEach(function (f, idx) {
+      if (f.grid === 'start') { wrap.insertAdjacentHTML('beforeend', '<div class="aa-grid2"></div>'); gridOpen = true; }
+      var target = gridOpen ? wrap.lastElementChild : wrap;
+      var row = document.createElement('div'); row.className = 'aa-field';
+      var id = 'aa-f-' + idx + '-' + Date.now();
+      var html = '';
+      if (f.type === 'checkbox') {
+        html = '<label class="aa-check"><input type="checkbox" id="' + id + '"' + (f.value ? ' checked' : '') + '> ' + esc(f.label) + '</label>';
+      } else {
+        html = '<label for="' + id + '">' + esc(f.label) + (f.required ? ' *' : '') + '</label>';
+        if (f.type === 'select') {
+          html += '<select id="' + id + '">' + (f.options || []).map(function (o) {
+            var val = typeof o === 'object' ? o.value : o, lab = typeof o === 'object' ? o.label : o;
+            return '<option value="' + esc(val) + '"' + (String(val) === String(f.value == null ? '' : f.value) ? ' selected' : '') + '>' + esc(lab) + '</option>';
+          }).join('') + '</select>';
+        } else if (f.type === 'textarea') {
+          html += '<textarea id="' + id + '" placeholder="' + esc(f.placeholder || '') + '">' + esc(f.value || '') + '</textarea>';
+        } else {
+          html += '<input id="' + id + '" type="' + esc(f.type || 'text') + '" value="' + esc(f.value == null ? '' : f.value) + '" placeholder="' + esc(f.placeholder || '') + '"' +
+            (f.min != null ? ' min="' + esc(f.min) + '"' : '') + (f.step ? ' step="' + esc(f.step) + '"' : '') + (f.required ? ' required' : '') + '>';
+        }
+        if (f.hint) html += '<span class="hint">' + esc(f.hint) + '</span>';
+      }
+      row.innerHTML = html;
+      target.appendChild(row);
+      var el = row.querySelector('#' + id);
+      inputs[f.name] = { el: el, f: f };
+    });
+    m.body.appendChild(wrap);
+    m.body.appendChild(err);
+    m.foot.style.display = 'flex';
+    var cancel = document.createElement('button'); cancel.type = 'button'; cancel.className = 'aa-btn'; cancel.textContent = opts.cancel || 'Hủy';
+    cancel.addEventListener('click', m.close);
+    var ok = document.createElement('button'); ok.type = 'button'; ok.className = 'aa-btn primary'; ok.textContent = opts.submit || 'Lưu';
+    ok.addEventListener('click', function () {
+      err.className = 'aa-ferr';
+      var vals = {}, firstBad = null;
+      (opts.fields || []).forEach(function (f) {
+        var el = inputs[f.name].el;
+        var v = f.type === 'checkbox' ? el.checked : el.value.trim();
+        if (f.type === 'number' && v !== '') v = Number(v);
+        if (f.required && (v === '' || v == null || v === false)) { if (!firstBad) firstBad = { el: el, f: f }; }
+        vals[f.name] = v;
+      });
+      if (firstBad) {
+        err.textContent = 'Vui lòng nhập ' + firstBad.f.label.replace(/\s*\*$/, '').toLowerCase() + '.';
+        err.className = 'aa-ferr on'; firstBad.el.focus(); return;
+      }
+      var res;
+      try { res = opts.onSubmit ? opts.onSubmit(vals) : undefined; }
+      catch (ex) { res = ex && ex.message ? ex.message : 'Có lỗi khi lưu dữ liệu.'; }
+      if (typeof res === 'string' && res) { err.textContent = res; err.className = 'aa-ferr on'; return; }
+      if (res === false) return;
+      m.close();
+    });
+    m.foot.appendChild(cancel); m.foot.appendChild(ok);
+    if (opts.fields && opts.fields.length) {
+      var f0 = inputs[opts.fields[0].name];
+      setTimeout(function () { try { f0.el.focus(); if (f0.el.select && f0.f.type !== 'select' && f0.f.type !== 'checkbox') f0.el.select(); } catch (e) {} }, 30);
+    }
+    return m;
+  }
+
+  /* ---------- menu nổi neo theo phần tử ---------- */
+  var openMenu = null;
+  function closeMenu() { if (openMenu) { openMenu.remove(); openMenu = null; } }
+  function menu(anchor, items, opts) {
+    injectCss(); closeMenu();
+    opts = opts || {};
+    var el = document.createElement('div'); el.className = 'aa-menu';
+    items.forEach(function (it) {
+      if (it.sep) { var s = document.createElement('div'); s.className = 'sep'; el.appendChild(s); return; }
+      if (it.label && it.heading) { var l = document.createElement('div'); l.className = 'lab'; l.textContent = it.label; el.appendChild(l); return; }
+      var b = document.createElement('button'); b.type = 'button';
+      if (it.active) b.className = 'on';
+      if (it.danger) b.className = (b.className ? b.className + ' ' : '') + 'danger';
+      if (it.disabled) b.disabled = true;
+      b.textContent = (it.active ? '✓ ' : '') + it.label;
+      b.addEventListener('click', function (e) {
+        e.stopPropagation(); closeMenu();
+        if (it.onClick) it.onClick();
+      });
+      el.appendChild(b);
+    });
+    document.body.appendChild(el);
+    var r = anchor.getBoundingClientRect(), w = el.offsetWidth, h = el.offsetHeight;
+    var left = opts.align === 'right' ? r.right - w : r.left;
+    left = Math.max(8, Math.min(left, window.innerWidth - w - 8));
+    var top = r.bottom + 6; if (top + h > window.innerHeight - 8) top = Math.max(8, r.top - h - 6);
+    el.style.left = left + 'px'; el.style.top = top + 'px';
+    openMenu = el;
+    setTimeout(function () {
+      function onDoc(e) { if (el.contains(e.target)) return; closeMenu(); cleanup(); }
+      function onKey(e) { if (e.key === 'Escape') { closeMenu(); cleanup(); } }
+      function cleanup() { document.removeEventListener('mousedown', onDoc, true); document.removeEventListener('keydown', onKey, true); window.removeEventListener('resize', onDoc); }
+      document.addEventListener('mousedown', onDoc, true); document.addEventListener('keydown', onKey, true); window.addEventListener('resize', onDoc);
+    }, 0);
+    return el;
+  }
+
+  /* ---------- thông báo chuyển trang ---------- */
+  function flash(msg, kind) { store('flash', { msg: msg, kind: kind || 'ok' }); }
+  function showFlash() {
+    var f = load('flash', null);
+    if (f && f.msg) { del('flash'); setTimeout(function () { toast(f.msg, f.kind, 3600); }, 250); }
+  }
+
+  /* ---------- nối sidebar / topbar dùng chung ---------- */
+  var NAV = {
+    'Tổng quan lớp': 'teacher-dashboard.html',
+    'Bài giảng': 'teacher-lesson-manage.html',
+    'Bài tập': 'teacher-exercise-build.html',
+    'Duyệt & chấm': 'teacher-grading.html',
+    'Hồ sơ cây trồng': 'teacher-crop-manage.html'
+    ,'Lớp CSE122': 'gv-lop-cse122.html'
+    ,'Thư viện sâu bệnh': 'gv-thu-vien-sau-benh.html'
+    ,'Tiến độ lớp': 'gv-tien-do-lop.html'
+    ,'Nhật ký hoạt động': 'gv-nhat-ky-hoat-dong.html'
+  };
+  function wireSidebar() {
+    var items = document.querySelectorAll('.nav-item');
+    Array.prototype.forEach.call(items, function (a) {
+      var copy = a.cloneNode(true);
+      Array.prototype.forEach.call(copy.querySelectorAll('.nav-badge'), function (b) { b.parentNode.removeChild(b); });
+      var label = (copy.textContent || '').replace(/\s+/g, ' ').trim();
+      var target = NAV[label];
+      if (target) {
+        a.setAttribute('href', target);
+        a.style.cursor = 'pointer';
+      } else {
+        var href = a.getAttribute('href');
+        if (!href || href === '#') {
+          a.setAttribute('href', 'javascript:void(0)');
+          a.title = 'Màn này chưa có trong bộ local M09–M15';
+          a.addEventListener('click', function (e) {
+            e.preventDefault();
+            toast('Màn “' + label + '” chưa có trong bộ local M09–M15.', 'warn');
+          });
+        }
+      }
+    });
+  }
+  function wireTopbar() {
+    var bell = document.querySelector('.icon-btn[title="Thông báo"]');
+    if (bell) bell.addEventListener('click', function () {
+      var n = store('seen-bell', true);
+      bell.querySelector('.dot') && (bell.querySelector('.dot').style.display = 'none');
+      toast('Thông báo: 2 bài nộp mới chờ chấm · 1 yêu cầu bổ sung đã được phản hồi.', 'ok', 3600);
+    });
+    var help = document.querySelector('.icon-btn[title="Trợ giúp"]');
+    if (help) help.addEventListener('click', function () { toast('Dùng thanh bên để chuyển màn, hoặc tìm kiếm trong từng màn. Bộ local M09–M15 lưu dữ liệu trong trình duyệt.', 'ok', 3600); });
+    var ava = document.querySelector('.top-ava');
+    if (ava) ava.addEventListener('click', function () { toast('TS. Nguyễn Thị Mai · Giảng viên phụ trách CSE122 · Vụ Lúa — Đông Xuân 2026.', 'ok'); });
+    var season = document.querySelector('.season-pick');
+    if (season) season.addEventListener('click', function () { toast('Vụ đang xem: Lúa — Đông Xuân 2026 · Ngày 56/125 · Giai đoạn đẻ nhánh. Bộ local chỉ có vụ này.', 'ok'); });
+    document.addEventListener('keydown', function (e) {
+      if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) {
+        var inp = document.querySelector('.topbar .search input');
+        if (inp) { e.preventDefault(); inp.focus(); inp.select(); }
+      }
+    });
+  }
+  function ready(fn) {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn); else fn();
+  }
+
+  window.AA = {
+    store: store, load: load, del: del, esc: esc, now: now, uid: uid, clone: clone, go: go,
+    toast: toast, modal: modal, confirm: confirm, alert: alert, form: form, menu: menu, closeMenu: closeMenu,
+    flash: flash, wireSidebar: wireSidebar, wireTopbar: wireTopbar, ready: ready, log: log
+  };
+
+  ready(function () {
+    injectCss();
+    wireSidebar();
+    wireTopbar();
+    showFlash();
+  });
+})();
+
+</script>
+<script>
+/* ==== local-js/gv-extra.js (inlined) ==== */
+/* 4 màn Giảng viên bổ sung: Lớp CSE122, Thư viện sâu bệnh, Tiến độ lớp, Nhật ký hoạt động.
+   Dùng chung AA (aa.js), dữ liệu mẫu local, log thật ghi vào key activity-log. */
+(function () {
+  var A = window.AA;
+  var page = document.body.getAttribute('data-gv-page') || 'class';
+  var LOG_KEY = 'activity-log';
+
+  var CROPS = [
+    { name: 'Sâu cuốn lá nhỏ', host: 'Lúa · Đẻ nhánh', sign: 'Lá bị cuốn thành ống, phần thịt lá bị ăn trắng.', fix: 'Theo dõi mật độ; xử lý khi đạt ngưỡng 5% số khóm.' },
+    { name: 'Rầy nâu', host: 'Lúa · Đẻ nhánh – làm đòng', sign: 'Cây vàng, cháy rầy từ gốc.', fix: 'Kiểm tra gốc khóm và bảo vệ thiên địch.' },
+    { name: 'Bệnh đạo ôn', host: 'Lúa · Đẻ nhánh', sign: 'Vết hình thoi, tâm xám, viền nâu.', fix: 'Giảm đạm, giữ ruộng thông thoáng và xử lý sớm.' },
+    { name: 'Sâu đục thân', host: 'Lúa · Làm đòng – trổ', sign: 'Dảnh héo hoặc bông bạc.', fix: 'Theo dõi ổ trứng và sâu non mới nở.' }
+  ];
+
+  var STUDENTS = [
+    { name: 'Trần Huy Đức An', ini: 'ĐA', progress: 82, status: 'Tốt', updated: '15/03' },
+    { name: 'Lê Thị Hoa', ini: 'LH', progress: 64, status: 'Cần hỗ trợ', updated: '14/03' },
+    { name: 'Nguyễn Văn Bình', ini: 'NB', progress: 91, status: 'Tốt', updated: '15/03' },
+    { name: 'Phạm Minh Khoa', ini: 'MK', progress: 58, status: 'Cần hỗ trợ', updated: '15/03' },
+    { name: 'Vũ Thu Trang', ini: 'VT', progress: 76, status: 'Tốt', updated: '15/03' },
+    { name: 'Bùi Tuấn Anh', ini: 'BT', progress: 70, status: 'Đang theo dõi', updated: '16/03' }
+  ];
+
+  var onTopQuery = null;
+
+  function logs() {
+    var x = A.load(LOG_KEY, []);
+    return Array.isArray(x) ? x : [];
+  }
+  function log(action, detail) { A.log(action, detail); }
+  function groupOf(i) { return 'Nhóm ' + (i % 8 + 1); }
+  function clampPct(n) { n = Number(n) || 0; return Math.max(0, Math.min(100, n)); }
+  function matches(query, parts) {
+    var q = String(query || '').trim().toLowerCase();
+    if (!q) return true;
+    return parts.join(' ').toLowerCase().indexOf(q) >= 0;
+  }
+  function topInput() { return document.querySelector('.topbar .search input'); }
+  function stampName() { return A.now().replace(/[\/\s:]/g, '-'); }
+
+  function ensureCss() {
+    if (document.getElementById('gv-css')) return;
+    var s = document.createElement('style');
+    s.id = 'gv-css';
+    s.textContent =
+      '.gv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}' +
+      '.gv-card{background:#fff;border:1px solid #DCE4D6;border-radius:14px;padding:15px}' +
+      '.gv-card h3{font-size:14px;margin-bottom:5px}' +
+      '.gv-card p,.gv-muted{font-size:12px;color:#566B5E;line-height:1.55}' +
+      '.gv-toolbar{display:flex;align-items:center;gap:12px;margin-top:14px}' +
+      '.gv-filter{height:36px;padding:0 11px;border:1px solid #DCE4D6;border-radius:9px;background:#fff;font:500 12.5px/1.4 "VN",system-ui,sans-serif;color:#14261C}' +
+      '.gv-filter:focus{outline:none;border-color:#1F7A50;box-shadow:0 0 0 3px rgba(31,122,80,.13)}' +
+      '.gv-toolbar .gv-filter{flex:0 1 440px;min-width:220px}' +
+      '.gv-actions{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:12px}' +
+      '.gv-actions .gv-filter{flex:0 1 420px;min-width:220px}' +
+      '.gv-danger{color:#8B3F33;border-color:#E7C1B7}' +
+      '.gv-table{width:100%;border-collapse:collapse;margin-top:16px;background:#fff;border:1px solid #DCE4D6;border-radius:14px;overflow:hidden}' +
+      '.gv-table th,.gv-table td{text-align:left;padding:11px 13px;border-bottom:1px solid #E9EFE3;font-size:12px;vertical-align:middle}' +
+      '.gv-table tbody tr:last-child td{border-bottom:none}' +
+      '.gv-table th{color:#566B5E;background:#F7FAF4;font-size:11px;font-weight:700}' +
+      '.gv-table td.gv-empty{background:#fff;border-bottom:none}' +
+      '.gv-bar{height:7px;background:#E4EADF;border-radius:5px;overflow:hidden;min-width:90px}' +
+      '.gv-bar span{display:block;height:100%;background:#1F7A50}' +
+      '.gv-table .gv-bar{margin-bottom:4px}' +
+      '.gv-table small{font-size:11px;color:#566B5E}' +
+      '.gv-ava{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#DDEBE1;color:#2C513C;font-size:10px;font-weight:700;margin-right:7px;vertical-align:middle;flex:none}' +
+      '.gv-log{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #E9EFE3}' +
+      '.gv-log:last-child{border-bottom:none}' +
+      '.gv-log b{font-size:12.5px;color:#14261C}' +
+      '.gv-log .gv-muted{margin-top:3px;word-break:break-word}' +
+      '.gv-dot{width:9px;height:9px;border-radius:50%;background:#1F7A50;margin-top:5px;flex:none}' +
+      '.gv-empty{padding:30px 18px;text-align:center;color:#6C8175;font-size:12.5px;line-height:1.7}' +
+      '.gv-status{display:inline-flex;align-items:center}';
+    document.head.appendChild(s);
+  }
+
+  function shell(title, sub, body) {
+    var host = document.querySelector('.page');
+    if (!host) return;
+    host.innerHTML =
+      '<div class="page-head"><div><h1>' + A.esc(title) + '</h1><p>' + A.esc(sub) + '</p></div>' +
+      '<div class="page-actions"><button type="button" class="btn" data-act="export"><i class="ti ti-file-download"></i>Xuất CSV</button></div></div>' +
+      body;
+  }
+
+  function downloadCsv(rows, name) {
+    var body = rows.map(function (r) {
+      return r.map(function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }).join(',');
+    }).join('\r\n');
+    var blob = new Blob(['\uFEFF' + body], { type: 'text/csv;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); if (a.parentNode) a.parentNode.removeChild(a); }, 500);
+  }
+
+  function statusChip(status) {
+    var cls = status === 'Tốt' ? 'ok' : (status === 'Cần hỗ trợ' ? 'bad' : (status === 'Đang theo dõi' ? 'warn' : 'mute'));
+    return '<span class="chip ' + cls + '">' + A.esc(status) + '</span>';
+  }
+
+  /* ---------- Thư viện sâu bệnh ---------- */
+  function renderLibrary() {
+    shell('Thư viện sâu bệnh', 'Tra cứu triệu chứng và hướng xử lý theo cây trồng · ' + CROPS.length + ' hồ sơ',
+      '<div class="gv-toolbar"><input class="gv-filter" id="gvSearch" type="search" placeholder="Tìm sâu bệnh, cây trồng, triệu chứng…" aria-label="Tìm trong thư viện sâu bệnh"><span class="gv-muted" id="gvLibCount"></span></div>' +
+      '<div class="gv-grid" id="gvCards"></div>');
+
+    var local = document.getElementById('gvSearch');
+    var cards = document.getElementById('gvCards');
+    var count = document.getElementById('gvLibCount');
+    var t = topInput();
+    if (t) {
+      t.setAttribute('placeholder', 'Tìm sâu bệnh, cây trồng, triệu chứng…');
+      if (!local.value && t.value) local.value = t.value;
+    }
+
+    function draw() {
+      var q = local.value || '';
+      var list = CROPS.filter(function (x) { return matches(q, [x.name, x.host, x.sign, x.fix]); });
+      count.textContent = list.length + '/' + CROPS.length + ' hồ sơ';
+      cards.innerHTML = list.length ? list.map(function (x) {
+        return '<article class="gv-card"><h3>' + A.esc(x.name) + '</h3>' +
+          '<p><b>' + A.esc(x.host) + '</b></p>' +
+          '<p style="margin-top:6px">' + A.esc(x.sign) + '</p>' +
+          '<p style="margin-top:8px"><b>Hướng xử lý:</b> ' + A.esc(x.fix) + '</p></article>';
+      }).join('') :
+        '<div class="gv-empty" style="grid-column:1/-1">Không tìm thấy hồ sơ sâu bệnh phù hợp với “' + A.esc(q.trim()) + '”.</div>';
+    }
+
+    local.addEventListener('input', function () { if (t) t.value = local.value; draw(); });
+    onTopQuery = function (q) { local.value = q; draw(); };
+    draw();
+  }
+
+  /* ---------- Tiến độ lớp ---------- */
+  function renderProgress() {
+    shell('Tiến độ lớp', 'CSE122 · 32 sinh viên · cập nhật theo nhật ký và bài nộp',
+      '<div class="gv-card" style="margin-top:16px"><h3>Tiến độ trung bình lớp</h3>' +
+      '<div class="gv-bar" style="margin:12px 0 9px;height:8px"><span style="width:72%"></span></div>' +
+      '<p>72% · 23/32 sinh viên đã hoàn thành giai đoạn Đẻ nhánh</p></div>' +
+      '<p class="gv-muted" style="margin-top:14px">Hiển thị 6 sinh viên có tiến độ thay đổi gần đây · số liệu đồng bộ với Tổng quan lớp.</p>' +
+      '<table class="gv-table"><thead><tr><th>Sinh viên</th><th>Trạng thái</th><th>Tiến độ</th><th>Cập nhật</th></tr></thead><tbody id="gvProgRows"></tbody></table>');
+
+    var tbody = document.getElementById('gvProgRows');
+    var t = topInput();
+    if (t) t.setAttribute('placeholder', 'Tìm sinh viên, trạng thái, tiến độ…');
+
+    function draw(query) {
+      var list = [];
+      STUDENTS.forEach(function (s, i) {
+        if (matches(query, [s.name, s.ini, s.status, s.progress + '%', s.updated, groupOf(i)])) list.push({ s: s, i: i });
+      });
+      tbody.innerHTML = list.length ? list.map(function (x) {
+        var s = x.s, pct = clampPct(s.progress);
+        return '<tr><td><b>' + A.esc(s.name) + '</b><br><span class="gv-muted">' + A.esc(s.ini) + ' · ' + A.esc(groupOf(x.i)) + '</span></td>' +
+          '<td>' + statusChip(s.status) + '</td>' +
+          '<td><div class="gv-bar"><span style="width:' + pct + '%"></span></div><small>' + pct + '%</small></td>' +
+          '<td>' + A.esc(s.updated) + '</td></tr>';
+      }).join('') :
+        '<tr><td colspan="4" class="gv-empty">Không có sinh viên nào khớp từ khóa tìm kiếm.</td></tr>';
+    }
+
+    onTopQuery = draw;
+    draw(t ? t.value : '');
+  }
+
+  /* ---------- Nhật ký hoạt động ---------- */
+  function renderActivity() {
+    var count = logs().length;
+    shell('Nhật ký hoạt động', 'Log thao tác thật của giảng viên · ' + count + ' sự kiện đã ghi',
+      '<div class="gv-actions"><input class="gv-filter" id="gvLogSearch" type="search" placeholder="Lọc theo hành động, chi tiết, người thực hiện…" aria-label="Lọc nhật ký hoạt động">' +
+      '<button type="button" class="btn sm gv-danger" data-act="clear"><i class="ti ti-trash"></i>Xóa log</button>' +
+      '<span class="gv-muted" id="gvLogCount"></span></div>' +
+      '<div class="gv-card" style="margin-top:14px;padding:0 16px" id="gvLogs"></div>');
+
+    var local = document.getElementById('gvLogSearch');
+    var listBox = document.getElementById('gvLogs');
+    var countEl = document.getElementById('gvLogCount');
+    var t = topInput();
+    if (t) {
+      t.setAttribute('placeholder', 'Tìm trong nhật ký hoạt động…');
+      if (!local.value && t.value) local.value = t.value;
+    }
+
+    function draw() {
+      var all = logs(), q = local.value || '';
+      var list = all.filter(function (x) { return matches(q, [x.action, x.detail, x.actor, x.at]); });
+      countEl.textContent = list.length + '/' + all.length + ' sự kiện';
+      listBox.innerHTML = list.length ? list.map(function (x) {
+        var meta = [x.detail, x.actor, x.at].filter(function (v) { return !!v; }).map(A.esc).join(' · ');
+        return '<div class="gv-log"><span class="gv-dot"></span><div style="min-width:0"><b>' + A.esc(x.action) + '</b>' +
+          '<p class="gv-muted">' + meta + '</p></div></div>';
+      }).join('') :
+        '<div class="gv-empty">' + (all.length
+          ? 'Không có sự kiện nào khớp từ khóa “' + A.esc(q.trim()) + '”.'
+          : 'Chưa có hoạt động nào được ghi.<br>Hãy lưu bài giảng, chấm bài, gửi duyệt hồ sơ, giao bài tập hoặc xuất báo cáo — thao tác sẽ xuất hiện tại đây.') + '</div>';
+    }
+
+    local.addEventListener('input', function () { if (t) t.value = local.value; draw(); });
+    onTopQuery = function (q) { local.value = q; draw(); };
+    draw();
+  }
+
+  /* ---------- Lớp CSE122 ---------- */
+  function renderClass() {
+    var need = STUDENTS.filter(function (s) { return s.status === 'Cần hỗ trợ'; }).length;
+    var watch = STUDENTS.filter(function (s) { return s.status === 'Đang theo dõi'; }).length;
+    shell('Lớp CSE122', 'Quản lý lớp, sinh viên và hoạt động học tập',
+      '<div class="gv-grid">' +
+      '<div class="gv-card"><h3>32 sinh viên</h3><p>' + need + ' cần hỗ trợ · ' + watch + ' đang theo dõi</p></div>' +
+      '<div class="gv-card"><h3>72% tiến độ</h3><p>Giai đoạn hiện tại: Đẻ nhánh</p></div>' +
+      '<div class="gv-card"><h3>6 nhật ký chờ duyệt</h3><p>1 bản ghi thiếu ảnh cần nhắc bổ sung</p></div></div>' +
+      '<div class="gv-actions">' +
+      '<button type="button" class="btn primary" data-link="gv-tien-do-lop.html"><i class="ti ti-chart-line"></i>Mở tiến độ lớp</button>' +
+      '<button type="button" class="btn" data-link="gv-nhat-ky-hoat-dong.html"><i class="ti ti-history"></i>Nhật ký hoạt động</button>' +
+      '<button type="button" class="btn" data-link="gv-thu-vien-sau-benh.html"><i class="ti ti-bug"></i>Thư viện sâu bệnh</button></div>' +
+      '<p class="gv-muted" style="margin-top:14px">6 sinh viên có hoạt động học tập thay đổi gần đây · bấm “Nhắn” để ghi log và gửi tin nhắn.</p>' +
+      '<table class="gv-table"><thead><tr><th>Sinh viên</th><th>Nhóm</th><th>Trạng thái</th><th>Hành động</th></tr></thead><tbody id="gvClassRows"></tbody></table>');
+
+    var tbody = document.getElementById('gvClassRows');
+    var t = topInput();
+    if (t) t.setAttribute('placeholder', 'Tìm sinh viên, nhóm, trạng thái…');
+
+    function draw(query) {
+      var list = [];
+      STUDENTS.forEach(function (s, i) {
+        if (matches(query, [s.name, s.ini, s.status, groupOf(i), s.updated])) list.push({ s: s, i: i });
+      });
+      tbody.innerHTML = list.length ? list.map(function (x) {
+        var s = x.s;
+        return '<tr><td><span class="gv-ava">' + A.esc(s.ini) + '</span><b>' + A.esc(s.name) + '</b></td>' +
+          '<td>' + A.esc(groupOf(x.i)) + '</td><td>' + statusChip(s.status) + '</td>' +
+          '<td><button type="button" class="btn sm" data-msg="' + x.i + '"><i class="ti ti-message-circle"></i>Nhắn</button></td></tr>';
+      }).join('') :
+        '<tr><td colspan="4" class="gv-empty">Không có sinh viên nào khớp từ khóa tìm kiếm.</td></tr>';
+    }
+
+    onTopQuery = draw;
+    draw(t ? t.value : '');
+  }
+
+  /* ---------- hành động thật ---------- */
+  function openMessage(index) {
+    var s = STUDENTS[index];
+    if (!s) return;
+    var def = s.status === 'Cần hỗ trợ'
+      ? 'Chào ' + s.name + ', cô thấy tiến độ học tập của em đang cần hỗ trợ thêm. Em phản hồi tin nhắn này để cô hướng dẫn cụ thể nhé.'
+      : '';
+    A.form({
+      title: 'Nhắn ' + s.name, submit: 'Gửi tin nhắn', width: 520,
+      fields: [
+        { name: 'text', label: 'Nội dung tin nhắn', type: 'textarea', required: true, value: def,
+          placeholder: 'Nhập nội dung cần trao đổi với sinh viên…',
+          hint: 'Gửi tới ' + s.name + ' · ' + groupOf(index) + ' · ' + s.status + ' · thao tác gửi sẽ được ghi vào nhật ký hoạt động.' }
+      ],
+      onSubmit: function (v) {
+        if (!v.text) return 'Vui lòng nhập nội dung tin nhắn.';
+        log('Nhắn sinh viên', s.name + ' (' + s.ini + '): ' + v.text);
+        A.toast('Đã ghi nhật ký và gửi tin nhắn tới ' + s.name + '.', 'ok');
+      }
+    });
+  }
+
+  function clearLogs() {
+    if (!logs().length) { A.toast('Chưa có nhật ký để xóa.', 'warn'); return; }
+    A.confirm({
+      title: 'Xóa toàn bộ nhật ký?',
+      text: 'Toàn bộ sự kiện đã ghi trong trình duyệt sẽ bị xóa. Thao tác này không thể hoàn tác.',
+      ok: 'Xóa log', danger: true
+    }, function () {
+      A.del(LOG_KEY);
+      log('Xóa nhật ký', 'Đã xóa toàn bộ log cũ');
+      var t = topInput(); if (t) t.value = '';
+      render();
+      A.toast('Đã xóa toàn bộ nhật ký cũ.', 'ok');
+    });
+  }
+
+  function exportCsv() {
+    var rows, label;
+    if (page === 'library') {
+      label = 'Thư viện sâu bệnh';
+      rows = [['Sâu bệnh', 'Cây trồng / giai đoạn', 'Triệu chứng', 'Hướng xử lý']];
+      CROPS.forEach(function (x) { rows.push([x.name, x.host, x.sign, x.fix]); });
+    } else if (page === 'progress') {
+      label = 'Tiến độ lớp';
+      rows = [['Lớp', 'CSE122', '32 sinh viên', 'Tiến độ trung bình 72%', 'Cập nhật', A.now()],
+        ['Sinh viên', 'Nhóm', 'Trạng thái', 'Tiến độ', 'Cập nhật gần nhất']];
+      STUDENTS.forEach(function (s, i) { rows.push([s.name, groupOf(i), s.status, s.progress + '%', s.updated]); });
+    } else if (page === 'activity') {
+      label = 'Nhật ký hoạt động';
+      rows = [['Thời gian', 'Hành động', 'Chi tiết', 'Người thực hiện']];
+      logs().forEach(function (x) { rows.push([x.at, x.action, x.detail, x.actor]); });
+    } else {
+      label = 'Lớp CSE122';
+      rows = [['Lớp', 'CSE122', '32 sinh viên', '6 sinh viên theo dõi nổi bật', 'Xuất lúc', A.now()],
+        ['Sinh viên', 'Nhóm', 'Trạng thái', 'Tiến độ']];
+      STUDENTS.forEach(function (s, i) { rows.push([s.name, groupOf(i), s.status, s.progress + '%']); });
+    }
+    var name = 'agriacademy-' + page + '-' + stampName() + '.csv';
+    var dataRows = rows.length - 1;
+    log('Xuất CSV', label + ' · ' + name + ' · ' + dataRows + ' dòng');
+    downloadCsv(rows, name);
+    A.toast('Đã xuất ' + label + ' (' + dataRows + ' dòng) ra tệp CSV.', 'ok');
+    if (page === 'activity') render();
+  }
+
+  function highlightSidebar() {
+    var here = ((window.__AA_PAGE__ || location.pathname.split('/').pop() || 'index.html')).toLowerCase();
+    Array.prototype.forEach.call(document.querySelectorAll('.nav-item'), function (n) {
+      var href = (n.getAttribute('href') || '').split('#')[0].split('?')[0].split('/').pop().toLowerCase();
+      n.classList.toggle('on', !!href && href === here);
+    });
+  }
+
+  function render() {
+    ensureCss();
+    if (page === 'library') renderLibrary();
+    else if (page === 'progress') renderProgress();
+    else if (page === 'activity') renderActivity();
+    else renderClass();
+  }
+
+  function init() {
+    ensureCss();
+    highlightSidebar();
+
+    var t = topInput();
+    if (t) t.addEventListener('input', function () { if (onTopQuery) onTopQuery(t.value); });
+
+    document.addEventListener('click', function (e) {
+      var link = e.target.closest('[data-link]');
+      if (link) {
+        e.preventDefault();
+        var target = link.getAttribute('data-link');
+        var label = (link.textContent || '').replace(/\s+/g, ' ').trim() || target;
+        log('Điều hướng', 'Mở “' + label + '” (' + target + ')');
+        A.go(target);
+        return;
+      }
+      var msg = e.target.closest('[data-msg]');
+      if (msg) { e.preventDefault(); openMessage(Number(msg.getAttribute('data-msg'))); return; }
+      if (e.target.closest('[data-act="clear"]')) { e.preventDefault(); clearLogs(); return; }
+      if (e.target.closest('[data-act="export"]')) { e.preventDefault(); exportCsv(); }
+    });
+
+    render();
+  }
+
+  A.ready(init);
+})();
+
+</script>
+</body></html>

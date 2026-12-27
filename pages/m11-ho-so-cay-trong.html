@@ -1,18 +1,52 @@
 <!DOCTYPE html>
-<html lang="vi"><head><link rel="stylesheet" href="../css/fonts.css"><link rel="stylesheet" href="../css/icons.css">
+<html lang="vi"><head><meta charset="utf-8">
+<script>
+/* AgriAcademy single-file bundle · internal routing shim · page: teacher-crop-manage.html */
+(function () {
+  var PAGE = 'teacher-crop-manage.html';
+  window.__AA_PAGE__ = PAGE;
+  function send(msg) { try { window.parent.postMessage(msg, '*'); } catch (e) {} }
+  window.__AA_ROUTE__ = function (url) { send({ __aa: 'route', page: String(url == null ? '' : url) }); };
+  window.__AA_ERRORS__ = [];
+  window.addEventListener('error', function (ev) {
+    var m = String((ev && ev.message) || 'error');
+    window.__AA_ERRORS__.push(m);
+    send({ __aa: 'error', page: PAGE, message: m });
+  });
+  window.addEventListener('unhandledrejection', function (ev) {
+    var r = ev && ev.reason, m = 'rejection: ' + String((r && r.message) || r || '');
+    window.__AA_ERRORS__.push(m);
+    send({ __aa: 'error', page: PAGE, message: m });
+  });
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button) return;
+    var t = e.target, a = t && t.closest ? t.closest('a[href]') : null;
+    if (!a || a.hasAttribute('download')) return;
+    var raw = a.getAttribute('href') || '';
+    if (!raw || raw.charAt(0) === '#' || /^(javascript|mailto|tel|data):/i.test(raw)) return;
+    if (a.target && a.target !== '_self') return;
+    var file = raw.split('#')[0].split('?')[0].split('/').pop();
+    if (!/\.html$/i.test(file)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    window.__AA_ROUTE__(file);
+  }, true);
+})();
+</script>
   <meta charset="utf-8">
+<title>M11 · Hồ sơ cây trồng — AgriAcademy</title>
   <meta name="kombai-design-canvas" content="true">
-
-
-
-
-
-
+  
+  
+  
+  
+  
+  
   <style>html, body { margin: 0; padding: 0; } #root { display: contents; }</style>
 </head><body>
   <div id="root"><style>
-
-
+@import url("../css/fonts.css");
+@import url("../css/icons.css");
 :root{
   --side:#0A2A1B;--side-on:#1C4C34;
   --bg:#EFF4E9;--card:#fff;--line:#DCE4D6;--line-soft:#E9EFE3;
@@ -146,217 +180,217 @@ td .unit{font-size:10.5px;color:var(--ink3);margin-left:3px}
 ::-webkit-scrollbar-thumb{background:#D3DECB;border-radius:6px;border:3px solid #fff}
 ::-webkit-scrollbar-track{background:transparent}
 </style>
-<div class="app">
-<aside class="side">
-<div class="brand">
-<span class="brand-mark"><i class="ti ti-plant-2"></i></span>
-<div class="brand-txt"><strong>AgriAcademy</strong><span>NÔNG NGHIỆP · CSE122</span></div>
+<div class="app" data-kid="1">
+<aside class="side" data-kid="1-1">
+<div class="brand" data-kid="1-1-1">
+<span class="brand-mark" data-kid="1-1-1-1"><i class="ti ti-plant-2" data-kid="1-1-1-1-1"></i></span>
+<div class="brand-txt" data-kid="1-1-1-2"><strong data-kid="1-1-1-2-1">AgriAcademy</strong><span data-kid="1-1-1-2-2">NÔNG NGHIỆP · CSE122</span></div>
 </div>
-<div class="season">
-<span class="season-label">VỤ ĐANG XEM</span>
-<button class="season-pick">
-<span class="crop-ico"><i class="ti ti-plant-2"></i></span>
-<span><strong>Lúa — Đông Xuân</strong><small>Ngày 56/125 · Đẻ nhánh</small></span>
-<i class="ti ti-chevron-down"></i>
+<div class="season" data-kid="1-1-2">
+<span class="season-label" data-kid="1-1-2-1">VỤ ĐANG XEM</span>
+<button class="season-pick" data-kid="1-1-2-2">
+<span class="crop-ico" data-kid="1-1-2-2-1"><i class="ti ti-plant-2" data-kid="1-1-2-2-1-1"></i></span>
+<span data-kid="1-1-2-2-2"><strong data-kid="1-1-2-2-2-1">Lúa — Đông Xuân</strong><small data-kid="1-1-2-2-2-2">Ngày 56/125 · Đẻ nhánh</small></span>
+<i class="ti ti-chevron-down" data-kid="1-1-2-2-3"></i>
 </button>
 </div>
-<nav class="nav">
-<p class="nav-label">GIẢNG DẠY</p>
-<a class="nav-item"><i class="ti ti-layout-dashboard"></i>Tổng quan lớp</a>
-<a class="nav-item"><i class="ti ti-users"></i>Lớp CSE122</a>
-<a class="nav-item"><i class="ti ti-notebook"></i>Bài giảng</a>
-<a class="nav-item"><i class="ti ti-clipboard-text"></i>Bài tập</a>
-<a class="nav-item"><i class="ti ti-checklist"></i>Duyệt &amp; chấm<span class="nav-badge">8</span></a>
-<p class="nav-label">HỌC LIỆU</p>
-<a class="nav-item on"><i class="ti ti-plant"></i>Hồ sơ cây trồng</a>
-<a class="nav-item"><i class="ti ti-bug"></i>Thư viện sâu bệnh</a>
-<p class="nav-label">BÁO CÁO</p>
-<a class="nav-item"><i class="ti ti-chart-line"></i>Tiến độ lớp</a>
-<a class="nav-item"><i class="ti ti-history"></i>Nhật ký hoạt động</a>
+<nav class="nav" data-kid="1-1-3">
+<p class="nav-label" data-kid="1-1-3-1">GIẢNG DẠY</p>
+<a class="nav-item" data-kid="1-1-3-2"><i class="ti ti-layout-dashboard" data-kid="1-1-3-2-1"></i>Tổng quan lớp</a>
+<a class="nav-item" data-kid="1-1-3-3"><i class="ti ti-users" data-kid="1-1-3-3-1"></i>Lớp CSE122</a>
+<a class="nav-item" data-kid="1-1-3-4"><i class="ti ti-notebook" data-kid="1-1-3-4-1"></i>Bài giảng</a>
+<a class="nav-item" data-kid="1-1-3-5"><i class="ti ti-clipboard-text" data-kid="1-1-3-5-1"></i>Bài tập</a>
+<a class="nav-item" data-kid="1-1-3-6"><i class="ti ti-checklist" data-kid="1-1-3-6-1"></i>Duyệt &amp; chấm<span class="nav-badge" data-kid="1-1-3-6-2">8</span></a>
+<p class="nav-label" data-kid="1-1-3-7">HỌC LIỆU</p>
+<a class="nav-item on" data-kid="1-1-3-8"><i class="ti ti-plant" data-kid="1-1-3-8-1"></i>Hồ sơ cây trồng</a>
+<a class="nav-item" data-kid="1-1-3-9"><i class="ti ti-bug" data-kid="1-1-3-9-1"></i>Thư viện sâu bệnh</a>
+<p class="nav-label" data-kid="1-1-3-10">BÁO CÁO</p>
+<a class="nav-item" data-kid="1-1-3-11"><i class="ti ti-chart-line" data-kid="1-1-3-11-1"></i>Tiến độ lớp</a>
+<a class="nav-item" data-kid="1-1-3-12"><i class="ti ti-history" data-kid="1-1-3-12-1"></i>Nhật ký hoạt động</a>
 </nav>
-<div class="side-foot">
-<div class="ava" style="background:#1D5238;color:#D8F0E1">TM</div>
-<div><strong>TS. Nguyễn Thị Mai</strong><small>Giảng viên · CSE122</small></div>
+<div class="side-foot" data-kid="1-1-4">
+<div class="ava" data-kid="1-1-4-1" style="background:#1D5238;color:#D8F0E1">TM</div>
+<div data-kid="1-1-4-2"><strong data-kid="1-1-4-2-1">TS. Nguyễn Thị Mai</strong><small data-kid="1-1-4-2-2">Giảng viên · CSE122</small></div>
 </div>
 </aside>
-<div class="main">
-<header class="topbar">
-<div class="search">
-<i class="ti ti-search"></i>
-<input aria-label="Tìm hồ sơ cây, giai đoạn, công việc" placeholder="Tìm hồ sơ cây, giai đoạn, công việc" type="search"/>
-<kbd>Ctrl K</kbd>
+<div class="main" data-kid="1-2">
+<header class="topbar" data-kid="1-2-1">
+<div class="search" data-kid="1-2-1-1">
+<i class="ti ti-search" data-kid="1-2-1-1-1"></i>
+<input aria-label="Tìm hồ sơ cây, giai đoạn, công việc" data-kid="1-2-1-1-2" placeholder="Tìm hồ sơ cây, giai đoạn, công việc" type="search"/>
+<kbd data-kid="1-2-1-1-3">Ctrl K</kbd>
 </div>
-<div class="top-actions">
-<button aria-label="Thông báo" class="icon-btn" title="Thông báo"><i class="ti ti-bell"></i><span class="dot"></span></button>
-<button aria-label="Trợ giúp" class="icon-btn" title="Trợ giúp"><i class="ti ti-help-circle"></i></button>
-<div class="ava top-ava" title="TS. Nguyễn Thị Mai">TM</div>
+<div class="top-actions" data-kid="1-2-1-2">
+<button aria-label="Thông báo" class="icon-btn" data-kid="1-2-1-2-1" title="Thông báo"><i class="ti ti-bell" data-kid="1-2-1-2-1-1"></i><span class="dot" data-kid="1-2-1-2-1-2"></span></button>
+<button aria-label="Trợ giúp" class="icon-btn" data-kid="1-2-1-2-2" title="Trợ giúp"><i class="ti ti-help-circle" data-kid="1-2-1-2-2-1"></i></button>
+<div class="ava top-ava" data-kid="1-2-1-2-3" title="TS. Nguyễn Thị Mai">TM</div>
 </div>
 </header>
-<main class="page">
-<div class="page-head">
-<div>
-<h1>Hồ sơ cây trồng</h1>
-<p>6 cây trồng · 1 hồ sơ chờ duyệt · Lịch chăm sóc dùng cho vụ đang chọn</p>
+<main class="page" data-kid="1-2-2">
+<div class="page-head" data-kid="1-2-2-1">
+<div data-kid="1-2-2-1-1">
+<h1 data-kid="1-2-2-1-1-1">Hồ sơ cây trồng</h1>
+<p data-kid="1-2-2-1-1-2">6 cây trồng · 1 hồ sơ chờ duyệt · Lịch chăm sóc dùng cho vụ đang chọn</p>
 </div>
-<div class="page-actions">
-<button class="btn"><i class="ti ti-archive"></i>Lưu trữ hồ sơ</button>
-<button class="btn primary"><i class="ti ti-send"></i>Gửi duyệt</button>
+<div class="page-actions" data-kid="1-2-2-1-2">
+<button class="btn" data-kid="1-2-2-1-2-1"><i class="ti ti-archive" data-kid="1-2-2-1-2-1-1"></i>Lưu trữ hồ sơ</button>
+<button class="btn primary" data-kid="1-2-2-1-2-2"><i class="ti ti-send" data-kid="1-2-2-1-2-2-1"></i>Gửi duyệt</button>
 </div>
 </div>
-<section class="profile card">
-<span class="crop-badge"><i class="ti ti-plant-2"></i></span>
-<div class="pf-id">
-<h2>Cây Lúa <span class="chip warn">Chờ duyệt</span></h2>
-<p><span>Giống ĐS3</span><span class="sep"></span><span>Vùng Đồng bằng sông Hồng</span><span class="sep"></span><span>Áp dụng từ 20/01/2026</span><span class="sep"></span><span>Bản 3 đang sửa</span></p>
+<section class="profile card" data-kid="1-2-2-2">
+<span class="crop-badge" data-kid="1-2-2-2-1"><i class="ti ti-plant-2" data-kid="1-2-2-2-1-1"></i></span>
+<div class="pf-id" data-kid="1-2-2-2-2">
+<h2 data-kid="1-2-2-2-2-1">Cây Lúa <span class="chip warn" data-kid="1-2-2-2-2-1-1">Chờ duyệt</span></h2>
+<p data-kid="1-2-2-2-2-2"><span data-kid="1-2-2-2-2-2-1">Giống ĐS3</span><span class="sep" data-kid="1-2-2-2-2-2-2"></span><span data-kid="1-2-2-2-2-2-3">Vùng Đồng bằng sông Hồng</span><span class="sep" data-kid="1-2-2-2-2-2-4"></span><span data-kid="1-2-2-2-2-2-5">Áp dụng từ 20/01/2026</span><span class="sep" data-kid="1-2-2-2-2-2-6"></span><span data-kid="1-2-2-2-2-2-7">Bản 3 đang sửa</span></p>
 </div>
-<div class="pf-right">
-<span class="chip mute">5 giai đoạn · 24 công việc</span>
-<button class="btn sm"><i class="ti ti-clock"></i>Lịch sử vụ</button>
-<button aria-label="Thao tác khác" class="btn sm" title="Thao tác khác"><i class="ti ti-dots"></i></button>
+<div class="pf-right" data-kid="1-2-2-2-3">
+<span class="chip mute" data-kid="1-2-2-2-3-1">5 giai đoạn · 24 công việc</span>
+<button class="btn sm" data-kid="1-2-2-2-3-2"><i class="ti ti-clock" data-kid="1-2-2-2-3-2-1"></i>Lịch sử vụ</button>
+<button aria-label="Thao tác khác" class="btn sm" data-kid="1-2-2-2-3-3" title="Thao tác khác"><i class="ti ti-dots" data-kid="1-2-2-2-3-3-1"></i></button>
 </div>
 </section>
-<div class="ws card">
-<aside class="crops">
-<div class="col-h"><span>CÂY TRỒNG</span><span class="meta" style="font-size:10.5px;color:var(--ink3)">6</span></div>
-<div class="crop-list">
-<button class="crop on">
-<span class="ic"><i class="ti ti-plant-2"></i></span>
-<span class="nm"><strong>Lúa</strong><small>5 giai đoạn</small></span>
+<div class="ws card" data-kid="1-2-2-3">
+<aside class="crops" data-kid="1-2-2-3-1">
+<div class="col-h" data-kid="1-2-2-3-1-1"><span data-kid="1-2-2-3-1-1-1">CÂY TRỒNG</span><span class="meta" data-kid="1-2-2-3-1-1-2" style="font-size:10.5px;color:var(--ink3)">6</span></div>
+<div class="crop-list" data-kid="1-2-2-3-1-2">
+<button class="crop on" data-kid="1-2-2-3-1-2-1">
+<span class="ic" data-kid="1-2-2-3-1-2-1-1"><i class="ti ti-plant-2" data-kid="1-2-2-3-1-2-1-1-1"></i></span>
+<span class="nm" data-kid="1-2-2-3-1-2-1-2"><strong data-kid="1-2-2-3-1-2-1-2-1">Lúa</strong><small data-kid="1-2-2-3-1-2-1-2-2">5 giai đoạn</small></span>
 </button>
-<button class="crop">
-<span class="ic"><i class="ti ti-plant-2"></i></span>
-<span class="nm"><strong>Ngô</strong><small>4 giai đoạn</small></span>
+<button class="crop" data-kid="1-2-2-3-1-2-2">
+<span class="ic" data-kid="1-2-2-3-1-2-2-1"><i class="ti ti-plant-2" data-kid="1-2-2-3-1-2-2-1-1"></i></span>
+<span class="nm" data-kid="1-2-2-3-1-2-2-2"><strong data-kid="1-2-2-3-1-2-2-2-1">Ngô</strong><small data-kid="1-2-2-3-1-2-2-2-2">4 giai đoạn</small></span>
 </button>
-<button class="crop">
-<span class="ic"><i class="ti ti-plant-2"></i></span>
-<span class="nm"><strong>Cà chua</strong><small>5 giai đoạn</small></span>
+<button class="crop" data-kid="1-2-2-3-1-2-3">
+<span class="ic" data-kid="1-2-2-3-1-2-3-1"><i class="ti ti-plant-2" data-kid="1-2-2-3-1-2-3-1-1"></i></span>
+<span class="nm" data-kid="1-2-2-3-1-2-3-2"><strong data-kid="1-2-2-3-1-2-3-2-1">Cà chua</strong><small data-kid="1-2-2-3-1-2-3-2-2">5 giai đoạn</small></span>
 </button>
-<button class="crop">
-<span class="ic"><i class="ti ti-plant-2"></i></span>
-<span class="nm"><strong>Khoai tây</strong><small>4 giai đoạn</small></span>
+<button class="crop" data-kid="1-2-2-3-1-2-4">
+<span class="ic" data-kid="1-2-2-3-1-2-4-1"><i class="ti ti-plant-2" data-kid="1-2-2-3-1-2-4-1-1"></i></span>
+<span class="nm" data-kid="1-2-2-3-1-2-4-2"><strong data-kid="1-2-2-3-1-2-4-2-1">Khoai tây</strong><small data-kid="1-2-2-3-1-2-4-2-2">4 giai đoạn</small></span>
 </button>
-<button class="crop">
-<span class="ic"><i class="ti ti-plant-2"></i></span>
-<span class="nm"><strong>Đậu tương</strong><small>3 giai đoạn</small></span>
+<button class="crop" data-kid="1-2-2-3-1-2-5">
+<span class="ic" data-kid="1-2-2-3-1-2-5-1"><i class="ti ti-plant-2" data-kid="1-2-2-3-1-2-5-1-1"></i></span>
+<span class="nm" data-kid="1-2-2-3-1-2-5-2"><strong data-kid="1-2-2-3-1-2-5-2-1">Đậu tương</strong><small data-kid="1-2-2-3-1-2-5-2-2">3 giai đoạn</small></span>
 </button>
-<button class="crop">
-<span class="ic"><i class="ti ti-plant-2"></i></span>
-<span class="nm"><strong>Rau muống</strong><small>2 giai đoạn</small></span>
+<button class="crop" data-kid="1-2-2-3-1-2-6">
+<span class="ic" data-kid="1-2-2-3-1-2-6-1"><i class="ti ti-plant-2" data-kid="1-2-2-3-1-2-6-1-1"></i></span>
+<span class="nm" data-kid="1-2-2-3-1-2-6-2"><strong data-kid="1-2-2-3-1-2-6-2-1">Rau muống</strong><small data-kid="1-2-2-3-1-2-6-2-2">2 giai đoạn</small></span>
 </button>
 </div>
-<div class="crop-add"><button class="btn sm" style="width:100%;justify-content:center"><i class="ti ti-plus"></i>Thêm cây trồng</button></div>
+<div class="crop-add" data-kid="1-2-2-3-1-3"><button class="btn sm" data-kid="1-2-2-3-1-3-1" style="width:100%;justify-content:center"><i class="ti ti-plus" data-kid="1-2-2-3-1-3-1-1"></i>Thêm cây trồng</button></div>
 </aside>
-<section class="stages">
-<div class="col-h"><span>GIAI ĐOẠN</span><button aria-label="Thêm giai đoạn" class="btn sm" style="height:24px;padding:0 7px" title="Thêm giai đoạn"><i class="ti ti-plus"></i></button></div>
-<div class="stage-list">
-<button class="stage">
-<div class="top"><strong>Mạ</strong><span class="chip ok" style="height:17px;font-size:10px">Xong</span></div>
-<div class="dt">20/01 – 11/02</div>
-<div class="bar"><span style="width:100%"></span></div>
+<section class="stages" data-kid="1-2-2-3-2">
+<div class="col-h" data-kid="1-2-2-3-2-1"><span data-kid="1-2-2-3-2-1-1">GIAI ĐOẠN</span><button aria-label="Thêm giai đoạn" class="btn sm" data-kid="1-2-2-3-2-1-2" style="height:24px;padding:0 7px" title="Thêm giai đoạn"><i class="ti ti-plus" data-kid="1-2-2-3-2-1-2-1"></i></button></div>
+<div class="stage-list" data-kid="1-2-2-3-2-2">
+<button class="stage" data-kid="1-2-2-3-2-2-1">
+<div class="top" data-kid="1-2-2-3-2-2-1-1"><strong data-kid="1-2-2-3-2-2-1-1-1">Mạ</strong><span class="chip ok" data-kid="1-2-2-3-2-2-1-1-2" style="height:17px;font-size:10px">Xong</span></div>
+<div class="dt" data-kid="1-2-2-3-2-2-1-2">20/01 – 11/02</div>
+<div class="bar" data-kid="1-2-2-3-2-2-1-3"><span data-kid="1-2-2-3-2-2-1-3-1" style="width:100%"></span></div>
 </button>
-<button class="stage on">
-<div class="top"><strong>Đẻ nhánh</strong></div>
-<div class="dt">12/02 – 05/04 · 53 ngày</div>
-<div class="bar"><span style="width:64%"></span></div>
+<button class="stage on" data-kid="1-2-2-3-2-2-2">
+<div class="top" data-kid="1-2-2-3-2-2-2-1"><strong data-kid="1-2-2-3-2-2-2-1-1">Đẻ nhánh</strong></div>
+<div class="dt" data-kid="1-2-2-3-2-2-2-2">12/02 – 05/04 · 53 ngày</div>
+<div class="bar" data-kid="1-2-2-3-2-2-2-3"><span data-kid="1-2-2-3-2-2-2-3-1" style="width:64%"></span></div>
 </button>
-<button class="stage next">
-<div class="top"><strong>Làm đòng</strong></div>
-<div class="dt">06/04 – 25/04</div>
-<div class="bar"><span style="width:0"></span></div>
+<button class="stage next" data-kid="1-2-2-3-2-2-3">
+<div class="top" data-kid="1-2-2-3-2-2-3-1"><strong data-kid="1-2-2-3-2-2-3-1-1">Làm đòng</strong></div>
+<div class="dt" data-kid="1-2-2-3-2-2-3-2">06/04 – 25/04</div>
+<div class="bar" data-kid="1-2-2-3-2-2-3-3"><span data-kid="1-2-2-3-2-2-3-3-1" style="width:0"></span></div>
 </button>
-<button class="stage next">
-<div class="top"><strong>Trổ – chín</strong></div>
-<div class="dt">26/04 – 15/05</div>
-<div class="bar"><span style="width:0"></span></div>
+<button class="stage next" data-kid="1-2-2-3-2-2-4">
+<div class="top" data-kid="1-2-2-3-2-2-4-1"><strong data-kid="1-2-2-3-2-2-4-1-1">Trổ – chín</strong></div>
+<div class="dt" data-kid="1-2-2-3-2-2-4-2">26/04 – 15/05</div>
+<div class="bar" data-kid="1-2-2-3-2-2-4-3"><span data-kid="1-2-2-3-2-2-4-3-1" style="width:0"></span></div>
 </button>
-<button class="stage next">
-<div class="top"><strong>Thu hoạch</strong></div>
-<div class="dt">16/05 – 25/05</div>
-<div class="bar"><span style="width:0"></span></div>
+<button class="stage next" data-kid="1-2-2-3-2-2-5">
+<div class="top" data-kid="1-2-2-3-2-2-5-1"><strong data-kid="1-2-2-3-2-2-5-1-1">Thu hoạch</strong></div>
+<div class="dt" data-kid="1-2-2-3-2-2-5-2">16/05 – 25/05</div>
+<div class="bar" data-kid="1-2-2-3-2-2-5-3"><span data-kid="1-2-2-3-2-2-5-3-1" style="width:0"></span></div>
 </button>
 </div>
 </section>
-<section class="sched">
-<div class="sched-h">
-<div class="tabs">
-<span class="tab on">Lịch chăm sóc</span>
-<span class="tab">Lịch sử vụ</span>
-<span class="tab">Thông tin cây</span>
+<section class="sched" data-kid="1-2-2-3-3">
+<div class="sched-h" data-kid="1-2-2-3-3-1">
+<div class="tabs" data-kid="1-2-2-3-3-1-1">
+<span class="tab on" data-kid="1-2-2-3-3-1-1-1">Lịch chăm sóc</span>
+<span class="tab" data-kid="1-2-2-3-3-1-1-2">Lịch sử vụ</span>
+<span class="tab" data-kid="1-2-2-3-3-1-1-3">Thông tin cây</span>
 </div>
-<div class="acts">
-<button class="btn sm"><i class="ti ti-plus"></i>Thêm công việc</button>
+<div class="acts" data-kid="1-2-2-3-3-1-2">
+<button class="btn sm" data-kid="1-2-2-3-3-1-2-1"><i class="ti ti-plus" data-kid="1-2-2-3-3-1-2-1-1"></i>Thêm công việc</button>
 </div>
 </div>
-<div class="sched-sub">
-<strong>Giai đoạn đẻ nhánh</strong>
-<span class="meta">12/02 – 05/04</span>
-<div class="right"><i class="ti ti-info-circle" style="font-size:14px"></i>6 công việc · 2 bắt buộc nộp bằng chứng</div>
+<div class="sched-sub" data-kid="1-2-2-3-3-2">
+<strong data-kid="1-2-2-3-3-2-1">Giai đoạn đẻ nhánh</strong>
+<span class="meta" data-kid="1-2-2-3-3-2-2">12/02 – 05/04</span>
+<div class="right" data-kid="1-2-2-3-3-2-3"><i class="ti ti-info-circle" data-kid="1-2-2-3-3-2-3-1" style="font-size:14px"></i>6 công việc · 2 bắt buộc nộp bằng chứng</div>
 </div>
-<div class="table-wrap">
-<table>
-<colgroup>
-<col style="width:30%"/><col style="width:19%"/><col style="width:17%"/><col style="width:15%"/><col style="width:19%"/>
+<div class="table-wrap" data-kid="1-2-2-3-3-3">
+<table data-kid="1-2-2-3-3-3-1">
+<colgroup data-kid="1-2-2-3-3-3-1-1">
+<col data-kid="1-2-2-3-3-3-1-1-1" style="width:30%"/><col data-kid="1-2-2-3-3-3-1-1-2" style="width:19%"/><col data-kid="1-2-2-3-3-3-1-1-3" style="width:17%"/><col data-kid="1-2-2-3-3-3-1-1-4" style="width:15%"/><col data-kid="1-2-2-3-3-3-1-1-5" style="width:19%"/>
 </colgroup>
-<thead>
-<tr>
-<th>Công việc</th>
-<th>Thời điểm</th>
-<th>Vật tư</th>
-<th>Lượng</th>
-<th>Ghi chú</th>
+<thead data-kid="1-2-2-3-3-3-1-2">
+<tr data-kid="1-2-2-3-3-3-1-2-1">
+<th data-kid="1-2-2-3-3-3-1-2-1-1">Công việc</th>
+<th data-kid="1-2-2-3-3-3-1-2-1-2">Thời điểm</th>
+<th data-kid="1-2-2-3-3-3-1-2-1-3">Vật tư</th>
+<th data-kid="1-2-2-3-3-3-1-2-1-4">Lượng</th>
+<th data-kid="1-2-2-3-3-3-1-2-1-5">Ghi chú</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td class="task"><strong>Bón phân đợt 1</strong><span>Bằng chứng bắt buộc</span></td>
-<td>12 – 14/02</td>
-<td>NPK 16-16-8</td>
-<td>10 <span class="unit">kg / 500 m²</span></td>
-<td>Rải đều hai bên hàng</td>
+<tbody data-kid="1-2-2-3-3-3-1-3">
+<tr data-kid="1-2-2-3-3-3-1-3-1">
+<td class="task" data-kid="1-2-2-3-3-3-1-3-1-1"><strong data-kid="1-2-2-3-3-3-1-3-1-1-1">Bón phân đợt 1</strong><span data-kid="1-2-2-3-3-3-1-3-1-1-2">Bằng chứng bắt buộc</span></td>
+<td data-kid="1-2-2-3-3-3-1-3-1-2">12 – 14/02</td>
+<td data-kid="1-2-2-3-3-3-1-3-1-3">NPK 16-16-8</td>
+<td data-kid="1-2-2-3-3-3-1-3-1-4">10 <span class="unit" data-kid="1-2-2-3-3-3-1-3-1-4-1">kg / 500 m²</span></td>
+<td data-kid="1-2-2-3-3-3-1-3-1-5">Rải đều hai bên hàng</td>
 </tr>
-<tr>
-<td class="task"><strong>Tưới nước ruộng</strong><span>Bằng chứng bắt buộc</span></td>
-<td>12/02 – 05/04</td>
-<td class="muted">—</td>
-<td>3–5 <span class="unit">cm mực nước</span></td>
-<td>Ghi số đo mỗi tuần</td>
+<tr data-kid="1-2-2-3-3-3-1-3-2">
+<td class="task" data-kid="1-2-2-3-3-3-1-3-2-1"><strong data-kid="1-2-2-3-3-3-1-3-2-1-1">Tưới nước ruộng</strong><span data-kid="1-2-2-3-3-3-1-3-2-1-2">Bằng chứng bắt buộc</span></td>
+<td data-kid="1-2-2-3-3-3-1-3-2-2">12/02 – 05/04</td>
+<td class="muted" data-kid="1-2-2-3-3-3-1-3-2-3">—</td>
+<td data-kid="1-2-2-3-3-3-1-3-2-4">3–5 <span class="unit" data-kid="1-2-2-3-3-3-1-3-2-4-1">cm mực nước</span></td>
+<td data-kid="1-2-2-3-3-3-1-3-2-5">Ghi số đo mỗi tuần</td>
 </tr>
-<tr>
-<td class="task"><strong>Làm cỏ đợt 2</strong></td>
-<td>22 – 25/02</td>
-<td class="muted">—</td>
-<td class="muted">—</td>
-<td>Dọn cỏ bờ thửa</td>
+<tr data-kid="1-2-2-3-3-3-1-3-3">
+<td class="task" data-kid="1-2-2-3-3-3-1-3-3-1"><strong data-kid="1-2-2-3-3-3-1-3-3-1-1">Làm cỏ đợt 2</strong></td>
+<td data-kid="1-2-2-3-3-3-1-3-3-2">22 – 25/02</td>
+<td class="muted" data-kid="1-2-2-3-3-3-1-3-3-3">—</td>
+<td class="muted" data-kid="1-2-2-3-3-3-1-3-3-4">—</td>
+<td data-kid="1-2-2-3-3-3-1-3-3-5">Dọn cỏ bờ thửa</td>
 </tr>
-<tr>
-<td class="task"><strong>Phun trừ sâu cuốn lá</strong></td>
-<td>Khi ≥ 5% khóm bị cuốn</td>
-<td>Emamectin 5%</td>
-<td>20 <span class="unit">ml / bình 16 L</span></td>
-<td>Phun chiều mát</td>
+<tr data-kid="1-2-2-3-3-3-1-3-4">
+<td class="task" data-kid="1-2-2-3-3-3-1-3-4-1"><strong data-kid="1-2-2-3-3-3-1-3-4-1-1">Phun trừ sâu cuốn lá</strong></td>
+<td data-kid="1-2-2-3-3-3-1-3-4-2">Khi ≥ 5% khóm bị cuốn</td>
+<td data-kid="1-2-2-3-3-3-1-3-4-3">Emamectin 5%</td>
+<td data-kid="1-2-2-3-3-3-1-3-4-4">20 <span class="unit" data-kid="1-2-2-3-3-3-1-3-4-4-1">ml / bình 16 L</span></td>
+<td data-kid="1-2-2-3-3-3-1-3-4-5">Phun chiều mát</td>
 </tr>
-<tr>
-<td class="task"><strong>Bón phân đợt 2</strong><span>Bằng chứng bắt buộc</span></td>
-<td>10 – 12/03</td>
-<td>NPK 16-16-8</td>
-<td>8 <span class="unit">kg / 500 m²</span></td>
-<td>Bón khi ruộng đủ ẩm</td>
+<tr data-kid="1-2-2-3-3-3-1-3-5">
+<td class="task" data-kid="1-2-2-3-3-3-1-3-5-1"><strong data-kid="1-2-2-3-3-3-1-3-5-1-1">Bón phân đợt 2</strong><span data-kid="1-2-2-3-3-3-1-3-5-1-2">Bằng chứng bắt buộc</span></td>
+<td data-kid="1-2-2-3-3-3-1-3-5-2">10 – 12/03</td>
+<td data-kid="1-2-2-3-3-3-1-3-5-3">NPK 16-16-8</td>
+<td data-kid="1-2-2-3-3-3-1-3-5-4">8 <span class="unit" data-kid="1-2-2-3-3-3-1-3-5-4-1">kg / 500 m²</span></td>
+<td data-kid="1-2-2-3-3-3-1-3-5-5">Bón khi ruộng đủ ẩm</td>
 </tr>
-<tr>
-<td class="task"><strong>Bón kali</strong></td>
-<td>15 – 18/03</td>
-<td>KCl</td>
-<td>5 <span class="unit">kg / 500 m²</span></td>
-<td>Chia hai lượt</td>
+<tr data-kid="1-2-2-3-3-3-1-3-6">
+<td class="task" data-kid="1-2-2-3-3-3-1-3-6-1"><strong data-kid="1-2-2-3-3-3-1-3-6-1-1">Bón kali</strong></td>
+<td data-kid="1-2-2-3-3-3-1-3-6-2">15 – 18/03</td>
+<td data-kid="1-2-2-3-3-3-1-3-6-3">KCl</td>
+<td data-kid="1-2-2-3-3-3-1-3-6-4">5 <span class="unit" data-kid="1-2-2-3-3-3-1-3-6-4-1">kg / 500 m²</span></td>
+<td data-kid="1-2-2-3-3-3-1-3-6-5">Chia hai lượt</td>
 </tr>
 </tbody>
 </table>
 </div>
-<div class="sched-foot">
-<span class="meta">Đã lưu nháp · 16/03 10:12</span>
-<div class="acts">
-<button class="btn"><i class="ti ti-device-floppy"></i>Lưu nháp</button>
-<button class="btn primary"><i class="ti ti-send"></i>Gửi duyệt</button>
+<div class="sched-foot" data-kid="1-2-2-3-3-4">
+<span class="meta" data-kid="1-2-2-3-3-4-1">Đã lưu nháp · 16/03 10:12</span>
+<div class="acts" data-kid="1-2-2-3-3-4-2">
+<button class="btn" data-kid="1-2-2-3-3-4-2-1"><i class="ti ti-device-floppy" data-kid="1-2-2-3-3-4-2-1-1"></i>Lưu nháp</button>
+<button class="btn primary" data-kid="1-2-2-3-3-4-2-2"><i class="ti ti-send" data-kid="1-2-2-3-3-4-2-2-1"></i>Gửi duyệt</button>
 </div>
 </div>
 </section>
@@ -365,18 +399,1032 @@ td .unit{font-size:10.5px;color:var(--ink3);margin-left:3px}
 </div>
 </div>
 <script>
-(function(){
-  document.querySelectorAll('.crop').forEach(function(c){
-    c.addEventListener('click',function(){
-      document.querySelectorAll('.crop').forEach(function(x){ x.classList.toggle('on', x===c); });
+/* ==== local-js/aa.js (inlined) ==== */
+/* AgriAcademy — tiện ích dùng chung cho bản local M09–M15 (thuần trình duyệt, không phụ thuộc). */
+(function () {
+  var NS = 'agri-local-';
+  var mem = {};
+
+  /* ---------- lưu trữ ---------- */
+  function log(action, detail) {
+    var raw = null;
+    try { raw = localStorage.getItem(NS + 'activity-log'); } catch (e) {}
+    if (raw == null) { try { raw = sessionStorage.getItem(NS + 'activity-log'); } catch (e) {} }
+    if (raw == null) raw = mem['activity-log'] || null;
+    var list = [];
+    try { list = raw ? JSON.parse(raw) : []; } catch (e) { list = []; }
+    if (!Array.isArray(list)) list = [];
+    list.unshift({
+      at: now(),
+      action: String(action || 'Thao tác').slice(0, 140),
+      detail: String(detail || '').slice(0, 700),
+      actor: 'TS. Nguyễn Thị Mai'
     });
-  });
-  document.querySelectorAll('.stage').forEach(function(s){
-    s.addEventListener('click',function(){
-      document.querySelectorAll('.stage').forEach(function(x){ x.classList.toggle('on', x===s); });
+    store('activity-log', list.slice(0, 200));
+  }
+  function store(key, val) {
+    var raw = JSON.stringify(val);
+    mem[key] = raw;
+    try { localStorage.setItem(NS + key, raw); return true; }
+    catch (e) {
+      try {
+        localStorage.removeItem(NS + key); // đừng để bản cũ trong localStorage che bản mới
+        sessionStorage.setItem(NS + key, raw);
+      } catch (e2) {}
+      return false;
+    }
+  }
+  function load(key, def) {
+    var raw = null;
+    try { raw = localStorage.getItem(NS + key); } catch (e) {}
+    if (raw == null) { try { raw = sessionStorage.getItem(NS + key); } catch (e) {} }
+    if (raw == null) raw = (key in mem) ? mem[key] : null;
+    if (raw == null) return def;
+    try { return JSON.parse(raw); } catch (e) { return def; }
+  }
+  function del(key) {
+    delete mem[key];
+    try { localStorage.removeItem(NS + key); } catch (e) {}
+    try { sessionStorage.removeItem(NS + key); } catch (e) {}
+  }
+
+  /* ---------- tiện ích ---------- */
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function now() {
+    var d = new Date();
+    return pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+  function uid(p) { return (p || 'id') + '-' + Date.now().toString(36) + Math.floor(Math.random() * 1e4).toString(36); }
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function go(url) { if (window.__AA_ROUTE__) { window.__AA_ROUTE__(url); return; } window.location.href = url; }
+
+  /* ---------- CSS dùng chung (toast, modal, form, menu) ---------- */
+  function injectCss() {
+    if (document.getElementById('aa-css')) return;
+    var st = document.createElement('style');
+    st.id = 'aa-css';
+    st.textContent =
+      '.aa-toast-wrap{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99999;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}' +
+      '.aa-toast{background:#0A2A1B;color:#fff;font:600 12.5px/1.45 "VN",system-ui,sans-serif;padding:9px 14px;border-radius:10px;box-shadow:0 12px 30px -10px rgba(0,0,0,.45);max-width:560px;text-align:center}' +
+      '.aa-toast.ok{background:#14573A}.aa-toast.err{background:#8B3F33}.aa-toast.warn{background:#6C4E1E}' +
+      '.aa-mask{position:fixed;inset:0;background:rgba(8,26,17,.55);z-index:90000;display:grid;place-items:center;padding:24px}' +
+      '.aa-modal{background:#fff;border-radius:16px;width:min(480px,100%);max-height:88vh;display:flex;flex-direction:column;box-shadow:0 30px 80px -20px rgba(0,0,0,.5);color:#14261C;font:500 13px/1.5 "VN",system-ui,sans-serif;text-align:left}' +
+      '.aa-mh{padding:15px 18px 12px;border-bottom:1px solid #E9EFE3;display:flex;align-items:center;gap:10px}' +
+      '.aa-mh h3{font-size:15px;font-weight:700;flex:1;margin:0}' +
+      '.aa-mx{width:30px;height:30px;border-radius:8px;border:none;background:none;color:#6C8175;font-size:20px;line-height:1;cursor:pointer}' +
+      '.aa-mx:hover{background:#F1F6EC}' +
+      '.aa-mb{padding:14px 18px;overflow:auto;display:flex;flex-direction:column;gap:11px}' +
+      '.aa-mb p{margin:0}' +
+      '.aa-mf{padding:12px 18px;border-top:1px solid #E9EFE3;display:flex;justify-content:flex-end;gap:8px;background:#FCFDFA;border-radius:0 0 16px 16px}' +
+      '.aa-btn{height:34px;padding:0 13px;border-radius:9px;border:1px solid #DCE4D6;background:#fff;font:600 12.5px/1 "VN",system-ui,sans-serif;color:#14261C;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}' +
+      '.aa-btn:hover{border-color:#C3D3BE}.aa-btn.primary{background:#14573A;border-color:#14573A;color:#fff}' +
+      '.aa-btn.danger{border-color:#E7C1B7;color:#8B3F33}.aa-btn[disabled]{opacity:.5;cursor:not-allowed}' +
+      '.aa-field{display:flex;flex-direction:column;gap:4px}' +
+      '.aa-field>label{font-size:11.5px;font-weight:600;color:#6A7F72}' +
+      '.aa-field input,.aa-field select,.aa-field textarea{width:100%;box-sizing:border-box;border:1px solid #DCE4D6;border-radius:9px;background:#fff;padding:8px 10px;font:500 12.5px/1.5 "VN",system-ui,sans-serif;color:#14261C}' +
+      '.aa-field textarea{min-height:74px;resize:vertical}' +
+      '.aa-field input:focus,.aa-field select:focus,.aa-field textarea:focus{outline:none;border-color:#1F7A50;box-shadow:0 0 0 3px rgba(31,122,80,.13)}' +
+      '.aa-field .hint{font-size:11px;color:#87978D}' +
+      '.aa-check{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:500;cursor:pointer}' +
+      '.aa-check input{width:16px;height:16px;accent-color:#1F7A50}' +
+      '.aa-grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}' +
+      '.aa-ferr{display:none;color:#8B3F33;background:#FBE7E2;border-radius:8px;padding:7px 9px;font-size:11.5px;font-weight:500}' +
+      '.aa-ferr.on{display:block}' +
+      '.aa-menu{position:fixed;z-index:95000;background:#fff;border:1px solid #DCE4D6;border-radius:11px;box-shadow:0 18px 40px -16px rgba(10,42,27,.45);padding:5px;min-width:180px;font:500 12.5px/1.3 "VN",system-ui,sans-serif;color:#14261C}' +
+      '.aa-menu button{display:flex;width:100%;align-items:center;gap:8px;text-align:left;padding:8px 10px;border:none;background:none;border-radius:7px;font:inherit;color:inherit;cursor:pointer}' +
+      '.aa-menu button:hover{background:#F1F7EC}.aa-menu button.on{background:#E9F6EE;color:#14573A;font-weight:700}' +
+      '.aa-menu button.danger{color:#8B3F33}.aa-menu button[disabled]{opacity:.45;cursor:not-allowed}' +
+      '.aa-menu .sep{height:1px;background:#E9EFE3;margin:4px 2px}' +
+      '.aa-menu .lab{padding:6px 10px 3px;font-size:10.5px;font-weight:700;letter-spacing:.06em;color:#87978D;text-transform:uppercase}';
+    document.head.appendChild(st);
+  }
+
+  /* ---------- toast ---------- */
+  function toast(msg, kind, ms) {
+    injectCss();
+    var wrap = document.querySelector('.aa-toast-wrap');
+    if (!wrap) { wrap = document.createElement('div'); wrap.className = 'aa-toast-wrap'; document.body.appendChild(wrap); }
+    var t = document.createElement('div');
+    t.className = 'aa-toast' + (kind ? ' ' + kind : '');
+    t.textContent = msg;
+    wrap.appendChild(t);
+    setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, ms || (kind === 'err' ? 4200 : 2800));
+  }
+
+  /* ---------- modal ---------- */
+  function modal(opts) {
+    injectCss();
+    opts = opts || {};
+    var mask = document.createElement('div');
+    mask.className = 'aa-mask';
+    mask.innerHTML = '<div class="aa-modal" role="dialog" aria-modal="true" style="width:min(' + (opts.width || 480) + 'px,100%)">' +
+      '<div class="aa-mh"><h3></h3><button type="button" class="aa-mx" aria-label="Đóng">&times;</button></div>' +
+      '<div class="aa-mb"></div><div class="aa-mf"></div></div>';
+    mask.querySelector('.aa-mh h3').textContent = opts.title || '';
+    var body = mask.querySelector('.aa-mb');
+    var foot = mask.querySelector('.aa-mf');
+    if (typeof opts.html === 'string') body.innerHTML = opts.html;
+    else if (opts.body) body.appendChild(opts.body);
+    var closed = false;
+    function close() {
+      if (closed) return; closed = true;
+      document.removeEventListener('keydown', onKey, true);
+      if (mask.parentNode) mask.parentNode.removeChild(mask);
+      if (opts.onClose) opts.onClose();
+    }
+    function onKey(e) { if (e.key === 'Escape') { e.stopPropagation(); close(); } }
+    document.addEventListener('keydown', onKey, true);
+    mask.addEventListener('mousedown', function (e) { if (e.target === mask) close(); });
+    mask.querySelector('.aa-mx').addEventListener('click', close);
+    (opts.buttons || []).forEach(function (b) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'aa-btn' + (b.kind ? ' ' + b.kind : '');
+      btn.textContent = b.label;
+      btn.addEventListener('click', function () {
+        if (b.onClick) { var r = b.onClick(close, mask); if (r === false) return; }
+        if (b.close !== false) close();
+      });
+      foot.appendChild(btn);
     });
+    if (!opts.buttons || !opts.buttons.length) foot.style.display = 'none';
+    document.body.appendChild(mask);
+    var first = mask.querySelector('input,select,textarea,button.primary,.aa-mf button');
+    if (first && opts.focus !== false) setTimeout(function () { try { first.focus(); } catch (e) {} }, 30);
+    return { close: close, root: mask, body: body, foot: foot };
+  }
+  function confirm(opts, onOk) {
+    modal({
+      title: opts.title || 'Xác nhận',
+      width: opts.width || 440,
+      html: '<p>' + (opts.html || esc(opts.text || '')) + '</p>',
+      buttons: [
+        { label: opts.cancel || 'Hủy' },
+        { label: opts.ok || 'Đồng ý', kind: opts.danger ? 'primary' : 'primary', onClick: function () { if (onOk) onOk(); } }
+      ]
+    });
+  }
+  function alert(title, html) { modal({ title: title, html: html, buttons: [{ label: 'Đóng', kind: 'primary' }] }); }
+
+  /* ---------- form ---------- */
+  function form(opts) {
+    var m = modal({ title: opts.title, width: opts.width || 460, buttons: [], focus: false });
+    var err = document.createElement('div'); err.className = 'aa-ferr';
+    var inputs = {};
+    var wrap = document.createElement('div');
+    wrap.style.display = 'flex'; wrap.style.flexDirection = 'column'; wrap.style.gap = '10px';
+    var gridOpen = false;
+    function ensureWrap() { if (gridOpen) { gridOpen = false; } }
+    (opts.fields || []).forEach(function (f, idx) {
+      if (f.grid === 'start') { wrap.insertAdjacentHTML('beforeend', '<div class="aa-grid2"></div>'); gridOpen = true; }
+      var target = gridOpen ? wrap.lastElementChild : wrap;
+      var row = document.createElement('div'); row.className = 'aa-field';
+      var id = 'aa-f-' + idx + '-' + Date.now();
+      var html = '';
+      if (f.type === 'checkbox') {
+        html = '<label class="aa-check"><input type="checkbox" id="' + id + '"' + (f.value ? ' checked' : '') + '> ' + esc(f.label) + '</label>';
+      } else {
+        html = '<label for="' + id + '">' + esc(f.label) + (f.required ? ' *' : '') + '</label>';
+        if (f.type === 'select') {
+          html += '<select id="' + id + '">' + (f.options || []).map(function (o) {
+            var val = typeof o === 'object' ? o.value : o, lab = typeof o === 'object' ? o.label : o;
+            return '<option value="' + esc(val) + '"' + (String(val) === String(f.value == null ? '' : f.value) ? ' selected' : '') + '>' + esc(lab) + '</option>';
+          }).join('') + '</select>';
+        } else if (f.type === 'textarea') {
+          html += '<textarea id="' + id + '" placeholder="' + esc(f.placeholder || '') + '">' + esc(f.value || '') + '</textarea>';
+        } else {
+          html += '<input id="' + id + '" type="' + esc(f.type || 'text') + '" value="' + esc(f.value == null ? '' : f.value) + '" placeholder="' + esc(f.placeholder || '') + '"' +
+            (f.min != null ? ' min="' + esc(f.min) + '"' : '') + (f.step ? ' step="' + esc(f.step) + '"' : '') + (f.required ? ' required' : '') + '>';
+        }
+        if (f.hint) html += '<span class="hint">' + esc(f.hint) + '</span>';
+      }
+      row.innerHTML = html;
+      target.appendChild(row);
+      var el = row.querySelector('#' + id);
+      inputs[f.name] = { el: el, f: f };
+    });
+    m.body.appendChild(wrap);
+    m.body.appendChild(err);
+    m.foot.style.display = 'flex';
+    var cancel = document.createElement('button'); cancel.type = 'button'; cancel.className = 'aa-btn'; cancel.textContent = opts.cancel || 'Hủy';
+    cancel.addEventListener('click', m.close);
+    var ok = document.createElement('button'); ok.type = 'button'; ok.className = 'aa-btn primary'; ok.textContent = opts.submit || 'Lưu';
+    ok.addEventListener('click', function () {
+      err.className = 'aa-ferr';
+      var vals = {}, firstBad = null;
+      (opts.fields || []).forEach(function (f) {
+        var el = inputs[f.name].el;
+        var v = f.type === 'checkbox' ? el.checked : el.value.trim();
+        if (f.type === 'number' && v !== '') v = Number(v);
+        if (f.required && (v === '' || v == null || v === false)) { if (!firstBad) firstBad = { el: el, f: f }; }
+        vals[f.name] = v;
+      });
+      if (firstBad) {
+        err.textContent = 'Vui lòng nhập ' + firstBad.f.label.replace(/\s*\*$/, '').toLowerCase() + '.';
+        err.className = 'aa-ferr on'; firstBad.el.focus(); return;
+      }
+      var res;
+      try { res = opts.onSubmit ? opts.onSubmit(vals) : undefined; }
+      catch (ex) { res = ex && ex.message ? ex.message : 'Có lỗi khi lưu dữ liệu.'; }
+      if (typeof res === 'string' && res) { err.textContent = res; err.className = 'aa-ferr on'; return; }
+      if (res === false) return;
+      m.close();
+    });
+    m.foot.appendChild(cancel); m.foot.appendChild(ok);
+    if (opts.fields && opts.fields.length) {
+      var f0 = inputs[opts.fields[0].name];
+      setTimeout(function () { try { f0.el.focus(); if (f0.el.select && f0.f.type !== 'select' && f0.f.type !== 'checkbox') f0.el.select(); } catch (e) {} }, 30);
+    }
+    return m;
+  }
+
+  /* ---------- menu nổi neo theo phần tử ---------- */
+  var openMenu = null;
+  function closeMenu() { if (openMenu) { openMenu.remove(); openMenu = null; } }
+  function menu(anchor, items, opts) {
+    injectCss(); closeMenu();
+    opts = opts || {};
+    var el = document.createElement('div'); el.className = 'aa-menu';
+    items.forEach(function (it) {
+      if (it.sep) { var s = document.createElement('div'); s.className = 'sep'; el.appendChild(s); return; }
+      if (it.label && it.heading) { var l = document.createElement('div'); l.className = 'lab'; l.textContent = it.label; el.appendChild(l); return; }
+      var b = document.createElement('button'); b.type = 'button';
+      if (it.active) b.className = 'on';
+      if (it.danger) b.className = (b.className ? b.className + ' ' : '') + 'danger';
+      if (it.disabled) b.disabled = true;
+      b.textContent = (it.active ? '✓ ' : '') + it.label;
+      b.addEventListener('click', function (e) {
+        e.stopPropagation(); closeMenu();
+        if (it.onClick) it.onClick();
+      });
+      el.appendChild(b);
+    });
+    document.body.appendChild(el);
+    var r = anchor.getBoundingClientRect(), w = el.offsetWidth, h = el.offsetHeight;
+    var left = opts.align === 'right' ? r.right - w : r.left;
+    left = Math.max(8, Math.min(left, window.innerWidth - w - 8));
+    var top = r.bottom + 6; if (top + h > window.innerHeight - 8) top = Math.max(8, r.top - h - 6);
+    el.style.left = left + 'px'; el.style.top = top + 'px';
+    openMenu = el;
+    setTimeout(function () {
+      function onDoc(e) { if (el.contains(e.target)) return; closeMenu(); cleanup(); }
+      function onKey(e) { if (e.key === 'Escape') { closeMenu(); cleanup(); } }
+      function cleanup() { document.removeEventListener('mousedown', onDoc, true); document.removeEventListener('keydown', onKey, true); window.removeEventListener('resize', onDoc); }
+      document.addEventListener('mousedown', onDoc, true); document.addEventListener('keydown', onKey, true); window.addEventListener('resize', onDoc);
+    }, 0);
+    return el;
+  }
+
+  /* ---------- thông báo chuyển trang ---------- */
+  function flash(msg, kind) { store('flash', { msg: msg, kind: kind || 'ok' }); }
+  function showFlash() {
+    var f = load('flash', null);
+    if (f && f.msg) { del('flash'); setTimeout(function () { toast(f.msg, f.kind, 3600); }, 250); }
+  }
+
+  /* ---------- nối sidebar / topbar dùng chung ---------- */
+  var NAV = {
+    'Tổng quan lớp': 'teacher-dashboard.html',
+    'Bài giảng': 'teacher-lesson-manage.html',
+    'Bài tập': 'teacher-exercise-build.html',
+    'Duyệt & chấm': 'teacher-grading.html',
+    'Hồ sơ cây trồng': 'teacher-crop-manage.html'
+    ,'Lớp CSE122': 'gv-lop-cse122.html'
+    ,'Thư viện sâu bệnh': 'gv-thu-vien-sau-benh.html'
+    ,'Tiến độ lớp': 'gv-tien-do-lop.html'
+    ,'Nhật ký hoạt động': 'gv-nhat-ky-hoat-dong.html'
+  };
+  function wireSidebar() {
+    var items = document.querySelectorAll('.nav-item');
+    Array.prototype.forEach.call(items, function (a) {
+      var copy = a.cloneNode(true);
+      Array.prototype.forEach.call(copy.querySelectorAll('.nav-badge'), function (b) { b.parentNode.removeChild(b); });
+      var label = (copy.textContent || '').replace(/\s+/g, ' ').trim();
+      var target = NAV[label];
+      if (target) {
+        a.setAttribute('href', target);
+        a.style.cursor = 'pointer';
+      } else {
+        var href = a.getAttribute('href');
+        if (!href || href === '#') {
+          a.setAttribute('href', 'javascript:void(0)');
+          a.title = 'Màn này chưa có trong bộ local M09–M15';
+          a.addEventListener('click', function (e) {
+            e.preventDefault();
+            toast('Màn “' + label + '” chưa có trong bộ local M09–M15.', 'warn');
+          });
+        }
+      }
+    });
+  }
+  function wireTopbar() {
+    var bell = document.querySelector('.icon-btn[title="Thông báo"]');
+    if (bell) bell.addEventListener('click', function () {
+      var n = store('seen-bell', true);
+      bell.querySelector('.dot') && (bell.querySelector('.dot').style.display = 'none');
+      toast('Thông báo: 2 bài nộp mới chờ chấm · 1 yêu cầu bổ sung đã được phản hồi.', 'ok', 3600);
+    });
+    var help = document.querySelector('.icon-btn[title="Trợ giúp"]');
+    if (help) help.addEventListener('click', function () { toast('Dùng thanh bên để chuyển màn, hoặc tìm kiếm trong từng màn. Bộ local M09–M15 lưu dữ liệu trong trình duyệt.', 'ok', 3600); });
+    var ava = document.querySelector('.top-ava');
+    if (ava) ava.addEventListener('click', function () { toast('TS. Nguyễn Thị Mai · Giảng viên phụ trách CSE122 · Vụ Lúa — Đông Xuân 2026.', 'ok'); });
+    var season = document.querySelector('.season-pick');
+    if (season) season.addEventListener('click', function () { toast('Vụ đang xem: Lúa — Đông Xuân 2026 · Ngày 56/125 · Giai đoạn đẻ nhánh. Bộ local chỉ có vụ này.', 'ok'); });
+    document.addEventListener('keydown', function (e) {
+      if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) {
+        var inp = document.querySelector('.topbar .search input');
+        if (inp) { e.preventDefault(); inp.focus(); inp.select(); }
+      }
+    });
+  }
+  function ready(fn) {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn); else fn();
+  }
+
+  window.AA = {
+    store: store, load: load, del: del, esc: esc, now: now, uid: uid, clone: clone, go: go,
+    toast: toast, modal: modal, confirm: confirm, alert: alert, form: form, menu: menu, closeMenu: closeMenu,
+    flash: flash, wireSidebar: wireSidebar, wireTopbar: wireTopbar, ready: ready, log: log
+  };
+
+  ready(function () {
+    injectCss();
+    wireSidebar();
+    wireTopbar();
+    showFlash();
   });
 })();
+
+</script>
+<script>
+/* ==== local-js/m11.js (inlined) ==== */
+/* M11 — Hồ sơ cây trồng: dữ liệu cây/giai đoạn/công việc thật, thêm/sửa/xóa, lịch sử vụ, lưu nháp, gửi duyệt, lưu trữ. */
+(function () {
+  var AA = window.AA, KEY = 'm11';
+  function T(name, timing, material, amount, unit, note, required) {
+    return { id: AA.uid('t'), name: name, timing: timing || '—', material: material || '—', amount: amount || '—', unit: unit || '', note: note || '', required: !!required };
+  }
+  function ST(name, dates, progress, tasks) {
+    return { id: AA.uid('st'), name: name, dates: dates, progress: progress, state: progress >= 100 ? 'done' : 'open', tasks: tasks || [] };
+  }
+  function CROP(id, name, status, variety, region, applied, version, note, stages, history) {
+    return { id: id, name: name, icon: 'ti-plant-2', status: status, prevStatus: 'draft', variety: variety, region: region, applied: applied, version: version, note: note,
+      updated: '16/03 10:12', activeStage: 0, stages: stages, history: history || [
+        { date: '16/03 · 10:12', title: 'Lưu nháp hồ sơ', text: 'Cập nhật lịch chăm sóc và danh sách công việc.', chip: 'Nháp', cls: 'warn' },
+        { date: '20/01 · 07:00', title: 'Áp dụng cho vụ Đông Xuân 2026', text: 'Áp dụng cho lớp CSE122 · 8 ô thực hành.', chip: 'Đã áp dụng', cls: 'ok' }
+      ] };
+  }
+  var DEFAULTS = [
+    CROP('lua', 'Lúa', 'pending', 'Giống ĐS3', 'Vùng Đồng bằng sông Hồng', '20/01/2026', 'Bản 3 đang sửa',
+      'Quy trình canh tác lúa gieo sạ theo phương pháp SRI cải tiến, phù hợp đất phù sa Đồng bằng sông Hồng.',
+      [
+        ST('Mạ', '20/01 – 11/02', 100, [
+          T('Ngâm ủ hạt giống', '20 – 21/01', 'Giống ĐS3', '1,2', 'kg / 100 m²', 'Ngâm 48 giờ, ủ ấm 36 giờ', true),
+          T('Làm đất gieo mạ', '21 – 22/01', '—', '—', '', 'Vơ cỏ, san phẳng mặt luống', false),
+          T('Gieo mạ', '22/01', 'Giống ĐS3', '1,2', 'kg / 100 m²', 'Gieo đều, phủ rơm mỏng', true),
+          T('Chăm sóc mạ', '23/01 – 10/02', 'NPK 16-16-8', '0,5', 'kg / 100 m²', 'Bón khi mạ 2–3 lá', false)
+        ]),
+        ST('Đẻ nhánh', '12/02 – 05/04 · 53 ngày', 64, [
+          T('Bón phân đợt 1', '12 – 14/02', 'NPK 16-16-8', '10', 'kg / 500 m²', 'Rải đều hai bên hàng', true),
+          T('Tưới nước ruộng', '12/02 – 05/04', '—', '3–5', 'cm mực nước', 'Ghi số đo mỗi tuần', true),
+          T('Làm cỏ đợt 2', '22 – 25/02', '—', '—', '', 'Dọn cỏ bờ thửa', false),
+          T('Phun trừ sâu cuốn lá', 'Khi ≥ 5% khóm bị cuốn', 'Emamectin 5%', '20', 'ml / bình 16 L', 'Phun chiều mát', false),
+          T('Bón phân đợt 2', '10 – 12/03', 'NPK 16-16-8', '8', 'kg / 500 m²', 'Bón khi ruộng đủ ẩm', true),
+          T('Bón kali', '15 – 18/03', 'KCl', '5', 'kg / 500 m²', 'Chia hai lượt', false)
+        ]),
+        ST('Làm đòng', '06/04 – 25/04', 0, [
+          T('Bón phân đón đòng', '06 – 08/04', 'NPK 16-16-8', '6', 'kg / 500 m²', 'Bón khi lúa chuyển màu đòng', true),
+          T('Giữ mực nước 5–7 cm', '06/04 – 25/04', '—', '5–7', 'cm mực nước', 'Không để ruộng khô hạn', true),
+          T('Phun phòng bệnh đạo ôn', 'Khi lá có vết bệnh', 'Tricyclazole 75WP', '15', 'g / bình 16 L', 'Phun sáng sớm', false),
+          T('Kiểm tra sâu đục thân', '10 – 15/04', '—', '—', '', 'Tìm trứng ổ và dảnh héo', false),
+          T('Ghi nhật ký giai đoạn', '25/04', '—', '—', '', 'Kèm ảnh minh chứng', true)
+        ]),
+        ST('Trổ – chín', '26/04 – 15/05', 0, [
+          T('Giữ nước nông 3–5 cm', '26/04 – 15/05', '—', '3–5', 'cm mực nước', 'Rút nước trước thu 7 ngày', true),
+          T('Phòng trừ rầy nâu', 'Khi ≥ 10 con/dảnh', 'Pymetrozine 50WG', '12', 'g / bình 16 L', 'Phun khi rầy tuổi 2–3', false),
+          T('Bảo vệ hạt non', '05 – 15/05', '—', '—', '', 'Theo dõi chim chuột', false),
+          T('Đánh giá độ chín', '12 – 15/05', '—', '—', '', 'Khoảng 85–90% hạt chín vàng', true),
+          T('Ngừng bón phân', '26/04', '—', '—', '', 'Không bón đạm sau trổ', false)
+        ]),
+        ST('Thu hoạch', '16/05 – 25/05', 0, [
+          T('Thu hoạch lúa', '16 – 20/05', '—', '—', '', 'Cắt sát gốc, thu ngày khô ráo', true),
+          T('Phơi/sấy hạt', '18 – 22/05', '—', '≤ 14', '% ẩm độ hạt', 'Phơi 2–3 nắng', true),
+          T('Làm sạch và đóng bao', '22 – 23/05', '—', '—', '', 'Loại bỏ hạt xanh, tạp chất', false),
+          T('Xử lý rơm rạ', '20 – 25/05', 'Chế phẩm vi sinh', '2', 'kg / 500 m²', 'Ủ rơm làm phân hữu cơ', false)
+        ])
+      ],
+      [
+        { date: '16/03 · 10:12', title: 'Lưu nháp bản 3', text: 'Cập nhật giai đoạn đẻ nhánh: 6 công việc, 2 bắt buộc bằng chứng.', chip: 'Nháp', cls: 'warn' },
+        { date: '12/03 · 08:30', title: 'Gửi duyệt hồ sơ', text: 'TS. Nguyễn Thị Mai gửi duyệt cho tổ chuyên môn.', chip: 'Chờ duyệt', cls: 'warn' },
+        { date: '20/01 · 07:00', title: 'Áp dụng cho vụ Đông Xuân 2026', text: 'Áp dụng cho lớp CSE122 · 32 sinh viên · 8 ô thực hành.', chip: 'Đã áp dụng', cls: 'ok' }
+      ]),
+    CROP('ngo', 'Ngô', 'approved', 'Giống CP511', 'Vùng Đồng bằng sông Hồng', '20/01/2026', 'Bản 2', 'Quy trình thâm canh ngô lai, mật độ 70.000 cây/ha, bón phân chia 3 đợt.',
+      [
+        ST('Gieo – mọc mầm', '05/02 – 18/02', 100, [
+          T('Chuẩn bị đất và gieo hạt', '05 – 07/02', 'Giống CP511', '0,8', 'kg / 500 m²', 'Gieo hàng cách hàng 60 cm', true),
+          T('Kiểm tra tỷ lệ nảy mầm', '10 – 12/02', '—', '—', '', 'Tỷ lệ nảy mầm ≥ 90%', false),
+          T('Tỉa dặm cây', '14 – 16/02', '—', '—', '', 'Dặm khi cây 2–3 lá', false)
+        ]),
+        ST('Cây con', '19/02 – 20/03', 72, [
+          T('Bón thúc đợt 1', '22 – 24/02', 'NPK 16-16-8', '4', 'kg / 500 m²', 'Bón khi cây 4–5 lá', true),
+          T('Làm cỏ kết hợp vun gốc', '05 – 08/03', '—', '—', '', 'Vun nhẹ hai bên hàng', false),
+          T('Tưới nước giữ ẩm', '19/02 – 20/03', '—', '65–70', '% độ ẩm đất', 'Tưới khi đất se mặt', false)
+        ]),
+        ST('Vươn cao – trổ cờ', '21/03 – 25/04', 0, [
+          T('Bón đón cờ', '08 – 10/04', 'NPK 16-16-8', '5', 'kg / 500 m²', 'Kết hợp bón kali', true),
+          T('Phòng trừ sâu ăn lá', 'Khi sâu non tuổi 1–2', 'Emamectin 5%', '20', 'ml / bình 16 L', 'Phun chiều mát', false)
+        ]),
+        ST('Thu hoạch', '26/04 – 10/05', 0, [
+          T('Thu bắp chín', '26/04 – 03/05', '—', '—', '', 'Lá bi khô, hạt chân răng đen', true),
+          T('Phơi và bảo quản', '28/04 – 05/05', '—', '≤ 14', '% ẩm độ hạt', 'Bảo quản khô, tránh mọt', true)
+        ])
+      ]),
+    CROP('cachua', 'Cà chua', 'draft', 'Giống số 7', 'Vùng Đồng bằng sông Hồng', '25/01/2026', 'Bản 1 đang soạn', 'Quy trình trồng cà chua vụ xuân hè trong nhà lưới, làm giàn chữ A.',
+      [
+        ST('Ươm cây giống', '25/01 – 20/02', 100, [
+          T('Gieo hạt trong bầu', '25 – 27/01', 'Giống số 7', '0,3', 'g / 100 bầu', 'Gieo 1 hạt/bầu, phủ đất mỏng', true),
+          T('Chăm sóc cây giống', '28/01 – 18/02', 'Dung dịch dinh dưỡng', '1', 'lần / tuần', 'Giữ ẩm, tránh nắng gắt', false)
+        ]),
+        ST('Cây con', '21/02 – 15/03', 60, [
+          T('Trồng cây ra luống', '21 – 23/02', 'Phân hữu cơ hoai', '20', 'kg / 10 m²', 'Mật độ 2 hàng, phủ màng', true),
+          T('Cắm cọc và buộc dây', '01 – 03/03', '—', '—', '', 'Làm giàn chữ A', false),
+          T('Tưới nhỏ giọt', '21/02 – 15/03', '—', '2', 'lần / ngày', 'Giữ ẩm vùng rễ', false)
+        ]),
+        ST('Ra hoa – đậu quả', '16/03 – 10/04', 0, [
+          T('Bón thúc ra hoa', '16 – 18/03', 'NPK 16-16-8', '3', 'kg / 10 m²', 'Kết hợp bón canxi–bo', true),
+          T('Tỉa nhánh và hoa đầu', '20 – 22/03', '—', '—', '', 'Tỉa hoa đầu để cây khỏe', false)
+        ]),
+        ST('Quả lớn – chín', '11/04 – 20/05', 0, [
+          T('Bón thúc nuôi quả', '11 – 13/04', 'NPK 16-16-8', '2', 'kg / 10 m²', 'Bón cách gốc 15 cm', true),
+          T('Phòng trừ bệnh sương mai', 'Khi độ ẩm > 80%', 'Metalaxyl 25WP', '20', 'g / bình 16 L', 'Phun mặt dưới lá', false)
+        ]),
+        ST('Thu hoạch', '21/05 – 15/06', 0, [
+          T('Thu quả chín', '21/05 – 10/06', '—', '—', '', 'Thu khi quả chuyển đỏ 1/3', true),
+          T('Phân loại và đóng thùng', 'Cùng ngày thu', '—', '—', '', 'Loại bỏ quả dập', false)
+        ])
+      ]),
+    CROP('khoaitay', 'Khoai tây', 'approved', 'Giống Atlantic', 'Vùng Đồng bằng sông Hồng', '10/01/2026', 'Bản 2', 'Quy trình trồng khoai tây vụ đông, phủ rơm sau trồng và vun luống cao.',
+      [
+        ST('Trồng – mọc mầm', '10/01 – 05/02', 100, [
+          T('Lên luống và trồng củ giống', '10 – 12/01', 'Củ giống Atlantic', '20', 'kg / 500 m²', 'Mắt mầm khỏe, không sâu bệnh', true),
+          T('Phủ rơm giữ ẩm', '12 – 14/01', 'Rơm khô', '—', '—', 'Phủ kín mặt luống', false)
+        ]),
+        ST('Cây con', '06/02 – 28/02', 80, [
+          T('Bón thúc đợt 1', '10 – 12/02', 'NPK 16-16-8', '5', 'kg / 500 m²', 'Bón khi cây cao 10–15 cm', true),
+          T('Làm cỏ và vun luống', '18 – 20/02', '—', '—', '', 'Vun cao 20–25 cm', false)
+        ]),
+        ST('Củ lớn', '01/03 – 25/03', 0, [
+          T('Bón thúc nuôi củ', '05 – 07/03', 'KCl', '4', 'kg / 500 m²', 'Kết hợp tưới nước', true),
+          T('Phòng trừ bệnh mốc sương', 'Khi trời lạnh ẩm', 'Metalaxyl 25WP', '20', 'g / bình 16 L', 'Phun 7–10 ngày/lần', false)
+        ]),
+        ST('Thu hoạch', '26/03 – 15/04', 0, [
+          T('Thu hoạch củ', '26/03 – 05/04', '—', '—', '', 'Khi lá chuyển vàng, củ già', true),
+          T('Bảo quản nơi mát', 'Cùng ngày thu', '—', '—', '', 'Tránh ánh sáng trực tiếp', false)
+        ])
+      ]),
+    CROP('dautuong', 'Đậu tương', 'draft', 'Giống DT84', 'Vùng Đồng bằng sông Hồng', '15/02/2026', 'Bản 1 đang soạn', 'Quy trình trồng đậu tương vụ xuân, gieo sạ hàng, bón lót phân hữu cơ.',
+      [
+        ST('Gieo – mọc', '15/02 – 01/03', 100, [
+          T('Gieo hạt', '15 – 16/02', 'Giống DT84', '0,9', 'kg / 500 m²', 'Gieo hàng cách nhau 35 cm', true),
+          T('Tỉa dặm cây', '22 – 24/02', '—', '—', '', 'Bảo đảm mật độ 35–40 cây/m²', false)
+        ]),
+        ST('Ra hoa – đậu quả', '02/03 – 10/04', 45, [
+          T('Bón thúc đợt 1', '05 – 07/03', 'NPK 16-16-8', '3', 'kg / 500 m²', 'Bón khi cây 3–4 lá', true),
+          T('Tưới nước giai đoạn ra hoa', '25/03 – 10/04', '—', '3–5', 'cm mực nước', 'Không để ruộng ngập úng', false)
+        ]),
+        ST('Chín – thu hoạch', '11/04 – 05/05', 0, [
+          T('Thu hoạch quả chín', '25/04 – 05/05', '—', '—', '', 'Khi 85% quả chuyển vàng nâu', true),
+          T('Phơi và tách hạt', '26/04 – 08/05', '—', '≤ 13', '% ẩm độ hạt', 'Phơi khô, bảo quản kín', true)
+        ])
+      ]),
+    CROP('raumuong', 'Rau muống', 'approved', 'Giống lá tre', 'Vùng Đồng bằng sông Hồng', '01/02/2026', 'Bản 1', 'Quy trình trồng rau muống nước sạch, thu hoạch nhiều đợt, bón phân hữu cơ.',
+      [
+        ST('Gieo – nảy mầm', '01/02 – 20/02', 100, [
+          T('Gieo hạt trên luống', '01 – 02/02', 'Giống lá tre', '0,5', 'kg / 100 m²', 'Gieo đều, phủ rơm mỏng', true),
+          T('Tưới giữ ẩm', '01/02 – 15/02', '—', '2', 'lần / ngày', 'Tưới sáng sớm, chiều mát', false)
+        ]),
+        ST('Thu hoạch', '21/02 – 20/04', 70, [
+          T('Thu hoạch đợt 1', '21 – 23/02', '—', '—', '', 'Cắt cách gốc 5–7 cm', true),
+          T('Bón thúc sau thu hoạch', 'Sau mỗi đợt thu', 'Phân hữu cơ hoai', '2', 'kg / 10 m²', 'Kết hợp tưới nước sạch', false),
+          T('Thu hoạch các đợt tiếp theo', '01/03 – 20/04', '—', '—', '', 'Chu kỳ 18–20 ngày/lần', true)
+        ])
+      ])
+  ];
+
+  var STATUS = {
+    pending: { text: 'Chờ duyệt', cls: 'warn' },
+    approved: { text: 'Đã duyệt', cls: 'ok' },
+    draft: { text: 'Bản nháp', cls: 'mute' },
+    archived: { text: 'Lưu trữ', cls: 'mute' }
+  };
+  var TABS = [['schedule', 'Lịch chăm sóc'], ['history', 'Lịch sử vụ'], ['info', 'Thông tin cây']];
+  var db, curCropId = 'lua', curStageId = '', activeTab = 'schedule', query = '';
+  var qs = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
+  var el = function (s) { return document.querySelector(s); };
+
+  function loadDb() {
+    var d = AA.load(KEY, null);
+    if (!Array.isArray(d) || !d.length) d = AA.clone(DEFAULTS);
+    else d.forEach(function (c, i) {
+      if (!c.id) c.id = DEFAULTS[i] ? DEFAULTS[i].id : AA.uid('crop');
+      if (!Array.isArray(c.stages)) c.stages = [];
+      if (!Array.isArray(c.history)) c.history = [];
+      if (!c.prevStatus) c.prevStatus = 'draft';
+      c.stages.forEach(function (s) { if (!Array.isArray(s.tasks)) s.tasks = []; s.state = s.progress >= 100 ? 'done' : 'open'; });
+    });
+    return d;
+  }
+  function curCrop() { return db.filter(function (c) { return c.id === curCropId; })[0] || db[0]; }
+  function curStage() { var c = curCrop(); if (!c) return null; return c.stages.filter(function (s) { return s.id === curStageId; })[0] || c.stages[0] || null; }
+  function totalTasks(c) { return c.stages.reduce(function (n, s) { return n + s.tasks.length; }, 0); }
+  function requiredTasks(c) { return c.stages.reduce(function (n, s) { return n + s.tasks.filter(function (t) { return t.required; }).length; }, 0); }
+  function cropHay(c) {
+    return [c.name, c.variety, c.region, c.stages.map(function (s) { return s.name; }).join(' '),
+      c.stages.map(function (s) { return s.tasks.map(function (t) { return [t.name, t.timing, t.material, t.amount, t.note].join(' '); }).join(' '); }).join(' ')].join(' ').toLowerCase();
+  }
+  function taskHay(t) { return [t.name, t.timing, t.material, t.amount, t.unit, t.note].join(' ').toLowerCase(); }
+  function visibleCrops() { var q = query.trim().toLowerCase(); return db.filter(function (c) { return !q || cropHay(c).indexOf(q) >= 0; }); }
+  function visibleTasks(stage) { var q = query.trim().toLowerCase(); if (!stage) return []; return q ? stage.tasks.filter(function (t) { return taskHay(t).indexOf(q) >= 0; }) : stage.tasks.slice(); }
+  function ensureSelection() {
+    var list = visibleCrops(); if (!list.length) return;
+    var c = list.filter(function (x) { return x.id === curCropId; })[0];
+    if (!c) c = list[0];
+    curCropId = c.id;
+    if (!c.stages.length) { curStageId = ''; return; }
+    var st = c.stages.filter(function (s) { return s.id === curStageId; })[0];
+    if (!st) st = c.stages[0];
+    if (query.trim() && !visibleTasks(st).length) {
+      var withTask = c.stages.filter(function (s) { return visibleTasks(s).length; })[0];
+      if (withTask) st = withTask;
+    }
+    curStageId = st.id;
+  }
+  function logHistory(c, title, text, chip, cls) {
+    c.history = c.history || [];
+    c.history.unshift({ date: AA.now(), title: title, text: text, chip: chip || '', cls: cls || 'mute' });
+  }
+  function saveDb(silent) {
+    var c = curCrop(); if (c) c.updated = AA.now();
+    var ok = AA.store(KEY, db);
+    if (!ok) AA.toast('Không ghi được vào bộ nhớ trình duyệt — dữ liệu chỉ tồn tại trong phiên này.', 'warn', 4000);
+    return ok;
+  }
+  function dateNow() { return AA.now(); }
+  function csvCell(v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }
+  function downloadCsv(name, rows) {
+    var csv = '\uFEFF' + rows.map(function (r) { return r.map(csvCell).join(','); }).join('\r\n');
+    var blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); if (a.parentNode) a.parentNode.removeChild(a); }, 500);
+  }
+
+  function renderPageHead() {
+    var p = el('.page-head p'); if (p) {
+      var pending = db.filter(function (c) { return c.status === 'pending'; }).length;
+      p.textContent = db.length + ' cây trồng · ' + pending + ' hồ sơ chờ duyệt · Lịch chăm sóc dùng cho vụ đang chọn';
+    }
+    var acts = el('.page-actions'); if (!acts) return;
+    var c = curCrop(); if (!c) return;
+    var arch = acts.querySelector('.btn:not(.primary)'), appr = acts.querySelector('.btn.primary');
+    if (arch) arch.innerHTML = c.status === 'archived'
+      ? '<i class="ti ti-arrow-counterclockwise"></i>Khôi phục hồ sơ'
+      : '<i class="ti ti-archive"></i>Lưu trữ hồ sơ';
+    if (appr) { appr.disabled = c.status === 'archived' || c.status === 'pending'; appr.innerHTML = '<i class="ti ti-send"></i>Gửi duyệt'; appr.title = c.status === 'pending' ? 'Hồ sơ đang chờ duyệt' : ''; }
+  }
+
+  function renderProfile(c) {
+    var s = STATUS[c.status] || STATUS.draft, box = el('.profile'); if (!box) return;
+    box.innerHTML =
+      '<span class="crop-badge"><i class="ti ti-plant-2"></i></span>' +
+      '<div class="pf-id"><h2>' + AA.esc(c.name) + ' <span class="chip ' + s.cls + '">' + s.text + '</span></h2>' +
+      '<p><span>' + AA.esc(c.variety) + '</span><span class="sep"></span><span>' + AA.esc(c.region) + '</span><span class="sep"></span>' +
+      '<span>Áp dụng từ ' + AA.esc(c.applied) + '</span><span class="sep"></span><span>' + AA.esc(c.version) + '</span></p></div>' +
+      '<div class="pf-right"><span class="chip mute">' + c.stages.length + ' giai đoạn · ' + totalTasks(c) + ' công việc</span>' +
+      '<button class="btn sm" data-act="history"><i class="ti ti-clock"></i>Lịch sử vụ</button>' +
+      '<button aria-label="Thao tác khác" class="btn sm" data-act="more" title="Thao tác khác"><i class="ti ti-dots"></i></button></div>';
+  }
+
+  function renderCrops() {
+    var list = visibleCrops(), c = curCrop();
+    var meta = el('.crops .col-h .meta'); if (meta) meta.textContent = String(list.length);
+    var wrap = el('.crop-list'); if (!wrap) return;
+    if (!list.length) {
+      wrap.innerHTML = '<div style="padding:18px 10px;font-size:11.5px;color:#87978D;text-align:center;line-height:1.6">Không có cây trồng khớp từ khóa.</div>';
+      return;
+    }
+    wrap.innerHTML = list.map(function (x) {
+      var s = STATUS[x.status] || STATUS.draft;
+      var badge = x.status === 'pending' ? ' <span class="chip warn" style="height:15px;font-size:9px;padding:0 4px;vertical-align:1px">Chờ duyệt</span>'
+        : (x.status === 'archived' ? ' <span class="chip mute" style="height:15px;font-size:9px;padding:0 4px;vertical-align:1px">Lưu trữ</span>' : '');
+      return '<button class="crop' + (c && x.id === c.id ? ' on' : '') + '" data-id="' + AA.esc(x.id) + '">' +
+        '<span class="ic"><i class="ti ti-plant-2"></i></span>' +
+        '<span class="nm"><strong>' + AA.esc(x.name) + badge + '</strong><small>' + x.stages.length + ' giai đoạn' + (x.status === 'archived' ? ' · Đã lưu trữ' : '') + '</small></span></button>';
+    }).join('');
+  }
+
+  function renderStages(c) {
+    var wrap = el('.stage-list'); if (!wrap) return;
+    if (!c || !c.stages.length) {
+      wrap.innerHTML = '<div style="padding:18px 8px;font-size:11.5px;color:#87978D;text-align:center;line-height:1.6">Chưa có giai đoạn. Bấm dấu + để thêm.</div>';
+      return;
+    }
+    wrap.innerHTML = c.stages.map(function (s) {
+      var on = s.id === curStageId, done = s.progress >= 100;
+      var cls = 'stage' + (on ? ' on' : '') + ((!done && s.progress === 0 && !on) ? ' next' : '');
+      var chip = done ? '<span class="chip ok" style="height:17px;font-size:10px">Xong</span>'
+        : (s.progress > 0 ? '<span class="chip brand" style="height:17px;font-size:10px">' + s.progress + '%</span>' : '');
+      return '<button class="' + cls + '" data-id="' + AA.esc(s.id) + '"><div class="top"><strong>' + AA.esc(s.name) + '</strong>' + chip + '</div>' +
+        '<div class="dt">' + AA.esc(s.dates || 'Chưa có lịch') + '</div><div class="bar"><span style="width:' + Math.max(0, Math.min(100, Number(s.progress) || 0)) + '%"></span></div></button>';
+    }).join('');
+  }
+
+  function statusSaveLabel(c) {
+    if (c.status === 'archived') return 'Đã lưu trữ';
+    if (c.status === 'pending') return 'Đã lưu · chờ duyệt';
+    if (c.status === 'approved') return 'Đã lưu · đã duyệt';
+    return 'Đã lưu nháp';
+  }
+
+  function renderSched(c) {
+    var box = el('.sched'); if (!box || !c) return;
+    var st = curStage();
+    var tabsHtml = TABS.map(function (t) {
+      return '<span class="tab' + (activeTab === t[0] ? ' on' : '') + '" data-tab="' + t[0] + '" role="tab" tabindex="0">' + t[1] + '</span>';
+    }).join('');
+    var action = activeTab === 'schedule'
+      ? '<button class="btn sm" data-act="add-task"><i class="ti ti-plus"></i>Thêm công việc</button>'
+      : (activeTab === 'info' ? '<button class="btn sm" data-act="edit-info"><i class="ti ti-pencil"></i>Sửa thông tin</button>' : '');
+    var html = '<div class="sched-h"><div class="tabs">' + tabsHtml + '</div><div class="acts">' + action + '</div></div>';
+
+    if (activeTab === 'schedule') {
+      if (!st) {
+        html += '<div class="aa-sched-body"><div style="text-align:center;color:#87978D;font-size:12.5px;padding:34px 12px">Cây trồng này chưa có giai đoạn. Thêm giai đoạn ở cột bên trái để bắt đầu lên lịch.</div></div>';
+      } else {
+        var tasks = visibleTasks(st), required = st.tasks.filter(function (t) { return t.required; }).length;
+        html += '<div class="sched-sub"><strong>Giai đoạn ' + AA.esc(st.name.toLowerCase()) + '</strong><span class="meta">' + AA.esc(st.dates || 'Chưa có lịch') + '</span>' +
+          '<div class="right"><i class="ti ti-info-circle" style="font-size:14px"></i>' +
+          (query.trim() ? tasks.length + ' / ' + st.tasks.length + ' công việc' : st.tasks.length + ' công việc') + ' · ' + required + ' bắt buộc nộp bằng chứng</div></div>' +
+          '<div class="table-wrap"><table><colgroup><col style="width:30%"><col style="width:19%"><col style="width:17%"><col style="width:15%"><col style="width:19%"></colgroup>' +
+          '<thead><tr><th>Công việc</th><th>Thời điểm</th><th>Vật tư</th><th>Lượng</th><th>Ghi chú</th></tr></thead><tbody>';
+        if (!tasks.length) {
+          html += '<tr><td colspan="5" style="text-align:center;color:#87978D;padding:28px 12px;font-size:12.5px">Không có công việc khớp từ khóa tìm kiếm.</td></tr>';
+        } else tasks.forEach(function (t) {
+          var amt = t.amount && t.amount !== '—'
+            ? AA.esc(t.amount) + (t.unit ? ' <span class="unit">' + AA.esc(t.unit) + '</span>' : '')
+            : '—';
+          var mat = t.material && t.material !== '—' ? AA.esc(t.material) : '—';
+          html += '<tr data-task="' + AA.esc(t.id) + '" title="Bấm để sửa công việc">' +
+            '<td class="task"><strong>' + AA.esc(t.name) + '</strong>' + (t.required ? '<span>Bằng chứng bắt buộc</span>' : '') + '</td>' +
+            '<td>' + AA.esc(t.timing || '—') + '</td>' +
+            '<td' + (mat === '—' ? ' class="muted"' : '') + '>' + mat + '</td>' +
+            '<td' + (amt === '—' ? ' class="muted"' : '') + '>' + amt + '</td>' +
+            '<td>' + AA.esc(t.note || '—') + '</td></tr>';
+        });
+        html += '</tbody></table></div>';
+      }
+    } else if (activeTab === 'history') {
+      var hist = c.history && c.history.length ? c.history : [{ date: c.updated || '', title: 'Chưa có lịch sử', text: 'Hồ sơ chưa ghi nhận thay đổi nào.', chip: '', cls: 'mute' }];
+      html += '<div class="aa-sched-body"><div class="aa-hist">' + hist.map(function (h) {
+        return '<div class="aa-hist-row"><span class="aa-hist-dot"></span><div class="aa-hist-main">' +
+          '<div class="aa-hist-top"><strong>' + AA.esc(h.title) + '</strong>' + (h.chip ? '<span class="chip ' + (h.cls || 'mute') + '">' + AA.esc(h.chip) + '</span>' : '') +
+          '<span class="aa-hist-date">' + AA.esc(h.date) + '</span></div><p>' + AA.esc(h.text) + '</p></div></div>';
+      }).join('') + '</div></div>';
+    } else {
+      html += '<div class="aa-sched-body"><div class="aa-info-grid">' +
+        '<div class="aa-info-row"><span>Cây trồng</span><strong>' + AA.esc(c.name) + '</strong></div>' +
+        '<div class="aa-info-row"><span>Giống</span><strong>' + AA.esc(c.variety || '—') + '</strong></div>' +
+        '<div class="aa-info-row"><span>Vùng áp dụng</span><strong>' + AA.esc(c.region || '—') + '</strong></div>' +
+        '<div class="aa-info-row"><span>Áp dụng từ</span><strong>' + AA.esc(c.applied || '—') + '</strong></div>' +
+        '<div class="aa-info-row"><span>Phiên bản</span><strong>' + AA.esc(c.version || '—') + '</strong></div>' +
+        '<div class="aa-info-row"><span>Trạng thái</span><strong>' + (STATUS[c.status] ? STATUS[c.status].text : '—') + '</strong></div>' +
+        '<div class="aa-info-row"><span>Quy mô</span><strong>' + c.stages.length + ' giai đoạn · ' + totalTasks(c) + ' công việc · ' + requiredTasks(c) + ' bắt buộc bằng chứng</strong></div>' +
+        '<div class="aa-info-row" style="grid-column:1/-1"><span>Ghi chú kỹ thuật</span><strong style="font-weight:500;line-height:1.6">' + AA.esc(c.note || '—') + '</strong></div>' +
+        '</div></div>';
+    }
+    html += '<div class="sched-foot"><span class="meta"><i class="ti ti-cloud-check" style="font-size:14px;color:#3E8F63;margin-right:4px"></i>' +
+      AA.esc(statusSaveLabel(c)) + ' · ' + AA.esc(c.updated || AA.now()) + '</span><div class="acts">' +
+      '<button class="btn" data-act="save"><i class="ti ti-device-floppy"></i>Lưu nháp</button>' +
+      '<button class="btn primary" data-act="approve"' + (c.status === 'archived' ? ' disabled' : '') + '><i class="ti ti-send"></i>Gửi duyệt</button></div></div>';
+    box.innerHTML = html;
+  }
+
+  function renderAll() {
+    if (!db.length) return;
+    ensureSelection();
+    var c = curCrop();
+    renderPageHead(); renderProfile(c); renderCrops(); renderStages(c); renderSched(c);
+  }
+
+  /* ---------- hành động ---------- */
+  function openTaskForm(task) {
+    var c = curCrop(), st = curStage(); if (!c || !st) { AA.toast('Chọn hoặc thêm giai đoạn trước khi thêm công việc.', 'warn'); return; }
+    if (c.status === 'archived') { AA.toast('Hồ sơ đang lưu trữ. Khôi phục hồ sơ trước khi sửa lịch chăm sóc.', 'warn'); return; }
+    var isNew = !task;
+    var m = AA.form({
+      title: isNew ? 'Thêm công việc · ' + st.name : 'Sửa công việc · ' + st.name, submit: isNew ? 'Thêm công việc' : 'Lưu thay đổi', width: 520,
+      fields: [
+        { name: 'name', label: 'Tên công việc', required: true, value: task ? task.name : '', placeholder: 'Ví dụ: Bón phân đợt 1' },
+        { name: 'timing', label: 'Thời điểm', value: task ? task.timing : '', placeholder: 'Ví dụ: 12 – 14/02' },
+        { name: 'material', label: 'Vật tư', value: task ? (task.material === '—' ? '' : task.material) : '', placeholder: 'Ví dụ: NPK 16-16-8' },
+        { name: 'amount', label: 'Lượng', value: task ? (task.amount === '—' ? '' : task.amount) : '', placeholder: 'Ví dụ: 10' },
+        { name: 'unit', label: 'Đơn vị', value: task ? task.unit : '', placeholder: 'Ví dụ: kg / 500 m²' },
+        { name: 'note', label: 'Ghi chú', value: task ? task.note : '', placeholder: 'Hướng dẫn ngắn cho sinh viên' },
+        { name: 'required', label: 'Bắt buộc nộp bằng chứng', type: 'checkbox', value: task ? !!task.required : false }
+      ],
+      onSubmit: function (v) {
+        if (isNew) {
+          var nt = T(v.name, v.timing || '—', v.material || '—', v.amount || '—', v.unit, v.note || '', v.required);
+          st.tasks.push(nt);
+          logHistory(c, 'Thêm công việc', '“' + nt.name + '” · giai đoạn ' + st.name + '.', 'Nháp', 'warn');
+        } else {
+          task.name = v.name; task.timing = v.timing || '—'; task.material = v.material || '—';
+          task.amount = v.amount || '—'; task.unit = v.unit; task.note = v.note; task.required = !!v.required;
+          logHistory(c, 'Cập nhật công việc', '“' + task.name + '” · giai đoạn ' + st.name + '.', 'Nháp', 'warn');
+        }
+        saveDb(); renderAll();
+        AA.log(isNew ? 'Thêm công việc' : 'Cập nhật công việc', c.name + ' · ' + st.name + ' · ' + v.name);
+        AA.toast(isNew ? 'Đã thêm công việc “' + v.name + '” vào giai đoạn ' + st.name + '.' : 'Đã lưu thay đổi công việc “' + v.name + '”.', 'ok');
+      }
+    });
+    if (!isNew) {
+      var del = document.createElement('button'); del.type = 'button'; del.className = 'aa-btn danger'; del.textContent = 'Xóa công việc';
+      del.style.marginRight = 'auto';
+      del.addEventListener('click', function () {
+        m.close();
+        AA.confirm({ title: 'Xóa công việc?', text: 'Xóa “' + task.name + '” khỏi giai đoạn ' + st.name + '?', ok: 'Xóa công việc', danger: true }, function () {
+          var i = st.tasks.indexOf(task); if (i >= 0) st.tasks.splice(i, 1);
+          logHistory(c, 'Xóa công việc', 'Đã xóa “' + task.name + '” khỏi giai đoạn ' + st.name + '.', 'Nháp', 'warn');
+          saveDb(); renderAll();
+          AA.log('Xóa công việc', c.name + ' · ' + st.name + ' · ' + task.name);
+          AA.toast('Đã xóa công việc “' + task.name + '”.', 'ok');
+        });
+      });
+      m.foot.insertBefore(del, m.foot.firstChild);
+    }
+  }
+
+  function addStageForm() {
+    var c = curCrop(); if (!c) return;
+    if (c.status === 'archived') { AA.toast('Hồ sơ đang lưu trữ. Khôi phục hồ sơ trước khi thêm giai đoạn.', 'warn'); return; }
+    AA.form({
+      title: 'Thêm giai đoạn · ' + c.name, submit: 'Thêm giai đoạn', width: 460,
+      fields: [
+        { name: 'name', label: 'Tên giai đoạn', required: true, placeholder: 'Ví dụ: Làm đòng' },
+        { name: 'dates', label: 'Thời gian', value: '', placeholder: 'Ví dụ: 06/04 – 25/04' }
+      ],
+      onSubmit: function (v) {
+        var s = ST(v.name, v.dates || 'Chưa có lịch', 0, []);
+        c.stages.push(s); curStageId = s.id; activeTab = 'schedule';
+        logHistory(c, 'Thêm giai đoạn', '“' + s.name + '” · ' + s.dates + '.', 'Nháp', 'warn');
+        saveDb(); renderAll();
+        AA.log('Thêm giai đoạn', c.name + ' · ' + s.name + (v.dates ? ' · ' + s.dates : ''));
+        AA.toast('Đã thêm giai đoạn “' + s.name + '”. Bấm “Thêm công việc” để lên lịch.', 'ok', 3600);
+      }
+    });
+  }
+
+  function addCropForm() {
+    AA.form({
+      title: 'Thêm cây trồng', submit: 'Tạo hồ sơ', width: 520,
+      fields: [
+        { name: 'name', label: 'Tên cây trồng', required: true, placeholder: 'Ví dụ: Ớt cay' },
+        { name: 'variety', label: 'Giống', value: '', placeholder: 'Ví dụ: Giống TN16' },
+        { name: 'region', label: 'Vùng áp dụng', value: 'Vùng Đồng bằng sông Hồng' },
+        { name: 'applied', label: 'Áp dụng từ', value: '20/01/2026' },
+        { name: 'stage', label: 'Giai đoạn đầu tiên', value: 'Gieo – mọc mầm' },
+        { name: 'dates', label: 'Thời gian giai đoạn đầu', value: '' , placeholder: 'Ví dụ: 01/02 – 20/02' }
+      ],
+      onSubmit: function (v) {
+        var st = ST(v.stage || 'Giai đoạn đầu', v.dates || 'Chưa có lịch', 0, []);
+        var c = CROP(AA.uid('crop'), v.name, 'draft', v.variety || '—', v.region || '—', v.applied || '—', 'Bản 1 đang soạn', '',
+          [st], [{ date: AA.now(), title: 'Tạo hồ sơ cây trồng', text: 'Khởi tạo hồ sơ “' + v.name + '” với giai đoạn ' + st.name + '.', chip: 'Nháp', cls: 'warn' }]);
+        db.push(c); curCropId = c.id; curStageId = st.id; activeTab = 'schedule'; query = '';
+        var top = el('.topbar .search input'); if (top) top.value = '';
+        saveDb(); renderAll();
+        AA.log('Thêm hồ sơ cây trồng', c.name + ' · ' + (c.variety || '—') + ' · giai đoạn ' + st.name);
+        AA.toast('Đã thêm cây trồng “' + c.name + '” (bản nháp).', 'ok');
+      }
+    });
+  }
+
+  function editInfoForm() {
+    var c = curCrop(); if (!c) return;
+    if (c.status === 'archived') { AA.toast('Hồ sơ đang lưu trữ. Khôi phục hồ sơ trước khi sửa thông tin.', 'warn'); return; }
+    AA.form({
+      title: 'Sửa thông tin cây · ' + c.name, submit: 'Lưu thông tin', width: 520,
+      fields: [
+        { name: 'variety', label: 'Giống', value: c.variety || '' },
+        { name: 'region', label: 'Vùng áp dụng', value: c.region || '' },
+        { name: 'applied', label: 'Áp dụng từ', value: c.applied || '' },
+        { name: 'version', label: 'Phiên bản', value: c.version || '' },
+        { name: 'note', label: 'Ghi chú kỹ thuật', type: 'textarea', value: c.note || '' }
+      ],
+      onSubmit: function (v) {
+        c.variety = v.variety || '—'; c.region = v.region || '—'; c.applied = v.applied || '—'; c.version = v.version || '—'; c.note = v.note;
+        logHistory(c, 'Cập nhật thông tin cây', 'Cập nhật giống, vùng áp dụng và ghi chú kỹ thuật.', 'Nháp', 'warn');
+        saveDb(); renderAll();
+        AA.log('Cập nhật thông tin cây trồng', c.name + ' · ' + (c.variety || '—') + ' · ' + (c.region || '—'));
+        AA.toast('Đã lưu thông tin cây trồng “' + c.name + '”.', 'ok');
+      }
+    });
+  }
+
+  function saveDraft() {
+    var c = curCrop(); if (!c) return;
+    if (c.status === 'archived') { AA.toast('Hồ sơ đang lưu trữ — không có thay đổi mới để lưu.', 'warn'); return; }
+    logHistory(c, 'Lưu nháp hồ sơ', 'Cập nhật ' + c.stages.length + ' giai đoạn · ' + totalTasks(c) + ' công việc.', 'Nháp', 'warn');
+    saveDb(); renderAll();
+    AA.log('Lưu nháp hồ sơ cây trồng', c.name + ' · ' + c.stages.length + ' giai đoạn · ' + totalTasks(c) + ' công việc');
+    AA.toast('Đã lưu hồ sơ “' + c.name + '” · ' + c.stages.length + ' giai đoạn · ' + totalTasks(c) + ' công việc.', 'ok');
+  }
+
+  function submitApproval() {
+    var c = curCrop(); if (!c) return;
+    if (c.status === 'archived') { AA.toast('Hồ sơ đang lưu trữ. Khôi phục hồ sơ trước khi gửi duyệt.', 'warn'); return; }
+    if (c.status === 'pending') { AA.toast('Hồ sơ “' + c.name + '” đang chờ duyệt. Không cần gửi lại.', 'warn'); return; }
+    if (!c.stages.length) { AA.toast('Hồ sơ cần ít nhất 1 giai đoạn trước khi gửi duyệt.', 'err'); return; }
+    var empty = c.stages.filter(function (s) { return !s.tasks.length; })[0];
+    if (empty) {
+      curStageId = empty.id; activeTab = 'schedule'; renderAll();
+      AA.toast('Giai đoạn “' + empty.name + '” chưa có công việc nào. Thêm công việc trước khi gửi duyệt.', 'err', 4200); return;
+    }
+    c.prevStatus = c.status; c.status = 'pending';
+    logHistory(c, 'Gửi duyệt hồ sơ', 'TS. Nguyễn Thị Mai gửi duyệt ' + c.stages.length + ' giai đoạn · ' + totalTasks(c) + ' công việc.', 'Chờ duyệt', 'warn');
+    saveDb(); renderAll();
+    AA.log('Gửi duyệt hồ sơ cây trồng', c.name + ' · ' + c.stages.length + ' giai đoạn · ' + totalTasks(c) + ' công việc');
+    AA.toast('Đã gửi duyệt hồ sơ “' + c.name + '” · ' + c.stages.length + ' giai đoạn · ' + totalTasks(c) + ' công việc.', 'ok', 3600);
+  }
+
+  function toggleArchive() {
+    var c = curCrop(); if (!c) return;
+    if (c.status === 'archived') {
+      c.status = c.prevStatus || 'draft'; c.prevStatus = 'draft';
+      logHistory(c, 'Khôi phục hồ sơ', 'Hồ sơ được đưa lại vào danh sách đang sử dụng.', 'Khôi phục', 'ok');
+      saveDb(); renderAll();
+      AA.log('Khôi phục hồ sơ cây trồng', c.name + ' · trạng thái ' + (STATUS[c.status] ? STATUS[c.status].text.toLowerCase() : 'bản nháp'));
+      AA.toast('Đã khôi phục hồ sơ “' + c.name + '” về trạng thái ' + (STATUS[c.status] ? STATUS[c.status].text.toLowerCase() : 'bản nháp') + '.', 'ok');
+      return;
+    }
+    AA.confirm({ title: 'Lưu trữ hồ sơ?', text: 'Hồ sơ cây ' + c.name + ' sẽ được đánh dấu lưu trữ và không dùng để giao việc mới. Có thể khôi phục bất cứ lúc nào.', ok: 'Lưu trữ hồ sơ' }, function () {
+      c.prevStatus = c.status === 'pending' ? 'draft' : c.status; c.status = 'archived';
+      logHistory(c, 'Lưu trữ hồ sơ', 'Hồ sơ được chuyển vào kho lưu trữ.', 'Lưu trữ', 'mute');
+      saveDb(); renderAll();
+      AA.log('Lưu trữ hồ sơ cây trồng', c.name + ' · ' + c.stages.length + ' giai đoạn · ' + totalTasks(c) + ' công việc');
+      AA.toast('Đã lưu trữ hồ sơ “' + c.name + '”. Bấm “Khôi phục hồ sơ” để dùng lại.', 'ok', 3600);
+    });
+  }
+
+  function exportCsv() {
+    var c = curCrop(); if (!c) return;
+    var rows = [['Cây trồng', 'Giống', 'Vùng', 'Giai đoạn', 'Thời gian giai đoạn', 'Công việc', 'Thời điểm', 'Vật tư', 'Lượng', 'Đơn vị', 'Ghi chú', 'Bắt buộc bằng chứng']];
+    c.stages.forEach(function (s) {
+      if (!s.tasks.length) rows.push([c.name, c.variety, c.region, s.name, s.dates, '', '', '', '', '', '', '']);
+      s.tasks.forEach(function (t) {
+        rows.push([c.name, c.variety, c.region, s.name, s.dates, t.name, t.timing, t.material, t.amount, t.unit, t.note, t.required ? 'Có' : 'Không']);
+      });
+    });
+    downloadCsv('lich-cham-soc-' + c.name.toLowerCase().replace(/\s+/g, '-') + '.csv', rows);
+    AA.log('Xuất lịch chăm sóc', c.name + ' · ' + (rows.length - 1) + ' dòng · CSV');
+    AA.toast('Đã xuất lịch chăm sóc “' + c.name + '” (' + (rows.length - 1) + ' dòng) ra tệp CSV.', 'ok');
+  }
+
+  function duplicateCrop() {
+    var c = curCrop(); if (!c) return;
+    var copy = AA.clone(c); copy.id = AA.uid('crop'); copy.name = c.name + ' (bản sao)'; copy.status = 'draft'; copy.prevStatus = 'draft'; copy.version = 'Bản 1 đang soạn';
+    copy.updated = AA.now(); copy.history = [{ date: AA.now(), title: 'Nhân bản hồ sơ', text: 'Sao chép từ hồ sơ “' + c.name + '”.', chip: 'Nháp', cls: 'warn' }];
+    db.push(copy); curCropId = copy.id; curStageId = copy.stages.length ? copy.stages[0].id : ''; activeTab = 'schedule';
+    saveDb(); renderAll();
+    AA.log('Nhân bản hồ sơ cây trồng', c.name + ' → ' + copy.name);
+    AA.toast('Đã nhân bản hồ sơ thành “' + copy.name + '” (bản nháp).', 'ok');
+  }
+
+  function deleteCrop() {
+    var c = curCrop(); if (!c) return;
+    if (db.length <= 1) { AA.toast('Cần giữ lại ít nhất 1 hồ sơ cây trồng.', 'warn'); return; }
+    AA.confirm({ title: 'Xóa hồ sơ cây trồng?', text: 'Xóa vĩnh viễn hồ sơ “' + c.name + '” cùng ' + c.stages.length + ' giai đoạn và ' + totalTasks(c) + ' công việc?', ok: 'Xóa hồ sơ', danger: true }, function () {
+      var i = db.indexOf(c); db.splice(i, 1); curCropId = db[Math.min(i, db.length - 1)].id; curStageId = ''; activeTab = 'schedule';
+      saveDb(); renderAll();
+      AA.log('Xóa hồ sơ cây trồng', c.name + ' · ' + c.stages.length + ' giai đoạn · ' + totalTasks(c) + ' công việc');
+      AA.toast('Đã xóa hồ sơ “' + c.name + '”.', 'ok');
+    });
+  }
+
+  function moreMenu(btn) {
+    var c = curCrop(); if (!c) return;
+    AA.menu(btn, [
+      { label: 'Lịch sử vụ', onClick: function () { activeTab = 'history'; renderSched(c); } },
+      { label: 'Xuất lịch chăm sóc (CSV)', onClick: exportCsv },
+      { sep: true },
+      { label: 'Nhân bản hồ sơ', onClick: duplicateCrop },
+      { label: c.status === 'archived' ? 'Khôi phục hồ sơ' : 'Lưu trữ hồ sơ', onClick: toggleArchive },
+      { label: 'Xóa hồ sơ', danger: true, disabled: db.length <= 1, onClick: deleteCrop }
+    ], { align: 'right' });
+  }
+
+  /* ---------- khởi tạo & sự kiện ---------- */
+  function init() {
+    db = loadDb();
+    curCropId = db[0].id;
+    var first = curCrop();
+    var mid = first && first.stages.filter(function (s) { return s.progress > 0 && s.progress < 100; })[0];
+    curStageId = mid ? mid.id : (first && first.stages[0] ? first.stages[0].id : '');
+
+    var css = document.createElement('style');
+    css.textContent =
+      '.sched .tab{cursor:pointer}.sched .tab:focus-visible{outline:2px solid #1F7A50;outline-offset:2px}' +
+      'tbody tr[data-task]{cursor:pointer}' +
+      '.aa-sched-body{flex:1;overflow:auto;min-height:0;padding:14px 16px}' +
+      '.aa-hist{display:flex;flex-direction:column}' +
+      '.aa-hist-row{display:flex;gap:11px;padding-bottom:14px;position:relative}' +
+      '.aa-hist-row:not(:last-child)::before{content:"";position:absolute;left:4px;top:12px;bottom:0;width:1px;background:#D8E2D3}' +
+      '.aa-hist-dot{width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:#1F7A50;margin-top:4px;position:relative;z-index:1;box-shadow:0 0 0 3px #E9F6EE}' +
+      '.aa-hist-main{flex:1;min-width:0;background:#FCFDFA;border:1px solid #E9EFE3;border-radius:10px;padding:9px 11px}' +
+      '.aa-hist-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}' +
+      '.aa-hist-top strong{font-size:12.5px;font-weight:600}.aa-hist-date{font-size:10.5px;color:#87978D;margin-left:auto}' +
+      '.aa-hist-main p{font-size:11.5px;color:#566B5E;line-height:1.55;margin-top:4px}' +
+      '.aa-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}' +
+      '.aa-info-row{background:#FCFDFA;border:1px solid #E9EFE3;border-radius:10px;padding:9px 11px;display:flex;flex-direction:column;gap:3px}' +
+      '.aa-info-row span{font-size:10.5px;font-weight:600;color:#87978D;text-transform:uppercase;letter-spacing:.04em}' +
+      '.aa-info-row strong{font-size:12.5px;font-weight:600;color:#22382B}' +
+      '.crop .nm strong .chip{height:15px;font-size:9px;padding:0 4px;vertical-align:1px}';
+    document.head.appendChild(css);
+
+    /* tìm kiếm topbar */
+    var search = el('.topbar .search input');
+    if (search) search.addEventListener('input', function () { query = search.value; ensureSelection(); renderAll(); });
+
+    /* cột cây trồng */
+    el('.crop-list').addEventListener('click', function (e) {
+      var b = e.target.closest('.crop'); if (!b) return;
+      var id = b.getAttribute('data-id'); if (id === curCropId) return;
+      curCropId = id;
+      var c = curCrop();
+      var mid = c.stages.filter(function (s) { return s.progress > 0 && s.progress < 100; })[0];
+      curStageId = mid ? mid.id : (c.stages[0] ? c.stages[0].id : '');
+      activeTab = 'schedule'; ensureSelection(); renderAll();
+    });
+    el('.crop-add .btn').addEventListener('click', addCropForm);
+
+    /* cột giai đoạn */
+    el('.stage-list').addEventListener('click', function (e) {
+      var b = e.target.closest('.stage'); if (!b) return;
+      curStageId = b.getAttribute('data-id'); activeTab = 'schedule'; renderAll();
+    });
+    var addStageBtn = el('.stages .col-h .btn');
+    if (addStageBtn) addStageBtn.addEventListener('click', addStageForm);
+
+    /* hồ sơ đầu trang */
+    el('.profile').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-act]'); if (!b) return;
+      if (b.getAttribute('data-act') === 'history') {
+        activeTab = 'history'; renderSched(curCrop());
+        var sc = el('.sched'); if (sc) { try { sc.scrollIntoView({ block: 'nearest' }); } catch (err) {} }
+      } else if (b.getAttribute('data-act') === 'more') moreMenu(b);
+    });
+
+    /* nút đầu trang */
+    el('.page-actions').addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b || b.disabled) return;
+      if (b.textContent.indexOf('Gửi duyệt') >= 0) submitApproval();
+      else if (b.textContent.indexOf('Lưu trữ') >= 0 || b.textContent.indexOf('Khôi phục') >= 0) toggleArchive();
+    });
+
+    /* bảng lịch / lịch sử / thông tin + chân trang */
+    el('.sched').addEventListener('click', function (e) {
+      var tab = e.target.closest('.tab');
+      if (tab) { activeTab = tab.getAttribute('data-tab'); renderSched(curCrop()); return; }
+      var act = e.target.closest('[data-act]');
+      if (act) {
+        var a = act.getAttribute('data-act');
+        if (a === 'add-task') openTaskForm(null);
+        else if (a === 'edit-info') editInfoForm();
+        else if (a === 'save') saveDraft();
+        else if (a === 'approve') submitApproval();
+        return;
+      }
+      var tr = e.target.closest('tr[data-task]');
+      if (tr) {
+        var st = curStage(); if (!st) return;
+        var t = st.tasks.filter(function (x) { return x.id === tr.getAttribute('data-task'); })[0];
+        if (t) openTaskForm(t);
+      }
+    });
+    el('.sched').addEventListener('keydown', function (e) {
+      var tab = e.target.closest && e.target.closest('.tab');
+      if (tab && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); activeTab = tab.getAttribute('data-tab'); renderSched(curCrop()); }
+    });
+
+    renderAll();
+  }
+  AA.ready(init);
+})();
+
 </script>
 </div>
-<script src="../js/teacher/dashboard.js"></script></body></html>
+</body></html>

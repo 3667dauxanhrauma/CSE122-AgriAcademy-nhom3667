@@ -1,5 +1,5 @@
 const $=s=>document.querySelector(s), outer=$('#garden'), list=$('#teacher-pages'), lecturer=$('#teacher'), frame=$('#teacher iframe'), admin=$('#admin')
-const lessons=['Tổng quan lớp','Soạn bài giảng','Hồ sơ cây trồng','Soạn bài tập','Chấm và trả bài','Ngân hàng câu hỏi','Thiết lập giao bài']
+const lessons=['Tổng quan lớp','Soạn bài giảng','Hồ sơ cây trồng','Soạn bài tập','Chấm và trả bài','Ngân hàng câu hỏi','Thiết lập giao bài','Lớp CSE122','Thư viện sâu bệnh','Tiến độ lớp','Nhật ký hoạt động']
 const sections={admin:'Quản trị hệ thống',review:'Duyệt báo cáo sâu bệnh',accounts:'Quản lý tài khoản'}
 let room,fit=false
 const fitBar=document.createElement('div')
@@ -63,9 +63,9 @@ function draw(){
  window.scrollTo(0,0)
  if(guest)return showGuest(key)
  if(teacher){
-  Object.keys(files).sort().forEach((k,i)=>list.add(new Option(lessons[i],k)))
+  Object.keys(files).forEach((k,i)=>list.add(new Option(lessons[i],k)))
   list.value=key
-  document.title=lessons[Number(key.slice(2))-9]+' · AgriAcademy'
+  document.title=lessons[Object.keys(files).indexOf(key)]+' · AgriAcademy'
   if(frame.getAttribute('src')!==files[key])frame.src=files[key]
   scale()
   return
@@ -84,8 +84,11 @@ function draw(){
 list.onchange=()=>go(list.value)
 window.addEventListener('resize',scale)
 window.addEventListener('message',e=>{
- if(e.source!==frame.contentWindow||room!=='gv'||typeof e.data!=='string')return
- if(/^d\d{2}$/.test(e.data)||Object.hasOwn(files,e.data)||Object.hasOwn(sections,e.data))go(e.data)
+ if(e.source!==frame.contentWindow||e.origin!==location.origin||room!=='gv')return
+ if(e.data?.__aa==='route'){
+  const name=String(e.data.page).split(/[?#]/)[0].split('/').pop()
+  if(Object.hasOwn(teacherRoutes,name))go(teacherRoutes[name])
+ }
 })
 window.onhashchange=draw
 draw()
