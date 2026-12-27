@@ -172,6 +172,6 @@ Xem [nguồn ảnh, phông chữ và tài liệu học tập](CREDITS.md), [thô
 
 | Thành viên | Phạm vi phụ trách |
 |---|---|
-| SV1 | Khách, Sinh viên, lịch mùa vụ, nhật ký và tra cứu |
-| SV2 | Giảng viên, dữ liệu học liệu và bài tập |
-| SV3 | Quản trị, tích hợp điều hướng và kiểm thử |
+| SV1 – Lưu Hồng Đức | Khách, Sinh viên, lịch mùa vụ, nhật ký và tra cứu |
+| SV2 – Nguyễn Đình Sang | Giảng viên, dữ liệu học liệu và bài tập |
+| SV3 – Trần Huy Đức An | Quản trị, tích hợp điều hướng và kiểm thử |
