@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cấu hình hệ thống - AgriAcademy</title>
+  <link rel="stylesheet" href="../screen.css" />
+</head>
+<body data-role="admin" data-active="config">
+  <div id="screen-content">
+    <div class="page-head">
+      <div>
+        <div class="eyebrow">AgriAcademy · Quản trị</div>
+        <h1>Cấu hình hệ thống</h1>
+        <p class="sub">Năm học, học kỳ, đăng ký đề tài/nhóm và tuỳ chọn vận hành dùng chung.</p>
+      </div>
+      <div class="row">
+        <button class="btn primary"><i data-lucide="save" class="i"></i> Lưu cấu hình</button>
+        <button class="btn ghost"><i data-lucide="rotate-ccw" class="i"></i> Đặt lại dữ liệu mẫu</button>
+      </div>
+    </div>
+
+    <div class="grid g-2-1">
+      <div class="card">
+        <div class="card-head"><div class="card-title"><div class="ico"><i data-lucide="settings" class="i"></i></div><h2>Cấu hình chung</h2></div></div>
+        <div class="field"><span>Năm học</span><input class="input" value="2026 - 2027"/></div>
+        <div class="field"><span>Học kỳ</span><input class="input" value="HK1"/></div>
+        <div class="list-row"><div class="tx grow"><b>Cho phép đăng ký đề tài/nhóm</b><span class="tiny muted">Sinh viên có thể đăng ký và cập nhật nhóm.</span></div><span class="pill green">Bật</span></div>
+        <div class="list-row"><div class="tx grow"><b>Bật hỗ trợ AI chẩn đoán</b><span class="tiny muted">Gợi ý sâu bệnh theo triệu chứng (rule-based).</span></div><span class="pill green">Bật</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><div class="card-title"><div class="ico"><i data-lucide="shield-check" class="i"></i></div><h2>Phạm vi BTL-31</h2></div></div>
+        <div class="list-row"><div class="tx grow"><b>4 vai trò</b><span class="tiny muted">Khách · Sinh viên · Giảng viên · Quản trị</span></div></div>
+        <div class="list-row"><div class="tx grow"><b>Dữ liệu mô phỏng</b><span class="tiny muted">LocalStorage / db.json</span></div></div>
+        <div class="list-row"><div class="tx grow"><b>Báo cáo</b><span class="tiny muted">Xuất CSV từ M14</span></div></div>
+      </div>
+    </div>
+  </div>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="../shell.js"></script>
+</body>
+</html>
