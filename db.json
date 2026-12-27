@@ -1,0 +1,515 @@
+{
+  "crops": [
+    {
+      "id": 0,
+      "name": "Lúa nước",
+      "region": "Đồng bằng sông Hồng",
+      "image": "assets/0.jpg"
+    },
+    {
+      "id": 1,
+      "name": "Ngô",
+      "region": "Trung du Bắc Bộ",
+      "image": "assets/1.jpg"
+    },
+    {
+      "id": 2,
+      "name": "Cà phê",
+      "region": "Tây Nguyên",
+      "image": "assets/2.jpg"
+    },
+    {
+      "id": 3,
+      "name": "Cà chua",
+      "region": "Đồng bằng sông Hồng",
+      "image": "assets/3.jpg"
+    },
+    {
+      "id": 4,
+      "name": "Bắp cải",
+      "region": "Đà Lạt",
+      "image": "assets/4.jpg"
+    },
+    {
+      "id": 5,
+      "name": "Đậu tương",
+      "region": "Trung du Bắc Bộ",
+      "image": "assets/5.jpg"
+    }
+  ],
+  "lessons": [
+    {
+      "cropId": 0,
+      "title": "Từ gieo mạ đến trổ bông",
+      "intro": "Hai thửa ruộng cùng ngày cấy có thể cần lượng nước khác nhau. Muốn quyết định khi nào cần tưới, hãy nhìn cả mặt ruộng, vùng rễ và giai đoạn phát triển của cây.",
+      "parts": [
+        [
+          "Chuẩn bị ruộng và gieo mạ",
+          "San mặt ruộng và kiểm tra bờ trước khi đưa nước vào. Trên ruộng gồ ghề, chỗ trũng có thể ngập mạ trong khi gò cao đã khô. Mở nước nhẹ rồi đánh dấu những vị trí còn nhô lên để chỉnh lại mặt bằng.",
+          "Dùng giống phù hợp với lịch thời vụ địa phương. Gieo hạt đã nảy mầm đều trên nền mạ ẩm. Khi cấy, chọn cây cứng, rễ khỏe, đặt nông để gốc sớm ra rễ mới. Mạ bị vùi quá sâu thường hồi xanh và đẻ nhánh chậm."
+        ],
+        [
+          "Điều tiết nước theo giai đoạn",
+          "Sau cấy, duy trì lớp nước nông để mạ hồi phục. Khi lúa đã bén rễ và đẻ nhánh, ở ruộng chủ động tưới tiêu có thể áp dụng tưới ngập khô xen kẽ theo hướng dẫn địa phương. Dùng ống quan trắc có lỗ để đọc mực nước dưới đất khi mặt ruộng đã ráo.",
+          "Từ lúc làm đòng đến trổ, cần đặc biệt tránh để cây thiếu nước. Đây là thời điểm bông phát triển và hoa thụ phấn. Thiếu nước lúc này có thể làm tăng số hạt lép dù trước đó ruộng đẻ nhiều nhánh."
+        ],
+        [
+          "Đọc dấu hiệu trên lá",
+          "Đi từ bờ vào giữa ruộng, chọn cả khóm xanh tốt lẫn khóm có vệt bạc. Mở nhẹ lá cuốn theo chiều dọc. Sâu cuốn lá có thể kéo mép lá bằng tơ rồi ăn phần xanh bên trong, để lại lớp biểu bì trắng mỏng.",
+          "Lá cuộn vào trưa nóng cũng có thể là phản ứng mất nước. Hãy kiểm tra lại lúc mát, tìm tơ, phân sâu và vết ăn mới. Lá cũ đã bạc nhưng không còn sâu sống cho biết cây từng bị hại, chưa đủ để kết luận đợt hại đang lan."
+        ],
+        [
+          "Xác định lúc gặt",
+          "Quan sát cả đầu và gốc bông vì các hạt chín không cùng lúc. Khi đa số hạt đã vàng và chắc, bóc thử vài hạt ở phần dưới bông. Nếu nhiều hạt còn sữa, gặt sớm sẽ làm giảm tỷ lệ gạo nguyên. Để quá lâu lại dễ rụng hạt."
+        ]
+      ],
+      "practice": "So sánh một khóm ở gò cao với một khóm ở chỗ trũng. Ghi mực nước, số nhánh và tình trạng lá vào buổi sáng, rồi xem lại đúng hai khóm đó vào buổi chiều.",
+      "source": "https://khuyennongvn.gov.vn/data/documents/0/2025/06/18/hangweb/tai-lieu-5-2024-tap-huan-kn-lua-caphe.pdf"
+    },
+    {
+      "cropId": 1,
+      "title": "Từ hạt giống đến bắp đầy hạt",
+      "intro": "Mỗi sợi râu ngô nối với một noãn trên bắp. Khi hạt phấn rơi đúng lúc và thụ tinh thành công, noãn ấy mới phát triển thành hạt. Điều này giải thích vì sao một cây cao khỏe vẫn có thể cho bắp khuyết hạt.",
+      "parts": [
+        [
+          "Tạo điều kiện để ngô mọc đều",
+          "Chọn đất tơi, thoát nước và đủ ẩm ở độ sâu gieo. Đặt hạt ở độ sâu đồng đều theo hướng dẫn của giống, lấp đất vừa kín và ép nhẹ để hạt tiếp xúc với đất. Đất đóng váng sau mưa khiến mầm khó đội lên.",
+          "Khi cây mọc, đi dọc hàng đánh dấu đoạn trống. Bới nhẹ một điểm để phân biệt hạt còn khô, hạt thối hay mầm bị vướng lớp váng. Mỗi trường hợp cần xử lý khác nhau trước khi quyết định gieo dặm."
+        ],
+        [
+          "Giữ bộ rễ và thân đứng vững",
+          "Ở giai đoạn cây nhỏ, cỏ cạnh tranh ánh sáng và nước rất mạnh. Làm cỏ sớm, xới nông giữa hàng, tránh cuốc sát gốc vì có thể cắt rễ đang lan ngang. Vun đất tơi quanh chân cây khi rễ chống bắt đầu xuất hiện.",
+          "Sau mưa, kiểm tra những chỗ nước đọng. Rễ thiếu oxy hút dinh dưỡng kém nên lá có thể nhạt màu. Khơi thông rãnh và xem lại tình trạng rễ trước khi quy nguyên nhân cho thiếu phân."
+        ],
+        [
+          "Theo dõi trỗ cờ và phun râu",
+          "Cờ trên đỉnh cây phát tán phấn nhờ gió. Râu từ bắp non phải xuất hiện khi ruộng còn tung phấn. Hạn kéo dài có thể làm râu ra chậm hoặc khô sớm, khiến khoảng thời gian nhận phấn ngắn lại.",
+          "Khi cờ bắt đầu nhú, kiểm tra độ ẩm dưới lớp đất mặt và ưu tiên nước trong giai đoạn phun râu. Nếu ruộng nhỏ, bố trí nhiều hàng cạnh nhau ngay từ lúc gieo giúp phấn có cơ hội rơi lên nhiều bắp hơn so với một hàng dài."
+        ],
+        [
+          "Chọn thời điểm thu theo mục đích",
+          "Ngô ăn tươi được thu khi hạt căng, bấm nhẹ thấy dịch sữa. Với ngô lấy hạt khô, đợi hạt đạt chín sinh lý, thường nhận biết nhờ lớp đen ở chân hạt. Hạt chín sinh lý vẫn có thể còn ẩm và cần làm khô trước khi cất."
+        ]
+      ],
+      "practice": "Chọn năm cây cạnh nhau. Ghi ngày cờ tung phấn và ngày râu bắt đầu ló trên từng cây. Khi thu, đối chiếu các khoảng lệch đó với vị trí hạt bị khuyết.",
+      "source": "https://extension.umn.edu/agriculture/crop-production/corn/dry-conditions-during-corn-pollination"
+    },
+    {
+      "cropId": 2,
+      "title": "Chăm sóc cà phê vối theo mùa",
+      "intro": "Cây cà phê mang cả cành đã cho quả và cành sẽ cho quả vụ tới. Sau mỗi lần thu hái, người trồng phải cân đối giữa phục hồi cây, giữ cành dự trữ và chuẩn bị cho đợt hoa mới.",
+      "parts": [
+        [
+          "Nhận biết cành cần giữ sau thu hoạch",
+          "Quan sát từ dưới tán lên đỉnh. Tìm các đoạn cành còn khỏe, nhiều đốt mới và nhận được ánh sáng. Những đốt chưa mang quả là nơi có thể hình thành hoa cho vụ sau. Cắt đồng loạt phần ngọn xanh sẽ làm mất một phần tiềm năng đó.",
+          "Dùng dụng cụ sạch, loại cành khô, gãy, sâu bệnh và chồi vượt không cần cho tạo hình. Với cành giao nhau, giữ cành khỏe hướng ra khoảng trống. Lùi lại quan sát sau từng lượt cắt để tránh mở tán quá mạnh."
+        ],
+        [
+          "Xác định thời điểm tưới đầu mùa khô",
+          "Thời kỳ khô giúp mầm hoa cà phê vối phân hóa và đi vào trạng thái nghỉ. Khi mầm đã phát triển đầy đủ, nước từ mưa hoặc tưới có thể kích thích hoa nở đồng loạt. Tưới khi nhiều mầm còn non dễ làm hoa nở thành nhiều đợt.",
+          "Kiểm tra các đốt ở nhiều hướng tán, tìm mầm hoa đã mẩy, dài và chuyển màu trắng ngà. Kết hợp độ ẩm đất, tình trạng lá buổi sáng và dự báo mưa để quyết định tưới. Không cố kéo dài khô hạn khi cây đã biểu hiện suy kiệt."
+        ],
+        [
+          "Giữ ẩm khi nuôi quả",
+          "Sau đậu quả, kiểm tra nước có thấm đều vùng rễ dưới tán hay chỉ làm ướt sát thân. Trên đất dốc, nếu thấy dòng chảy trên mặt, chia lần cấp nước thành các đợt ngắn để đất kịp thấm.",
+          "Phủ vật liệu hữu cơ sạch dưới tán để giảm bốc hơi, chừa khoảng thoáng quanh cổ rễ. Khi đánh giá hiệu quả, gạt lớp phủ và kiểm tra đất bên dưới vì lớp phủ khô chưa chắc vùng rễ đã khô."
+        ],
+        [
+          "Hái chọn và bảo vệ cành",
+          "Hái quả chín theo màu đặc trưng của giống, giữ lại quả xanh cho đợt sau. Đỡ cành khi hái để tránh tuốt mất lá và làm gãy đoạn non. Phân loại quả khô, quả rụng và đưa quả tươi đi sơ chế sớm để hạn chế lên men ngoài ý muốn."
+        ]
+      ],
+      "practice": "Chọn hai cành ở phía nhiều nắng và phía râm. Đếm số đốt có mầm hoa đã mẩy trên mỗi cành, chụp lại cùng vị trí sau đợt mưa hoặc tưới đầu tiên.",
+      "source": "https://khuyennongvn.gov.vn/khoa-hoc-cong-nghe/khcn-trong-nuoc/mua-hoa-ca-phe-no-o-tay-nguyen-va-cong-tac-san-xuat-hat-giong-20906.html"
+    },
+    {
+      "cropId": 3,
+      "title": "Giữ bộ rễ khỏe, hạn chế nứt quả",
+      "intro": "Một luống cà chua vừa trải qua nhiều ngày khô có thể xuất hiện quả nứt sau một trận mưa. Cách chuẩn bị luống, làm giàn và tưới từ đầu vụ đều ảnh hưởng đến chất lượng quả về sau.",
+      "parts": [
+        [
+          "Trồng cây con và dựng giàn",
+          "Chọn nơi có nhiều nắng, đất thoát nước. Tập cho cây con quen dần với điều kiện ngoài trời trước khi đem trồng. Giữ bầu rễ nguyên, tưới quanh bầu để đất tiếp xúc với rễ, kiểm tra lại khi cây đã qua buổi trưa đầu tiên.",
+          "Đặt cọc hoặc lồng đỡ ngay lúc trồng để tránh đâm vào rễ về sau. Buộc thân bằng dây mềm theo hình số tám, một vòng quanh cọc và một vòng ôm lỏng thân. Chừa chỗ để thân lớn mà không bị dây siết."
+        ],
+        [
+          "Điều chỉnh tán theo dạng sinh trưởng",
+          "Giống sinh trưởng vô hạn tiếp tục vươn ngọn và ra chùm hoa mới. Khi trồng trên giàn hẹp, có thể chọn thân chính và tỉa dần chồi nách còn nhỏ để giữ lối thoáng. Với giống hữu hạn, tỉa quá nhiều có thể mất cành mang hoa.",
+          "Ưu tiên bỏ lá bệnh hoặc lá sát đất khi trời khô. Giữ đủ lá khỏe che quả, bởi quả vừa bị lộ đột ngột dưới nắng gắt dễ bị cháy nắng."
+        ],
+        [
+          "Phân biệt nứt quả và thối đáy quả",
+          "Khi đất khô rồi nhận nước đột ngột, ruột quả có thể lớn nhanh hơn sức giãn của vỏ, tạo vết nứt quanh cuống. Duy trì ẩm đều bằng lớp phủ và tưới chậm quanh rễ. Sau tưới, kiểm tra xem nước đã thấm xuống dưới hay chỉ ướt bề mặt.",
+          "Vết lõm nâu đen ở đầu đối diện cuống thường gợi ý thối đáy quả. Canxi đến quả non theo dòng nước, nên rễ tổn thương hoặc ẩm độ thất thường cũng gây rối loạn này dù đất có canxi. Kiểm tra rễ và lịch tưới trước khi cân nhắc bổ sung dinh dưỡng."
+        ],
+        [
+          "Thu hái và phân loại",
+          "Khi dùng gần, chọn quả đã lên màu đặc trưng và còn chắc. Dùng kéo cắt cuống, xếp nhẹ vào khay nông. Tách quả nứt hoặc mềm ra khỏi lô lành vì vết thương là đường xâm nhập của vi sinh vật."
+        ]
+      ],
+      "practice": "Vẽ một quả cà chua, đánh dấu cuống và đáy quả. Ghi vị trí vết bất thường, độ ẩm đất cùng lượng mưa gần nhất để phân biệt hai dạng tổn thương.",
+      "source": "https://extension.umn.edu/garden-and-home/yard-and-garden/yard-and-garden-problems/tomato-disorders"
+    },
+    {
+      "cropId": 4,
+      "title": "Nuôi bộ lá để bắp cuốn chắc",
+      "intro": "Phần bắp chúng ta thu hoạch là những lá non xếp khít vào nhau. Lá ngoài đón ánh sáng và tạo chất hữu cơ nuôi lá trong. Bảo vệ bộ lá ngoài từ sớm là một phần quan trọng của kỹ thuật tạo bắp.",
+      "parts": [
+        [
+          "Chọn luống và trồng cây con",
+          "Chọn thời vụ mát phù hợp với giống. Nhiệt độ cao kéo dài có thể làm bắp cuốn kém. Ưu tiên đất thoát nước, giữ ẩm và luân canh với cây ngoài họ cải để giảm nguồn bệnh lưu trong đất.",
+          "Trồng cây có thân chắc, đỉnh sinh trưởng nguyên vẹn. Đặt bầu ngang mặt luống, giữ nõn cao hơn đất và tưới nhẹ quanh gốc. Chừa khoảng cách theo kích thước bắp trưởng thành ghi trên bao giống để các cây có đủ ánh sáng khi tán mở."
+        ],
+        [
+          "Bảo vệ nõn và lá ngoài",
+          "Khi lá còn xòe, lật mặt dưới lá kiểm tra trứng, sâu non và phân sâu. Quan sát cả các lá sát nõn. Một vết ăn nhỏ ở đỉnh sinh trưởng có thể ảnh hưởng đến quá trình cuốn bắp nhiều hơn một lỗ lớn trên lá già.",
+          "Với luống nhỏ, có thể bắt sâu bằng tay và dùng lưới chắn côn trùng từ sớm. Kiểm tra cây trước khi phủ và ghim kín mép lưới. Giữ lại những lá ngoài còn xanh khỏe kể cả khi chúng có vài lỗ nhỏ."
+        ],
+        [
+          "Theo dõi giai đoạn cuốn bắp",
+          "Khi các lá giữa bắt đầu cong vào trong, quan sát độ khép của lá mà không tách nõn. Cây tự cuốn bắp theo đặc tính giống. Buộc chặt lá có thể giữ ẩm trong tán và làm việc kiểm tra sâu bệnh khó hơn.",
+          "Giữ ẩm tương đối đều ở vùng rễ. Bắp gần trưởng thành dễ nứt nếu sau một đợt khô lại nhận nhiều nước khiến lá trong tăng trưởng nhanh. Trước mưa lớn, khơi lại rãnh thoát nước và kiểm tra bắp đã đủ độ chắc để thu chưa."
+        ],
+        [
+          "Thu đúng độ chắc",
+          "Đặt bàn tay lên đỉnh bắp và ấn rất nhẹ. Bắp đạt độ chắc của giống sẽ ít lún hơn bắp còn xốp. Dùng dao sạch cắt dưới bắp và giữ vài lá bao lành để đỡ va chạm khi vận chuyển. Đưa bắp vào nơi râm mát sau thu."
+        ]
+      ],
+      "practice": "Chọn ba cây cùng ngày trồng. Ghi độ xòe của lá ngoài, độ khép của lá giữa và vị trí vết sâu ăn. Sau một tuần, so ảnh để nhận ra cây bắt đầu cuốn bắp.",
+      "source": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-cabbage"
+    },
+    {
+      "cropId": 5,
+      "title": "Từ nốt sần ở rễ đến hạt chắc",
+      "intro": "Ở rễ đậu tương có những nốt nhỏ chứa vi khuẩn cộng sinh. Cây cung cấp năng lượng cho vi khuẩn, còn vi khuẩn chuyển nitơ trong không khí thành dạng cây sử dụng được. Muốn hiểu một ruộng đậu sinh trưởng yếu, hãy quan sát cả phần nằm dưới đất.",
+      "parts": [
+        [
+          "Gieo hạt và tạo môi trường cho rễ",
+          "Chọn giống thích hợp với độ dài ngày và mùa vụ của vùng. Hạt cần nước để nảy mầm nhưng cũng cần oxy để hô hấp. Nếu đất còn nhão sau mưa, chờ đất đủ ráo rồi mới gieo để giảm nguy cơ hạt thối.",
+          "Ở ruộng chưa từng trồng đậu tương, cân nhắc sử dụng chế phẩm vi khuẩn nốt sần chuyên dùng cho đậu tương theo hướng dẫn trên nhãn. Giữ chế phẩm tránh nắng, xử lý hạt đúng thời điểm vì vi khuẩn sống dễ giảm sức sống khi bị nóng và khô."
+        ],
+        [
+          "Kiểm tra khả năng cố định đạm",
+          "Gần lúc bắt đầu ra hoa, dùng xẻng nhỏ đào cả bầu đất quanh vài cây đại diện. Ngâm và rửa nhẹ đất bám trên rễ. Nhổ giật thân dễ làm đứt rễ bên và mất các nốt sần, khiến ta đánh giá thấp số nốt thực tế.",
+          "Bổ đôi vài nốt lớn. Phần trong màu hồng thường cho thấy nốt đang cố định đạm tích cực nhờ sự hiện diện của leghemoglobin. Nốt trắng có thể còn non. Hãy so sánh nhiều cây và kiểm tra lại sau một thời gian trước khi kết luận cả ruộng đang thiếu đạm."
+        ],
+        [
+          "Giữ hoa, quả và nuôi hạt",
+          "Khi cây ra hoa và hình thành quả, thiếu nước có thể làm tăng rụng hoa, quả non. Khi hạt lớn, thiếu nước lại làm giảm độ đầy của hạt. Kiểm tra đất ở vùng rễ, nhất là trên gò cao, thay vì chỉ nhìn màu lá lúc trưa.",
+          "Sau mưa, tháo nước khỏi chỗ trũng. Đất ngập làm giảm lượng oxy cho rễ và cản trở hoạt động của nốt sần. Nếu cây ở vùng trũng vàng hơn, đối chiếu tình trạng rễ và nốt sần với cây ở vị trí thoát nước tốt."
+        ],
+        [
+          "Thu hạt và hạn chế rơi vãi",
+          "Với đậu tương lấy hạt khô, theo dõi màu quả chuyển sang màu chín của giống và lá rụng tự nhiên. Mở thử quả ở nhiều tầng để kiểm tra độ cứng của hạt. Khi quả đã khô giòn, chậm thu hoặc đảo cây mạnh dễ làm quả tách vỏ và hạt rơi xuống đất."
+        ]
+      ],
+      "practice": "Đào mẫu ở hai vị trí có độ ẩm khác nhau khi được phép lấy mẫu. Chụp bộ rễ, ghi màu bên trong nốt sần và màu lá. Đặt hai ảnh cạnh nhau để so sánh.",
+      "source": "https://blog-fruit-vegetable-ipm.extension.umn.edu/2022/01/rhizobia-inoculation-for-organic.html"
+    }
+  ],
+  "exercises": [
+    {
+      "id": 0,
+      "cropId": 0,
+      "question": "Mở nhẹ một lá lúa bị cuốn, bạn thấy tơ mảnh, phân sâu và vệt bạc mới. Nguyên nhân nào phù hợp nhất?",
+      "answers": [
+        "Lá mất nước tạm thời lúc trưa",
+        "Sâu cuốn lá đang gây hại",
+        "Rễ bị vùi sâu khi cấy"
+      ],
+      "correct": 1,
+      "why": "Sâu dùng tơ kéo mép lá rồi ăn phần xanh, để lại lớp biểu bì trắng bạc. Nắng nóng cũng có thể làm lá cuộn nhưng không tạo tơ và phân sâu. Hãy kiểm tra thêm vài khóm để xác định phạm vi bị hại."
+    },
+    {
+      "id": 1,
+      "cropId": 0,
+      "question": "Một góc ruộng ngập mạ trong khi gò bên cạnh vẫn khô. Trước vụ cấy tiếp theo, nên ưu tiên việc gì?",
+      "answers": [
+        "San lại mặt ruộng và kiểm tra bờ",
+        "Cấy sâu hơn ở cả hai vị trí",
+        "Tăng lượng nước cho toàn ruộng"
+      ],
+      "correct": 0,
+      "why": "Mặt ruộng chênh cao khiến cùng một mực nước tạo độ ngập khác nhau. San bằng giúp cấp nước đều. Nếu chỉ tăng nước để ngập gò, mạ ở chỗ trũng càng dễ bị ngập."
+    },
+    {
+      "id": 2,
+      "cropId": 0,
+      "question": "Ruộng lúa vừa bước vào giai đoạn trổ. Vì sao cần đặc biệt tránh thiếu nước lúc này?",
+      "answers": [
+        "Để cây hình thành thêm nhiều nhánh mới",
+        "Để tất cả hạt trên bông chín cùng lúc",
+        "Để quá trình thụ phấn và hình thành hạt diễn ra thuận lợi"
+      ],
+      "correct": 2,
+      "why": "Ở giai đoạn trổ, hoa lúa đang nở và thụ phấn. Thiếu nước có thể làm tăng tỷ lệ hạt lép. Số nhánh hình thành chủ yếu ở giai đoạn trước đó."
+    },
+    {
+      "id": 3,
+      "cropId": 1,
+      "question": "Một số đoạn trên hàng ngô không mọc sau mưa. Bạn nên kiểm tra gì trước khi gieo dặm?",
+      "answers": [
+        "Bới nhẹ vài điểm để xem hạt và lớp đất mặt",
+        "Tưới đẫm tất cả các đoạn trống",
+        "Gieo thêm hạt sâu hơn lớp hạt cũ"
+      ],
+      "correct": 0,
+      "why": "Hạt khô, hạt thối và mầm bị lớp váng cản trở đều có thể để lại khoảng trống. Kiểm tra trước giúp chọn đúng cách xử lý. Tưới thêm vào chỗ đã úng có thể làm hạt tiếp tục thối."
+    },
+    {
+      "id": 4,
+      "cropId": 1,
+      "question": "Cờ ngô đã tung gần hết phấn thì râu mới ló sau đợt hạn. Bắp có nguy cơ gặp vấn đề gì?",
+      "answers": [
+        "Hạt mọc thêm thành nhiều hàng",
+        "Bắp khuyết hạt vì râu nhận được ít phấn",
+        "Rễ chống ngừng phát triển ngay khi râu xuất hiện"
+      ],
+      "correct": 1,
+      "why": "Mỗi sợi râu nối với một noãn. Khi râu xuất hiện muộn, thời gian trùng với lúc cờ tung phấn bị rút ngắn. Noãn không được thụ tinh sẽ không tạo hạt."
+    },
+    {
+      "id": 5,
+      "cropId": 1,
+      "question": "Bạn thu ngô để ăn tươi. Dấu hiệu nào phù hợp nhất khi kiểm tra bắp?",
+      "answers": [
+        "Hạt cứng, chân hạt đã có lớp đen",
+        "Râu mới nhú, bắp còn nhỏ",
+        "Hạt căng, bấm nhẹ thấy dịch sữa"
+      ],
+      "correct": 2,
+      "why": "Ở giai đoạn sữa, hạt đã căng nhưng còn mềm, phù hợp để ăn tươi. Lớp đen ở chân hạt thường báo hiệu chín sinh lý, muộn hơn thời điểm thu ngô ăn tươi."
+    },
+    {
+      "id": 6,
+      "cropId": 2,
+      "question": "Sau thu hoạch cà phê vối, nên ưu tiên giữ cành nào để chuẩn bị cho vụ sau?",
+      "answers": [
+        "Cành khô từng cho nhiều quả",
+        "Cành mọc chéo vào giữa tán rậm",
+        "Cành khỏe hướng ra khoảng trống, còn nhiều đốt mới"
+      ],
+      "correct": 2,
+      "why": "Những đốt mới chưa mang quả có thể hình thành hoa cho vụ sau. Giữ cành khỏe nhận đủ sáng giúp duy trì phần tán có khả năng cho quả."
+    },
+    {
+      "id": 7,
+      "cropId": 2,
+      "question": "Đầu mùa khô, hai vườn cà phê cạnh nhau có mầm hoa phát triển khác nhau. Căn cứ nào hữu ích nhất để chọn thời điểm tưới đầu?",
+      "answers": [
+        "Ngày tưới của vườn bên cạnh",
+        "Độ phát triển của mầm hoa, độ ẩm đất và dự báo mưa",
+        "Số quả đã thu hoạch trong vụ trước"
+      ],
+      "correct": 1,
+      "why": "Khi mầm đã mẩy và chuyển trắng ngà, nước có thể kích thích hoa nở tập trung. Tưới khi nhiều mầm còn non dễ làm hoa nở nhiều đợt. Cần kết hợp tình trạng cây và đất để tránh kéo dài hạn quá mức."
+    },
+    {
+      "id": 8,
+      "cropId": 2,
+      "question": "Tưới cà phê trên đất dốc, nước chảy xuống chân đồi trong khi đất dưới tán vẫn khô. Nên điều chỉnh thế nào?",
+      "answers": [
+        "Chia lượng nước thành các đợt ngắn, có thời gian cho nước thấm",
+        "Tăng lưu lượng để tưới xong nhanh hơn",
+        "Dồn nước vào sát thân cây"
+      ],
+      "correct": 0,
+      "why": "Khi tốc độ cấp nước vượt khả năng thấm của đất, nước chảy tràn. Chia đợt giúp nước thấm dần vào vùng rễ. Sau tưới, kiểm tra đất dưới lớp phủ ở vài điểm quanh tán."
+    },
+    {
+      "id": 9,
+      "cropId": 3,
+      "question": "Sau nhiều ngày khô, một trận mưa lớn khiến quả cà chua nứt quanh cuống. Biện pháp nào giúp giảm tái diễn?",
+      "answers": [
+        "Chỉ tưới khi lá đã héo rõ",
+        "Giữ ẩm đều bằng lớp phủ và tưới chậm quanh rễ",
+        "Tỉa hết lá che các chùm quả"
+      ],
+      "correct": 1,
+      "why": "Sau thời gian khô, quả có thể hút nước và tăng kích thước nhanh hơn sức giãn của vỏ. Giữ ẩm ổn định làm giảm dao động này. Tỉa quá nhiều lá còn làm quả dễ cháy nắng."
+    },
+    {
+      "id": 10,
+      "cropId": 3,
+      "question": "Quả non có vết lõm nâu đen ở đầu đối diện cuống dù đất có canxi. Nên kiểm tra gì trước?",
+      "answers": [
+        "Độ ẩm đất và tình trạng bộ rễ",
+        "Độ cao của cọc đỡ",
+        "Số lá đã che nắng cho quả"
+      ],
+      "correct": 0,
+      "why": "Vị trí tổn thương gợi ý thối đáy quả. Canxi di chuyển đến quả cùng dòng nước. Đất lúc khô lúc ướt hoặc rễ bị tổn thương có thể hạn chế quá trình này dù đất có canxi."
+    },
+    {
+      "id": 11,
+      "cropId": 3,
+      "question": "Vì sao nên hạn chế tỉa mạnh chồi nách ở giống cà chua sinh trưởng hữu hạn?",
+      "answers": [
+        "Vì mọi chồi nách đều bảo vệ rễ",
+        "Vì giống này không cần ánh sáng trong tán",
+        "Vì có thể cắt mất cành mang hoa và làm giảm số chùm quả"
+      ],
+      "correct": 2,
+      "why": "Giống hữu hạn có số chùm hoa giới hạn trên các thân và cành. Tỉa mạnh có thể làm mất một phần năng suất. Ưu tiên loại lá bệnh và lá sát đất, giữ đủ lá khỏe che quả."
+    },
+    {
+      "id": 12,
+      "cropId": 4,
+      "question": "Bắp cải bắt đầu cuốn. Vài lá ngoài còn xanh nhưng có lỗ nhỏ. Nên xử lý thế nào?",
+      "answers": [
+        "Cắt hết lá ngoài để dồn dinh dưỡng vào bắp",
+        "Buộc chặt toàn bộ lá quanh nõn",
+        "Giữ lá xanh, kiểm tra mặt dưới lá và vùng nõn"
+      ],
+      "correct": 2,
+      "why": "Lá ngoài quang hợp và cung cấp chất hữu cơ cho lá trong. Lỗ nhỏ chưa làm mất toàn bộ chức năng của lá. Kiểm tra nõn giúp phát hiện sớm sâu có thể làm hỏng đỉnh sinh trưởng."
+    },
+    {
+      "id": 13,
+      "cropId": 4,
+      "question": "Sau một đợt khô, dự báo sắp mưa lớn. Bắp đã gần đạt độ chắc để thu. Nên làm gì?",
+      "answers": [
+        "Khơi rãnh thoát nước và thu những bắp đã đủ chắc",
+        "Chặn rãnh để giữ toàn bộ nước mưa",
+        "Bóc lớp lá bao để bắp khô nhanh hơn"
+      ],
+      "correct": 0,
+      "why": "Khi hút nhiều nước đột ngột, lá trong tăng trưởng nhanh có thể làm bắp nứt. Thoát nước tốt và thu đúng độ chắc giúp hạn chế thiệt hại."
+    },
+    {
+      "id": 14,
+      "cropId": 4,
+      "question": "Dấu hiệu nào cho thấy bắp cải đã đủ chắc để cân nhắc thu hoạch?",
+      "answers": [
+        "Lá giữa mới bắt đầu cong vào trong",
+        "Bắp ít lún khi ấn nhẹ và đạt kích thước đặc trưng của giống",
+        "Lá ngoài vừa chạm vào cây bên cạnh"
+      ],
+      "correct": 1,
+      "why": "Lá giữa cong vào là dấu hiệu bắt đầu cuốn. Khi các lá trong đã xếp khít, bắp sẽ chắc hơn. Độ lớn của tán ngoài phụ thuộc cả khoảng cách trồng nên không đủ để xác định ngày thu."
+    },
+    {
+      "id": 15,
+      "cropId": 5,
+      "question": "Muốn kiểm tra nốt sần của đậu tương khi bắt đầu ra hoa, bạn lấy mẫu thế nào?",
+      "answers": [
+        "Đào cả bầu đất rồi ngâm và rửa nhẹ quanh rễ",
+        "Nắm thân và nhổ nhanh khỏi đất",
+        "Cắt bỏ rễ bên trước khi quan sát"
+      ],
+      "correct": 0,
+      "why": "Nốt sần có thể nằm trên các rễ bên dễ đứt. Đào cả bầu rồi rửa nhẹ giúp giữ lại nhiều nốt hơn, tránh đánh giá thấp khả năng cộng sinh của cây."
+    },
+    {
+      "id": 16,
+      "cropId": 5,
+      "question": "Khi bổ đôi vài nốt sần lớn, bạn thấy phần trong màu hồng. Điều này thường gợi ý gì?",
+      "answers": [
+        "Rễ đang thiếu nước nghiêm trọng",
+        "Nốt sần đang cố định đạm tích cực",
+        "Cây đã bước vào giai đoạn chín hạt"
+      ],
+      "correct": 1,
+      "why": "Sắc hồng thường do leghemoglobin, chất giúp điều hòa oxy trong nốt sần để vi khuẩn cố định đạm. Cần xem nhiều nốt trên nhiều cây vì nốt trắng có thể chỉ là nốt còn non."
+    },
+    {
+      "id": 17,
+      "cropId": 5,
+      "question": "Sau mưa, đậu tương ở chỗ trũng vàng hơn cây trên gò. Đất vẫn đọng nước. Nên ưu tiên việc gì?",
+      "answers": [
+        "Gieo thêm hạt vào chỗ trũng ngay",
+        "Bón thêm đạm khi đất vẫn ngập",
+        "Khơi đường thoát nước rồi so sánh rễ và nốt sần ở hai vị trí"
+      ],
+      "correct": 2,
+      "why": "Đất ngập làm giảm oxy quanh rễ và cản trở hoạt động của nốt sần. Tháo nước xử lý nguyên nhân trước mắt. So sánh hai vị trí giúp kiểm tra giả thuyết trước khi quyết định bón phân."
+    }
+  ],
+  "pests": [
+    {
+      "cropId": 0,
+      "symptoms": [
+        "lá cuốn",
+        "lá bị cuốn",
+        "cuốn lá",
+        "vệt bạc",
+        "vệt trắng",
+        "tơ mảnh"
+      ],
+      "label": "Nghi sâu cuốn lá",
+      "impact": "Vết ăn làm mất một phần diện tích lá xanh.",
+      "action": "Mở nhẹ lá và kiểm tra tơ, phân sâu, vết ăn mới ở nhiều khóm. Lá cuộn khi nắng nóng còn có thể do mất nước."
+    },
+    {
+      "cropId": 1,
+      "symptoms": [
+        "khuyết hạt",
+        "thiếu hạt",
+        "râu khô",
+        "râu ra muộn"
+      ],
+      "label": "Thụ phấn không đồng đều",
+      "impact": "Một số noãn có thể không hình thành hạt.",
+      "action": "So sánh ngày tung phấn và ngày phun râu, kiểm tra độ ẩm khi cờ nhú."
+    },
+    {
+      "cropId": 2,
+      "symptoms": [
+        "hoa nở nhiều đợt",
+        "nở không đều",
+        "nở rải rác"
+      ],
+      "label": "Hoa nở không đồng loạt",
+      "impact": "Quả có thể chín thành nhiều đợt.",
+      "action": "Kiểm tra độ phát triển của mầm, độ ẩm đất và lịch mưa trước khi tưới."
+    },
+    {
+      "cropId": 3,
+      "symptoms": [
+        "nứt quả",
+        "quả nứt",
+        "nứt quanh cuống"
+      ],
+      "label": "Nứt quả",
+      "impact": "Vết nứt tạo đường cho vi sinh vật xâm nhập.",
+      "action": "Kiểm tra độ ẩm đất sau mưa và tưới. Phủ luống để hạn chế dao động độ ẩm."
+    },
+    {
+      "cropId": 3,
+      "symptoms": [
+        "thối đáy",
+        "lõm nâu",
+        "đen đáy"
+      ],
+      "label": "Nghi thối đáy quả",
+      "impact": "Quả có thể hỏng ở đầu đối diện cuống.",
+      "action": "Kiểm tra tình trạng rễ và lịch tưới trước khi cân nhắc bổ sung dinh dưỡng."
+    },
+    {
+      "cropId": 4,
+      "symptoms": [
+        "nứt bắp",
+        "bắp nứt",
+        "bắp bị nứt"
+      ],
+      "label": "Nứt bắp",
+      "impact": "Lá trong phát triển nhanh có thể làm vỡ bắp.",
+      "action": "Kiểm tra thoát nước và thu những bắp đã đủ chắc trước mưa lớn."
+    },
+    {
+      "cropId": 5,
+      "symptoms": [
+        "lá vàng",
+        "vàng lá",
+        "ngập nước",
+        "đọng nước"
+      ],
+      "label": "Kiểm tra úng vùng rễ",
+      "impact": "Thiếu oxy có thể ảnh hưởng hoạt động của nốt sần.",
+      "action": "Nếu đất còn ngập, khơi đường thoát nước. So sánh rễ và nốt sần trên gò và chỗ trũng."
+    }
+  ],
+  "seasons": [],
+  "cropJournals": [],
+  "submissions": []
+}

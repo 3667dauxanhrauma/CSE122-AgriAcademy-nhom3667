@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="vi"><head><link rel="stylesheet" href="../css/fonts.css"><link rel="stylesheet" href="../css/icons.css">
+  <meta charset="utf-8">
+  <meta name="kombai-design-canvas" content="true">
+
+
+
+
+
+
+  <style>html, body { margin: 0; padding: 0; } #root { display: contents; }</style>
+</head><body>
+  <div id="root"><style>
+
+
+:root{
+  --side:#0A2A1B;--side-pick:#123A28;--side-on:#1C4C34;
+  --bg:#EFF4E9;--card:#fff;--line:#DCE4D6;--line-soft:#E9EFE3;
+  --ink:#14261C;--ink2:#566B5E;--ink3:#87978D;
+  --brand:#1F7A50;--brand-dk:#14573A;--brand-soft:#E6F4EB;
+  --amber-bg:#FFF1D2;--amber-ink:#6C4E1E;--red-bg:#FBE7E2;--red-ink:#8B3F33;
+  --ok-bg:#E2F5E6;--ok-ink:#205034;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'VN',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+i{font-size:18px;line-height:1}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+a{color:inherit;text-decoration:none}
+.app{display:flex;height:1000px;overflow:hidden}
+/* ---------- sidebar ---------- */
+.side{width:236px;flex:0 0 236px;background:var(--side);display:flex;flex-direction:column;color:#D8E7DE}
+.brand{display:flex;align-items:center;gap:10px;padding:16px 16px 12px}
+.brand-mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(150deg,#2E9C68,#166E46);display:grid;place-items:center;color:#EAF7EE;font-size:21px;box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.brand-txt strong{display:block;font-size:15px;font-weight:700;color:#fff;letter-spacing:-.01em}
+.brand-txt span{display:block;font-size:9.5px;letter-spacing:.13em;color:#7FA794;margin-top:3px;font-weight:600}
+.season{margin:6px 12px 4px;padding:10px;border-radius:12px;border:1px solid rgba(255,255,255,.11);background:rgba(255,255,255,.055)}
+.season-label{display:block;font-size:9.5px;letter-spacing:.13em;font-weight:600;color:#7FA794;margin-bottom:7px}
+.season-pick{display:flex;align-items:center;gap:9px;width:100%;text-align:left}
+.crop-ico{width:30px;height:30px;flex:0 0 30px;border-radius:9px;background:rgba(255,255,255,.12);display:grid;place-items:center;color:#BFE6CE;font-size:17px}
+.season-pick strong{display:block;font-size:12.5px;font-weight:600;color:#fff;white-space:nowrap}
+.season-pick small{display:block;font-size:10.5px;color:#9CBEA9;margin-top:2px;white-space:nowrap}
+.season-pick .ti-chevron-down{margin-left:auto;font-size:15px;color:#9CBEA9}
+.nav{padding-bottom:8px}
+.nav-label{font-size:9.5px;letter-spacing:.13em;font-weight:600;color:#6E9581;padding:14px 16px 6px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 16px;font-size:13.5px;font-weight:500;color:#C2D6C9;line-height:1.35}
+.nav-item i{font-size:18px;color:#93B7A2}
+.nav-item:hover{background:rgba(255,255,255,.05);color:#fff}
+.nav-item.on{background:var(--side-on);color:#fff;font-weight:600;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.nav-item.on i{color:#A8E6C0}
+.nav-badge{margin-left:auto;min-width:19px;height:19px;border-radius:6px;background:#D9A32E;color:#241A05;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 5px}
+.side-foot{margin-top:auto;display:flex;align-items:center;gap:10px;padding:14px 16px;border-top:1px solid rgba(255,255,255,.08)}
+.side-foot strong{display:block;font-size:12.5px;font-weight:600;color:#fff}
+.side-foot small{display:block;font-size:10.5px;color:#8FB29F;margin-top:1px}
+/* ---------- topbar ---------- */
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{height:60px;flex:0 0 60px;background:#fff;border-bottom:1px solid var(--line-soft);display:flex;align-items:center;gap:16px;padding:0 22px}
+.search{position:relative;flex:0 1 400px}
+.search i{position:absolute;left:11px;top:9px;font-size:16px;color:var(--ink3)}
+.search input{width:100%;height:36px;border:1px solid var(--line);border-radius:9px;background:#FAFCF8;padding:0 62px 0 34px;font-family:inherit;font-size:13px;color:var(--ink)}
+.search input::placeholder{color:var(--ink3)}
+.search kbd{position:absolute;right:9px;top:9px;height:19px;border:1px solid var(--line);background:#fff;border-radius:5px;font-family:inherit;font-size:10px;font-weight:600;color:var(--ink3);padding:0 5px;display:grid;place-items:center}
+.top-actions{margin-left:auto;display:flex;align-items:center;gap:6px}
+.icon-btn{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;color:#5E7366;position:relative}
+.icon-btn:hover{background:#F1F6EC}
+.icon-btn .dot{position:absolute;top:7px;right:8px;width:6px;height:6px;border-radius:50%;background:#C9563F;border:1.5px solid #fff}
+.ava{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;font-weight:700;background:#DDEBE1;color:#2C513C;letter-spacing:.01em}
+.top-ava{margin-left:6px;background:linear-gradient(150deg,#2C6B4C,#123B27);color:#EAF7EE}
+/* ---------- page ---------- */
+.page{flex:1;overflow-y:auto;padding:24px 28px 28px}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+h1{font-size:26px;font-weight:700;letter-spacing:-.015em;line-height:1.2}
+.page-head p{font-size:13px;color:var(--ink2);margin-top:5px}
+.page-actions{display:flex;gap:8px}
+.btn{height:36px;padding:0 13px;border-radius:9px;border:1px solid var(--line);background:#fff;font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;gap:7px;color:var(--ink);box-shadow:0 1px 1px rgba(10,42,27,.03)}
+.btn i{font-size:16px;color:#587467}
+.btn:hover{border-color:#C3D3BE}
+.btn.primary{background:var(--brand-dk);border-color:var(--brand-dk);color:#fff}
+.btn.primary i{color:#CDEEDB}
+.btn.primary:hover{background:#0F4630}
+.btn.sm{height:30px;font-size:12px;padding:0 10px;border-radius:8px}
+.btn.sm i{font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 2px rgba(10,42,27,.03),0 14px 30px -26px rgba(10,42,27,.5)}
+/* season */
+.season-card{padding:18px 20px 16px;margin-top:18px}
+.season-top{display:flex;align-items:flex-start;gap:14px}
+.crop-badge{width:44px;height:44px;flex:0 0 44px;border-radius:12px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-size:22px;border:1px solid #CFE7D7}
+.season-id h2{font-size:17px;font-weight:700;letter-spacing:-.01em}
+.season-id p{font-size:12.5px;color:var(--ink2);margin-top:4px}
+.season-id p b{font-weight:600;color:#31483A}
+.season-day{margin-left:auto;text-align:right;display:flex;flex-direction:column;align-items:flex-end}
+.season-day strong{font-size:27px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.season-day span{font-size:12px;color:var(--ink2);margin-top:3px}
+.season-day small{font-size:11.5px;color:var(--brand);font-weight:600;margin-top:6px;background:var(--brand-soft);padding:3px 8px;border-radius:6px}
+.phases{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:16px;border-top:1px solid var(--line-soft);padding-top:14px}
+.phase{padding-right:10px}
+.phase:last-child{padding-right:0}
+.ph-name{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--ink2)}
+.ph-name .ti-check{font-size:13px;color:var(--brand)}
+.phase.cur .ph-name{color:var(--brand-dk);font-weight:700}
+.phase.next .ph-name{color:var(--ink3)}
+.track{height:4px;border-radius:3px;background:#E4EADF;margin:8px 0 7px;position:relative;overflow:visible}
+.track span{position:absolute;left:0;top:0;height:4px;border-radius:3px;background:var(--brand)}
+.phase.next .track{background:#E9EDE4}
+.phase.cur .track span::after{content:"";position:absolute;right:-4px;top:-3px;width:10px;height:10px;border-radius:50%;background:#fff;border:2.5px solid var(--brand)}
+.ph-date{font-size:11px;color:var(--ink3);white-space:nowrap}
+.phase.cur .ph-date{color:var(--ink2)}
+/* grid */
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 338px;gap:16px;margin-top:16px;align-items:start}
+.col-main,.col-side{display:flex;flex-direction:column;gap:16px;min-width:0}
+.card-h{display:flex;align-items:center;gap:9px;padding:14px 18px;border-bottom:1px solid var(--line-soft)}
+.card-h .t{font-size:14.5px;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+.card-h .t i{font-size:17px;color:#6E8B7A}
+.card-h .r{margin-left:auto;display:flex;align-items:center;gap:8px}
+.meta{font-size:11.5px;color:var(--ink3)}
+.link{font-size:12px;font-weight:600;color:var(--brand-dk);display:inline-flex;align-items:center;gap:4px}
+.link i{font-size:14px}
+.chip{height:21px;padding:0 7px;border-radius:6px;font-size:11px;font-weight:600;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.chip.warn{background:var(--amber-bg);color:var(--amber-ink)}
+.chip.bad{background:var(--red-bg);color:var(--red-ink)}
+.chip.ok{background:var(--ok-bg);color:var(--ok-ink)}
+.chip.mute{background:#F0F3EC;color:#5F7266}
+.chip.count{background:#F1F6EC;color:#3E5B4A;border:1px solid #E2EAD9}
+/* queue */
+.q-row{display:flex;align-items:center;gap:12px;padding:13px 18px;border-top:1px solid var(--line-soft)}
+.q-row:first-of-type{border-top:none}
+.q-ico{width:32px;height:32px;flex:0 0 32px;border-radius:9px;background:#F4F8F0;border:1px solid var(--line-soft);display:grid;place-items:center;color:#4F7A5F;font-size:17px}
+.q-body{min-width:0}
+.q-body strong{display:block;font-size:13.5px;font-weight:600}
+.q-body span{display:block;font-size:11.5px;color:var(--ink2);margin-top:2px}
+.q-act{margin-left:auto;display:flex;gap:7px;align-items:center;flex:0 0 auto}
+/* journal list */
+.j-row{display:flex;align-items:center;gap:11px;padding:11px 18px;border-top:1px solid var(--line-soft)}
+.j-row:first-of-type{border-top:none}
+.j-name{font-size:13px;font-weight:600;line-height:1.35}
+.j-meta{font-size:11.5px;color:var(--ink2);margin-top:2px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.j-meta .sep{width:1px;height:10px;background:#D8E2D3}
+.j-time{margin-left:auto;text-align:right;flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.j-time b{font-size:11.5px;font-weight:600;color:var(--ink2);line-height:1.2}
+.j-time small{font-size:11px;color:var(--ink3)}
+.j-state{display:flex;align-items:center;gap:6px}
+/* progress */
+.p-row{display:flex;align-items:center;gap:10px;padding:10px 18px;border-top:1px solid var(--line-soft)}
+.p-row:first-of-type{border-top:none}
+.p-name{font-size:12.5px;font-weight:600}
+.p-date{font-size:11px;color:var(--ink3);margin-top:1px}
+.p-val{margin-left:auto;display:flex;align-items:center;gap:8px}
+.p-num{font-size:15px;font-weight:700;letter-spacing:-.01em;min-width:22px;text-align:right}
+.p-sub{background:#FAFCF7;padding-left:32px}
+.p-sub .p-name{font-weight:500;color:var(--ink2);font-size:12px}
+/* support */
+.s-row{display:flex;align-items:center;gap:10px;padding:11px 18px;border-top:1px solid var(--line-soft)}
+.s-row:first-of-type{border-top:none}
+.s-body{min-width:0}
+.s-body strong{display:block;font-size:12.5px;font-weight:600}
+.s-body span{display:block;font-size:11px;color:var(--ink2);margin-top:2px;line-height:1.4}
+.s-row .btn{margin-left:auto;flex:0 0 auto}
+.foot-link{padding:10px 18px;border-top:1px solid var(--line-soft);display:flex;align-items:center;justify-content:center}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:#D3DECB;border-radius:6px;border:3px solid var(--bg)}
+::-webkit-scrollbar-track{background:transparent}
+</style>
+<div class="app">
+<aside class="side">
+<div class="brand">
+<span class="brand-mark"><i class="ti ti-plant-2"></i></span>
+<div class="brand-txt"><strong>AgriAcademy</strong><span>NÔNG NGHIỆP · CSE122</span></div>
+</div>
+<div class="season">
+<span class="season-label">VỤ ĐANG XEM</span>
+<button class="season-pick">
+<span class="crop-ico"><i class="ti ti-plant-2"></i></span>
+<span><strong>Lúa — Đông Xuân</strong><small>Ngày 56/125 · Đẻ nhánh</small></span>
+<i class="ti ti-chevron-down"></i>
+</button>
+</div>
+<nav class="nav">
+<p class="nav-label">GIẢNG DẠY</p>
+<a class="nav-item on"><i class="ti ti-layout-dashboard"></i>Tổng quan lớp</a>
+<a class="nav-item"><i class="ti ti-users"></i>Lớp CSE122</a>
+<a class="nav-item"><i class="ti ti-notebook"></i>Bài giảng</a>
+<a class="nav-item"><i class="ti ti-clipboard-text"></i>Bài tập</a>
+<a class="nav-item"><i class="ti ti-checklist"></i>Duyệt &amp; chấm<span class="nav-badge">8</span></a>
+<p class="nav-label">HỌC LIỆU</p>
+<a class="nav-item"><i class="ti ti-plant"></i>Hồ sơ cây trồng</a>
+<a class="nav-item"><i class="ti ti-bug"></i>Thư viện sâu bệnh</a>
+<p class="nav-label">BÁO CÁO</p>
+<a class="nav-item"><i class="ti ti-chart-line"></i>Tiến độ lớp</a>
+<a class="nav-item"><i class="ti ti-history"></i>Nhật ký hoạt động</a>
+</nav>
+<div class="side-foot">
+<div class="ava" style="background:#1D5238;color:#D8F0E1">TM</div>
+<div><strong>TS. Nguyễn Thị Mai</strong><small>Giảng viên · CSE122</small></div>
+</div>
+</aside>
+<div class="main">
+<header class="topbar">
+<div class="search">
+<i class="ti ti-search"></i>
+<input aria-label="Tìm sinh viên, nhật ký, bài nộp" placeholder="Tìm sinh viên, nhật ký, bài nộp" type="search" value=""/>
+<kbd>Ctrl K</kbd>
+</div>
+<div class="top-actions">
+<button aria-label="Thông báo" class="icon-btn" title="Thông báo"><i class="ti ti-bell"></i><span class="dot"></span></button>
+<button aria-label="Trợ giúp" class="icon-btn" title="Trợ giúp"><i class="ti ti-help-circle"></i></button>
+<div class="ava top-ava" title="TS. Nguyễn Thị Mai">TM</div>
+</div>
+</header>
+<main class="page">
+<div class="page-head">
+<div>
+<h1>Tổng quan lớp</h1>
+<p>CSE122 · 32 sinh viên · Học kỳ 2 · 2025–2026</p>
+</div>
+<div class="page-actions">
+<button class="btn"><i class="ti ti-file-download"></i>Xuất báo cáo</button>
+<button class="btn primary"><i class="ti ti-plus"></i>Giao bài tập</button>
+</div>
+</div>
+<section class="season-card card">
+<div class="season-top">
+<span class="crop-badge"><i class="ti ti-plant-2"></i></span>
+<div class="season-id">
+<h2>Vụ Lúa — Đông Xuân 2026</h2>
+<p>Lớp <b>CSE122</b> · Sinh viên <b>32</b> · Vùng <b>Đồng bằng sông Hồng</b> · Ô thực hành <b>8 ô · 500 m²/ô</b> · Giảng viên <b>TS. Nguyễn Thị Mai</b></p>
+</div>
+<div class="season-day">
+<strong>56/125</strong>
+<span>ngày của vụ</span>
+<small>Giai đoạn đẻ nhánh · ngày 34/53</small>
+</div>
+</div>
+<div class="phases">
+<div class="phase done">
+<div class="ph-name"><i class="ti ti-check"></i>Mạ</div>
+<div class="track"><span style="width:100%"></span></div>
+<div class="ph-date">20/01 – 11/02</div>
+</div>
+<div class="phase cur">
+<div class="ph-name">Đẻ nhánh</div>
+<div class="track"><span style="width:64%"></span></div>
+<div class="ph-date">12/02 – 05/04 · 96 bản ghi</div>
+</div>
+<div class="phase next">
+<div class="ph-name">Làm đòng</div>
+<div class="track"><span style="width:0"></span></div>
+<div class="ph-date">06/04 – 25/04</div>
+</div>
+<div class="phase next">
+<div class="ph-name">Trổ – chín</div>
+<div class="track"><span style="width:0"></span></div>
+<div class="ph-date">26/04 – 15/05</div>
+</div>
+<div class="phase next">
+<div class="ph-name">Thu hoạch</div>
+<div class="track"><span style="width:0"></span></div>
+<div class="ph-date">16/05 – 25/05</div>
+</div>
+</div>
+</section>
+<div class="grid">
+<div class="col-main">
+<section class="card">
+<div class="card-h">
+<span class="t"><i class="ti ti-inbox"></i>Hàng đợi cần xử lý</span>
+<div class="r"><span class="meta">Cập nhật 17/03 · 08:10</span><span class="chip warn">11 mục</span></div>
+</div>
+<div class="q-row">
+<span class="q-ico"><i class="ti ti-file-text"></i></span>
+<div class="q-body">
+<strong>6 nhật ký chờ duyệt</strong>
+<span>Sớm nhất 13/03 · 4 sinh viên · 1 bản ghi thiếu ảnh</span>
+</div>
+<div class="q-act">
+<button class="btn sm">Xem hàng đợi</button>
+<button class="btn sm primary"><i class="ti ti-check"></i>Duyệt ngay</button>
+</div>
+</div>
+<div class="q-row">
+<span class="q-ico"><i class="ti ti-clipboard-text"></i></span>
+<div class="q-body">
+<strong>2 bài tập sắp hạn</strong>
+<span>Bài 21 · hạn 19/03 · 28/32 đã nộp   Bài 22 · hạn 22/03 · 12/32 đã nộp</span>
+</div>
+<div class="q-act"><button class="btn sm">Xem bài nộp</button></div>
+</div>
+<div class="q-row">
+<span class="q-ico"><i class="ti ti-message-circle"></i></span>
+<div class="q-body">
+<strong>3 câu hỏi chẩn đoán chưa trả lời</strong>
+<span>Gửi từ 12/03 · 2 câu về sâu cuốn lá · 1 câu về đạo ôn</span>
+</div>
+<div class="q-act"><button class="btn sm">Trả lời</button></div>
+</div>
+</section>
+<section class="card">
+<div class="card-h">
+<span class="t"><i class="ti ti-file-text"></i>Nhật ký chờ duyệt</span>
+<div class="r"><a class="link" href="#">Tất cả 6 <i class="ti ti-arrow-right"></i></a></div>
+</div>
+<div class="j-row">
+<div class="ava">ĐA</div>
+<div style="min-width:0">
+<div class="j-name">Trần Huy Đức An · Bón phân đợt 1</div>
+<div class="j-meta"><span>Đẻ nhánh</span><span class="sep"></span><span>10 kg NPK 16-16-8 / 500 m²</span><span class="sep"></span><span>1 ảnh</span></div>
+</div>
+<div class="j-time"><b>13/03</b><small>16:42</small></div>
+<div class="j-state"><span class="chip warn">Chờ duyệt</span></div>
+</div>
+<div class="j-row">
+<div class="ava">LH</div>
+<div style="min-width:0">
+<div class="j-name">Lê Thị Hoa · Tưới nước ruộng</div>
+<div class="j-meta"><span>Đẻ nhánh</span><span class="sep"></span><span>mực nước 4 cm</span><span class="sep"></span><span>0 ảnh</span></div>
+</div>
+<div class="j-time"><b>14/03</b><small>07:10</small></div>
+<div class="j-state"><span class="chip bad">Thiếu ảnh</span></div>
+</div>
+<div class="j-row">
+<div class="ava">MK</div>
+<div style="min-width:0">
+<div class="j-name">Phạm Minh Khoa · Làm cỏ đợt 2</div>
+<div class="j-meta"><span>Đẻ nhánh</span><span class="sep"></span><span>dọn cỏ bờ thửa</span><span class="sep"></span><span>2 ảnh</span></div>
+</div>
+<div class="j-time"><b>15/03</b><small>15:30</small></div>
+<div class="j-state"><span class="chip warn">Chờ duyệt</span></div>
+</div>
+<div class="j-row">
+<div class="ava">VT</div>
+<div style="min-width:0">
+<div class="j-name">Vũ Thu Trang · Kiểm tra sâu bệnh</div>
+<div class="j-meta"><span>Đẻ nhánh</span><span class="sep"></span><span>22/50 khóm bị cuốn</span><span class="sep"></span><span>2 ảnh · có chẩn đoán</span></div>
+</div>
+<div class="j-time"><b>15/03</b><small>09:05</small></div>
+<div class="j-state"><span class="chip warn">Chờ duyệt</span></div>
+</div>
+</section>
+</div>
+<aside class="col-side">
+<section class="card">
+<div class="card-h">
+<span class="t"><i class="ti ti-chart-bar"></i>Tiến độ vụ theo giai đoạn</span>
+<div class="r"><span class="meta">32 SV · 8 ô</span></div>
+</div>
+<div class="p-row">
+<div><div class="p-name">Mạ</div><div class="p-date">20/01 – 11/02</div></div>
+<div class="p-val"><span class="p-num">58</span><span class="chip ok">Đã duyệt</span></div>
+</div>
+<div class="p-row">
+<div><div class="p-name">Đẻ nhánh</div><div class="p-date">12/02 – 05/04</div></div>
+<div class="p-val"><span class="p-num">90</span><span class="chip ok">Đã duyệt</span></div>
+</div>
+<div class="p-row p-sub">
+<div><div class="p-name">Chờ duyệt trong giai đoạn</div></div>
+<div class="p-val"><span class="p-num" style="font-size:13px">6</span><span class="chip warn">Chờ duyệt</span></div>
+</div>
+<div class="p-row">
+<div><div class="p-name">Làm đòng</div><div class="p-date">06/04 – 25/04</div></div>
+<div class="p-val"><span class="p-num" style="color:#9AA99F">0</span><span class="chip mute">Chưa mở</span></div>
+</div>
+<div class="foot-link"><a class="link" href="#">Mở tiến độ lớp <i class="ti ti-arrow-right"></i></a></div>
+</section>
+<section class="card">
+<div class="card-h">
+<span class="t"><i class="ti ti-user-exclamation"></i>Sinh viên cần hỗ trợ</span>
+<div class="r"><span class="meta">3 bạn</span></div>
+</div>
+<div class="s-row">
+<div class="ava">LH</div>
+<div class="s-body"><strong>Lê Thị Hoa</strong><span>2 bản ghi bị yêu cầu bổ sung · 5 ngày chưa ghi</span></div>
+<button class="btn sm">Nhắn</button>
+</div>
+<div class="s-row">
+<div class="ava">MK</div>
+<div class="s-body"><strong>Phạm Minh Khoa</strong><span>3 bản ghi không có ảnh · bài 21 chưa nộp</span></div>
+<button class="btn sm">Nhắn</button>
+</div>
+<div class="s-row">
+<div class="ava">TA</div>
+<div class="s-body"><strong>Bùi Tuấn Anh</strong><span>Mực nước ghi 8 cm, ngoài ngưỡng 3–5 cm</span></div>
+<button class="btn sm">Nhắn</button>
+</div>
+</section>
+</aside>
+</div>
+</main>
+</div>
+</div>
+</div>
+<script src="../js/teacher/dashboard.js"></script></body></html>

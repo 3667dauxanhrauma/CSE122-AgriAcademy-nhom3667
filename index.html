@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgriAcademy · Học nông nghiệp từ đồng ruộng</title>
+<meta name="description" content="Học phần Nông nghiệp. Khám phá cây trồng, theo dõi mùa vụ, soạn bài và quản lý lớp học trong bản demo AgriAcademy.">
+<meta name="theme-color" content="#0c3529"><link rel="icon" href="assets/icon16.png">
+<link rel="stylesheet" href="css/fonts.css"><link rel="stylesheet" href="css/icons.css">
+<link rel="stylesheet" href="css/student.css"><link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/account.css"><link rel="stylesheet" href="css/lessons.css"><link rel="stylesheet" href="css/quiz.css"><link rel="stylesheet" href="css/farm.css"><link rel="stylesheet" href="css/garden.css"><link rel="stylesheet" href="css/workspaces.css"></head><body>
+<div id="session" hidden>
+<a id="workspace"></a>
+<select id="teacher-pages" hidden aria-label="Trang giảng viên"></select>
+<button id="ag-account">Đăng xuất</button>
+</div>
+<div id="course" hidden></div>
+<main id="garden" hidden></main>
+<section id="teacher" hidden><iframe title="Không gian giảng viên" width="1440" height="1000"></iframe></section>
+<section id="admin" hidden>
+<aside>
+<a class="brand" href="#d18"><span><i aria-hidden="true" class="ti ti-plant"></i></span>AgriAcademy</a>
+<small>QUẢN LÝ</small>
+<a href="#admin"><i aria-hidden="true" class="ti ti-layout-dashboard"></i>Quản trị hệ thống</a>
+<a href="#review"><i aria-hidden="true" class="ti ti-bug"></i>Báo cáo sâu bệnh</a>
+<a href="#accounts"><i aria-hidden="true" class="ti ti-users"></i>Quản lý tài khoản</a>
+<a href="#d02"><i aria-hidden="true" class="ti ti-plant-2"></i>Thư viện cây trồng</a>
+<div class="user"><b>QT</b><div>Quản trị viên<small>AgriAcademy</small></div></div>
+</aside>
+<div class="workspace">
+<div class="breadcrumb"><a href="#admin">Không gian quản trị</a><i aria-hidden="true" class="ti ti-chevron-right"></i><b id="crumb"></b></div>
+<div class="room">
+<small>QUẢN TRỊ &nbsp; / &nbsp; VẬN HÀNH</small><h1 id="heading"></h1>
+<div class="numbers">
+<a href="#accounts"><i aria-hidden="true" class="ti ti-users"></i><strong>1.248</strong>Người dùng</a>
+<a href="#review"><i aria-hidden="true" class="ti ti-clipboard-check"></i><strong id="pending">6</strong>Hồ sơ chờ duyệt</a>
+<a href="#d06"><i aria-hidden="true" class="ti ti-calendar"></i><strong>24</strong>Lịch mùa vụ</a>
+<button id="sync"><i aria-hidden="true" class="ti ti-cloud-off"></i><strong id="errors">3</strong>Lỗi đồng bộ</button>
+</div>
+<section id="reports" class="sheet"><div class="tablehead"><h2>Duyệt báo cáo sâu bệnh</h2><select aria-label="Lọc trạng thái" id="filter"><option>Tất cả trạng thái</option><option>Chờ duyệt</option><option>Đã duyệt</option><option>Cần bổ sung</option></select></div>
+<div class="scroller"><table><thead><tr><th>Mã</th><th>Nguồn báo</th><th>Cây trồng</th><th>Thời gian</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody id="rows"></tbody></table></div><a class="all" href="#review">Xem tất cả báo cáo</a></section>
+<section id="users" class="sheet"><div class="tablehead"><h2>Quản lý tài khoản</h2><input id="search" type="search" placeholder="Tìm họ tên hoặc mã" aria-label="Tìm tài khoản"></div>
+<div class="scroller"><table><thead><tr><th>Họ và tên</th><th>Mã</th><th>Vai trò</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody id="people"></tbody></table></div><a class="all" href="#accounts">Xem tất cả tài khoản mẫu</a></section>
+</div></div>
+<dialog id="edit" aria-labelledby="editTitle"><form method="dialog"><h2 id="editTitle"></h2><div id="detail"></div><div class="actions"><button value="cancel">Hủy</button><button id="extra" value="more">Yêu cầu bổ sung</button><button class="primary" value="ok" id="accept">Lưu</button></div></form></dialog>
+</section>
+
+<footer><div class="foot">AgriAcademy · BTL-31 &nbsp; | &nbsp; Bản tương tác sử dụng dữ liệu mẫu</div>
+<details><summary>Nguồn ảnh, giấy phép và thông tin sử dụng AI</summary><h2 id="journal-credits">Ảnh minh họa nhật ký canh tác</h2>18 ảnh từ Wikimedia Commons. Chọn ảnh trong nhật ký để xem toàn khung.
+<a target="_blank" rel="noopener noreferrer" href="https://commons.wikimedia.org/wiki/File:Lapantan.jpg">Ruộng bậc thang ở La Pán Tẩn</a> · jihadv · <a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>
+<a target="_blank" rel="noopener noreferrer" href="https://commons.wikimedia.org/wiki/File:Rice_Paddy_Closeup.jpg">Mạ non trên mặt ruộng ngập nước</a> · Aaron Rentfrew · <a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>
+<a target="_blank" rel="noopener noreferrer" href="https://commons.wikimedia.org/wiki/File:Leafs_of_rice_plant.jpg">Lá lúa trong ánh nắng</a> · Sivabalachandar03 · <a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>
+<a target="_blank" rel="noopener noreferrer" href="https://commons.wikimedia.org/wiki/File:Green_corn_rows_and_waves_of_the_agricultural_fields_(52340666758).jpg">Toàn cảnh ruộng ngô</a> · Jernej Furman from Slovenia · <a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>
+<a target="_blank" rel="noopener noreferrer" href="https://commons.wikimedia.org/wiki/File:Prop_roots_of_Maize_plant.jpg">Rễ chống quanh gốc ngô</a> · Krish Dulal · <a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>
+<a target="_blank" rel="noopener noreferrer" href="https://commons.wikimedia.org/wiki/File:Corn_blooming.jpg">Râu ngô mới nhú</a> · Wilfredo Rodríguez (Wilfredor) · <a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a>
+<a target="_blank" rel="noopener noreferrer" href="https://commons.wikimedia.org/wiki/File:Vietnam_-_coffee_plantation.jpg">Vườn cà phê gần Đà Lạt</a> · P. Hughes · <a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a>
+<a target="_blank" rel="noopener noreferrer" href="https://commons.wikimedia.org/wiki/File:To_cut_branch_of_coffee_tree.jpg">Tỉa cành cà phê vối</a> · DXLINH · <a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>
+<a target="_blank" rel="noopener noreferrer" href="https://commons.wikimedia.org/wiki/File:Flower_Buds_Coffee_Robusta_Coorg_Feb24_D72_25939.jpg">Nụ hoa cà phê vối</a> · Timothy A. Gonsalves · <a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>
+<a target="_blank" rel="noopener noreferrer" href="https://commons.wikimedia.org/wiki/File:Tomatoes_in_the_field_(4648307711).jpg">Luống cà chua phủ màng</a> · Dwight Sipler from Stow, MA, USA · <a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>
+<a target="_blank" rel="noopener noreferrer" href="https://commons.wikimedia.org/wiki/File:Tomato_Support_(5843173257).jpg">Dây đỡ giữa các cọc cà chua</a> · Dwight Sipler from Stow, MA, USA · <a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>
+<a target="_blank" rel="noopener noreferrer" href="https://commons.wikimedia.org/wiki/File:Cracked_tomato_2017_D.jpg">Quả cà chua nứt quanh cuống</a> · Fructibus · <a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a>
+<a target="_blank" rel="noopener noreferrer" href="https://commons.wikimedia.org/wiki/File:Cabbage_field.jpg">Các hàng bắp cải</a> · Mahinur11 · <a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>
+<a target="_blank" rel="noopener noreferrer" href="https://commons.wikimedia.org/wiki/File:Chou_pomm%C3%A9_01.jpg">Lá ngoài của cây bắp cải</a> · Cheikh cherif · <a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>
+<a target="_blank" rel="noopener noreferrer" href="https://commons.wikimedia.org/wiki/File:Brassica_oleracea_2011_G1.jpg">Lá bắp cải cuốn thành bắp</a> · George Chernilevsky · Phạm vi công cộng
+<a target="_blank" rel="noopener noreferrer" href="https://commons.wikimedia.org/wiki/File:Soybean_Field_Rows_(9620651911).jpg">Ruộng đậu tương theo hàng</a> · United Soybean Board · <a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>
+<a target="_blank" rel="noopener noreferrer" href="https://commons.wikimedia.org/wiki/File:Soybean_Plants_in_the_Field_(9624015808).jpg">Đất dưới tán đậu tương</a> · United Soybean Board · <a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>
+<a target="_blank" rel="noopener noreferrer" href="https://commons.wikimedia.org/wiki/File:Soybean-root-nodules.jpg">Nốt sần trên rễ đậu tương</a> · USDA · Phạm vi công cộng
+<h2>Ảnh trong bản thiết kế</h2>16 ảnh từ 15 nguồn. Các ảnh đã được thu nhỏ, nén và cắt theo khung hiển thị. Ảnh sau khi cắt giữ giấy phép của ảnh gốc. Hai hình d và e trích từ bộ ảnh Rice leaffolders của IRRI chỉ dùng cho mục đích phi thương mại.
+
+<strong>01   Ruộng bậc thang Mù Cang Chải</strong>   ·   Trang chủ
+<a href="https://commons.wikimedia.org/wiki/File:Rice_terrace.png" target="_blank" rel="noopener noreferrer">Rice terrace.png</a>
+Hoang Giang Hai   ·   <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>
+
+<strong>02   Nắng trên ruộng bậc thang</strong>   ·   Tổng quan học tập
+<a href="https://commons.wikimedia.org/wiki/File:Steadywhenwalking.jpg" target="_blank" rel="noopener noreferrer">Steadywhenwalking.jpg</a>
+Sasint   ·   <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener noreferrer">CC0</a>
+
+<strong>03   Gánh mạ trên bờ ruộng</strong>   ·   Giới thiệu môn học
+<a href="https://commons.wikimedia.org/wiki/File:Farmer_in_Vietnam.jpg" target="_blank" rel="noopener noreferrer">Farmer in Vietnam.jpg</a>
+Philippe Berry, IFPRI   ·   Phạm vi công cộng
+
+<strong>04   Thăm đồng ở Long Xuyên</strong>   ·   Nhật ký khảo sát ruộng
+<a href="https://commons.wikimedia.org/wiki/File:N%C3%B4ng_d%C3%A2n_Long_Xuy%C3%AAn.jpg" target="_blank" rel="noopener noreferrer">Nông dân Long Xuyên.jpg</a>
+Bùi Thụy Đào Nguyên   ·   <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>
+
+<strong>05   Lúa nước</strong>   ·   Thư viện và hồ sơ cây trồng
+<a href="https://commons.wikimedia.org/wiki/File:Ripe_Rice_Grains.jpg" target="_blank" rel="noopener noreferrer">Ripe Rice Grains.jpg</a>
+Charipearl   ·   <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>
+
+<strong>06   Ngô</strong>   ·   Thư viện và hồ sơ cây trồng
+<a href="https://commons.wikimedia.org/wiki/File:Corn_with_white_and_yellow_kernels.jpg" target="_blank" rel="noopener noreferrer">Corn with white and yellow kernels.jpg</a>
+Jud McCranie   ·   <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>
+
+<strong>07   Quả cà phê trên cành</strong>   ·   Thư viện cây trồng
+<a href="https://commons.wikimedia.org/wiki/File:Coffee_Berries.jpg" target="_blank" rel="noopener noreferrer">Coffee Berries.jpg</a>
+Jonathan Wilkins   ·   <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>
+
+<strong>08   Cà phê ở Buôn Ma Thuột</strong>   ·   Hồ sơ cây cà phê
+<a href="https://commons.wikimedia.org/wiki/File:Vietnam_coffee_beans_VOA.jpg" target="_blank" rel="noopener noreferrer">Vietnam coffee beans VOA.jpg</a>
+Daniel Schearf / VOA   ·   Phạm vi công cộng
+
+<strong>09   Cà chua</strong>   ·   Thư viện và hồ sơ cây trồng
+<a href="https://commons.wikimedia.org/wiki/File:Grape_tomatoes_on_the_vine_at_Ljubljana_Central_Market.JPG" target="_blank" rel="noopener noreferrer">Grape tomatoes on the vine at Ljubljana Central Market.JPG</a>
+domdomegg   ·   <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
+
+<strong>10   Bắp cải</strong>   ·   Thư viện và hồ sơ cây trồng
+<a href="https://commons.wikimedia.org/wiki/File:Freak_cabbage.jpg" target="_blank" rel="noopener noreferrer">Freak cabbage.jpg</a>
+Downtowngal   ·   <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>
+
+<strong>11   Đậu tương</strong>   ·   Thư viện và hồ sơ cây trồng
+<a href="https://commons.wikimedia.org/wiki/File:Glycine_max_pod_green_Col_Begg_(10220466975).jpg" target="_blank" rel="noopener noreferrer">Glycine max pod green Col Begg (10220466975).jpg</a>
+Harry Rose   ·   <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>
+
+<strong>12   Mạ non</strong>   ·   Hướng dẫn và lịch mùa vụ
+<a href="https://commons.wikimedia.org/wiki/File:Bundles_of_young_rice_seedlings_in_a_muddy_paddy_field_in_Padang,_West_Sumatra,_Indonesia.jpg" target="_blank" rel="noopener noreferrer">Bundles of young rice seedlings in a muddy paddy field in Padang, West Sumatra, Indonesia.jpg</a>
+Undeka 11   ·   <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>
+
+<strong>13   Mặt nước trên ruộng lúa</strong>   ·   Nhật ký kiểm tra mực nước
+<a href="https://commons.wikimedia.org/wiki/File:Paddy_field_in_Vietnam_with_farmer,_2009.jpg" target="_blank" rel="noopener noreferrer">Paddy field in Vietnam with farmer, 2009.jpg</a>
+Dennis G. Jarvis   ·   <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>
+
+<strong>14   Lá và bông lúa</strong>   ·   Bài học quan sát lá
+<a href="https://commons.wikimedia.org/wiki/File:Rice_paddies_closeup_view.jpg" target="_blank" rel="noopener noreferrer">Rice paddies closeup view.jpg</a>
+Sandhiya Rangasami   ·   <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
+
+<strong>15   Vệt trắng trên phiến lá</strong>   ·   Bài học, nhật ký và bài tập
+<a href="https://www.flickr.com/photos/ricephotos/6811482006/" target="_blank" rel="noopener noreferrer">Rice leaffolders (d)</a>
+IRRI Images   ·   <a href="https://creativecommons.org/licenses/by-nc-sa/2.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 2.0</a>
+
+<strong>16   Sâu non trong lá cuốn</strong>   ·   Kết quả tra cứu sâu bệnh
+<a href="https://www.flickr.com/photos/ricephotos/6811482006/" target="_blank" rel="noopener noreferrer">Rice leaffolders (e)</a>
+IRRI Images   ·   <a href="https://creativecommons.org/licenses/by-nc-sa/2.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 2.0</a>
+<h2>Phần có hỗ trợ của AI</h2>ChatGPT hỗ trợ xây dựng bố cục, nội dung mẫu, tìm và chọn ảnh, lập trình bản xem thử và xuất tệp Figma. Ảnh AI của bản phác thảo trước đã được thay bằng ảnh chụp. Bản này không dùng ảnh do AI tạo. Các ngày, điểm số, tài khoản, thông tin mùa vụ và kết quả tra cứu là dữ liệu mô phỏng phục vụ học tập.
+<h2>Giấy phép phông chữ và biểu tượng</h2>
+Copyright 2021 The Be Vietnam Pro Project Authors (https://github.com/bettergui/BeVietnamPro),
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+<h2>Biểu tượng giao diện</h2><a href="css/tabler-LICENSE.txt">Tabler Icons · Giấy phép MIT</a></details></footer>
+<script src="js/data/library.js"></script><script src="js/data/cases.js"></script><script src="js/admin/dashboard.js"></script><script src="js/visitor/auth.js"></script><script src="js/data/lessons.js"></script><script src="js/student/lessons.js"></script><script src="js/data/quiz.js"></script><script src="js/student/quiz.js"></script><script src="js/student/farm.js"></script><script src="js/shared/rice.js"></script><script src="js/visitor/home.js"></script><script src="js/student/dashboard.js"></script><script src="js/main.js"></script></body></html>

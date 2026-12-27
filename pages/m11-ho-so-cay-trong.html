@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="vi"><head><link rel="stylesheet" href="../css/fonts.css"><link rel="stylesheet" href="../css/icons.css">
+  <meta charset="utf-8">
+  <meta name="kombai-design-canvas" content="true">
+
+
+
+
+
+
+  <style>html, body { margin: 0; padding: 0; } #root { display: contents; }</style>
+</head><body>
+  <div id="root"><style>
+
+
+:root{
+  --side:#0A2A1B;--side-on:#1C4C34;
+  --bg:#EFF4E9;--card:#fff;--line:#DCE4D6;--line-soft:#E9EFE3;
+  --ink:#14261C;--ink2:#566B5E;--ink3:#87978D;
+  --brand:#1F7A50;--brand-dk:#14573A;--brand-soft:#E9F6EE;
+  --amber-bg:#FFF1D2;--amber-ink:#6C4E1E;--red-bg:#FBE7E2;--red-ink:#8B3F33;
+  --ok-bg:#E2F5E6;--ok-ink:#205034;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'VN',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+i{font-size:18px;line-height:1}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+a{color:inherit;text-decoration:none}
+input,textarea,select{font-family:inherit}
+.app{display:flex;height:1000px;overflow:hidden}
+.side{width:236px;flex:0 0 236px;background:var(--side);display:flex;flex-direction:column;color:#D8E7DE}
+.brand{display:flex;align-items:center;gap:10px;padding:16px 16px 12px}
+.brand-mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(150deg,#2E9C68,#166E46);display:grid;place-items:center;color:#EAF7EE;font-size:21px;box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.brand-txt strong{display:block;font-size:15px;font-weight:700;color:#fff;letter-spacing:-.01em}
+.brand-txt span{display:block;font-size:9.5px;letter-spacing:.13em;color:#7FA794;margin-top:3px;font-weight:600}
+.season{margin:6px 12px 4px;padding:10px;border-radius:12px;border:1px solid rgba(255,255,255,.11);background:rgba(255,255,255,.055)}
+.season-label{display:block;font-size:9.5px;letter-spacing:.13em;font-weight:600;color:#7FA794;margin-bottom:7px}
+.season-pick{display:flex;align-items:center;gap:9px;width:100%;text-align:left}
+.crop-ico{width:30px;height:30px;flex:0 0 30px;border-radius:9px;background:rgba(255,255,255,.12);display:grid;place-items:center;color:#BFE6CE;font-size:17px}
+.season-pick strong{display:block;font-size:12.5px;font-weight:600;color:#fff;white-space:nowrap}
+.season-pick small{display:block;font-size:10.5px;color:#9CBEA9;margin-top:2px;white-space:nowrap}
+.season-pick .ti-chevron-down{margin-left:auto;font-size:15px;color:#9CBEA9}
+.nav{padding-bottom:8px}
+.nav-label{font-size:9.5px;letter-spacing:.13em;font-weight:600;color:#6E9581;padding:14px 16px 6px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 16px;font-size:13.5px;font-weight:500;color:#C2D6C9;line-height:1.35}
+.nav-item i{font-size:18px;color:#93B7A2}
+.nav-item:hover{background:rgba(255,255,255,.05);color:#fff}
+.nav-item.on{background:var(--side-on);color:#fff;font-weight:600;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.nav-item.on i{color:#A8E6C0}
+.nav-badge{margin-left:auto;min-width:19px;height:19px;border-radius:6px;background:#D9A32E;color:#241A05;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 5px}
+.side-foot{margin-top:auto;display:flex;align-items:center;gap:10px;padding:14px 16px;border-top:1px solid rgba(255,255,255,.08)}
+.side-foot strong{display:block;font-size:12.5px;font-weight:600;color:#fff}
+.side-foot small{display:block;font-size:10.5px;color:#8FB29F;margin-top:1px}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{height:60px;flex:0 0 60px;background:#fff;border-bottom:1px solid var(--line-soft);display:flex;align-items:center;gap:16px;padding:0 22px}
+.search{position:relative;flex:0 1 400px}
+.search i{position:absolute;left:11px;top:9px;font-size:16px;color:var(--ink3)}
+.search input{width:100%;height:36px;border:1px solid var(--line);border-radius:9px;background:#FAFCF8;padding:0 62px 0 34px;font-size:13px;color:var(--ink)}
+.search input::placeholder{color:var(--ink3)}
+.search kbd{position:absolute;right:9px;top:9px;height:19px;border:1px solid var(--line);background:#fff;border-radius:5px;font-size:10px;font-weight:600;color:var(--ink3);padding:0 5px;display:grid;place-items:center}
+.top-actions{margin-left:auto;display:flex;align-items:center;gap:6px}
+.icon-btn{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;color:#5E7366;position:relative}
+.icon-btn:hover{background:#F1F6EC}
+.icon-btn .dot{position:absolute;top:7px;right:8px;width:6px;height:6px;border-radius:50%;background:#C9563F;border:1.5px solid #fff}
+.ava{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;font-weight:700;background:#DDEBE1;color:#2C513C;flex:0 0 32px}
+.top-ava{margin-left:6px;background:linear-gradient(150deg,#2C6B4C,#123B27);color:#EAF7EE}
+.page{flex:1;min-height:0;padding:22px 26px 24px;display:flex;flex-direction:column}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex:0 0 auto}
+h1{font-size:25px;font-weight:700;letter-spacing:-.015em;line-height:1.2}
+.page-head p{font-size:12.5px;color:var(--ink2);margin-top:5px}
+.page-actions{display:flex;gap:8px}
+.btn{height:36px;padding:0 13px;border-radius:9px;border:1px solid var(--line);background:#fff;font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;gap:7px;color:var(--ink);box-shadow:0 1px 1px rgba(10,42,27,.03)}
+.btn i{font-size:16px;color:#587467}
+.btn:hover{border-color:#C3D3BE}
+.btn.primary{background:var(--brand-dk);border-color:var(--brand-dk);color:#fff}
+.btn.primary i{color:#CDEEDB}
+.btn.primary:hover{background:#0F4630}
+.btn.sm{height:30px;font-size:12px;padding:0 10px;border-radius:8px}
+.btn.sm i{font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 2px rgba(10,42,27,.03),0 14px 30px -26px rgba(10,42,27,.5)}
+.chip{height:21px;padding:0 7px;border-radius:6px;font-size:11px;font-weight:600;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.chip.warn{background:var(--amber-bg);color:var(--amber-ink)}
+.chip.bad{background:var(--red-bg);color:var(--red-ink)}
+.chip.ok{background:var(--ok-bg);color:var(--ok-ink)}
+.chip.mute{background:#F0F3EC;color:#5F7266}
+/* profile */
+.profile{margin-top:16px;padding:14px 18px;display:flex;align-items:center;gap:14px;flex:0 0 auto}
+.crop-badge{width:46px;height:46px;flex:0 0 46px;border-radius:12px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-size:23px;border:1px solid #CFE7D7}
+.pf-id h2{font-size:17px;font-weight:700;letter-spacing:-.012em;display:flex;align-items:center;gap:8px}
+.pf-id p{font-size:12px;color:var(--ink2);margin-top:4px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.pf-id p .sep{width:1px;height:10px;background:#D8E2D3}
+.pf-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+/* workspace */
+.ws{flex:1;min-height:0;margin-top:16px;display:grid;grid-template-columns:228px 184px minmax(0,1fr);overflow:hidden}
+.crops{border-right:1px solid var(--line-soft);background:#FCFDFA;display:flex;flex-direction:column;min-height:0}
+.col-h{padding:12px 14px 9px;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.col-h span{font-size:10.5px;font-weight:700;letter-spacing:.07em;color:var(--ink3)}
+.crop-list{flex:1;overflow-y:auto;padding:0 8px 10px;display:flex;flex-direction:column;gap:2px}
+.crop{display:flex;align-items:center;gap:9px;padding:8px;border-radius:9px;text-align:left;width:100%}
+.crop:hover{background:#F1F7EC}
+.crop.on{background:#fff;box-shadow:inset 0 0 0 1px #CBE3D2}
+.crop .ic{width:28px;height:28px;flex:0 0 28px;border-radius:8px;background:#EDF3E8;color:#4C7C5E;display:grid;place-items:center;font-size:16px}
+.crop.on .ic{background:var(--brand-soft);color:var(--brand-dk)}
+.crop .nm{min-width:0;flex:1}
+.crop .nm strong{display:block;font-size:12.5px;font-weight:600;line-height:1.3}
+.crop .nm small{display:block;font-size:10.5px;color:var(--ink3);margin-top:1px}
+.crop-add{padding:9px 10px;border-top:1px solid var(--line-soft)}
+/* stages */
+.stages{border-right:1px solid var(--line-soft);display:flex;flex-direction:column;min-height:0}
+.stage-list{flex:1;overflow-y:auto;padding:0 10px 10px;display:flex;flex-direction:column;gap:3px}
+.stage{display:flex;flex-direction:column;gap:2px;padding:9px 10px;border-radius:9px;text-align:left;width:100%;border:1px solid transparent}
+.stage:hover{background:#F5FAF1}
+.stage.on{background:#fff;border-color:#CBE3D2;box-shadow:0 1px 2px rgba(10,42,27,.05)}
+.stage .top{display:flex;align-items:center;gap:6px}
+.stage strong{font-size:12.5px;font-weight:600;color:#33493B}
+.stage.on strong{color:var(--ink)}
+.stage .dt{font-size:10.5px;color:var(--ink3)}
+.stage .bar{height:3px;border-radius:2px;background:#E6EDE0;margin-top:5px;overflow:hidden}
+.stage .bar span{display:block;height:3px;background:var(--brand);border-radius:2px}
+.stage.next .bar span{background:#DCE5D4}
+/* schedule */
+.sched{display:flex;flex-direction:column;min-height:0}
+.sched-h{padding:12px 16px;border-bottom:1px solid var(--line-soft);display:flex;align-items:center;gap:12px}
+.tabs{display:flex;gap:18px;margin-left:2px}
+.tab{height:30px;font-size:12.5px;font-weight:600;color:var(--ink2);display:inline-flex;align-items:center;gap:6px;border-bottom:2px solid transparent;margin-bottom:-13px;padding-bottom:0}
+.tab.on{color:var(--brand-dk);border-bottom-color:var(--brand)}
+.sched-h .acts{margin-left:auto;display:flex;gap:8px}
+.sched-sub{display:flex;align-items:center;gap:8px;padding:8px 16px;border-bottom:1px solid var(--line-soft);background:#FCFDFA;flex:0 0 auto}
+.sched-sub strong{font-size:12.5px;font-weight:600}
+.sched-sub .meta{font-size:11px;color:var(--ink3)}
+.sched-sub .right{margin-left:auto;font-size:11px;color:var(--ink3);display:flex;align-items:center;gap:6px}
+.table-wrap{flex:1;overflow:auto;min-height:0}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+thead th{position:sticky;top:0;z-index:1;background:#F6F9F2;text-align:left;font-size:10.5px;font-weight:700;letter-spacing:.05em;color:#6B7F71;padding:9px 12px;border-bottom:1px solid var(--line-soft);white-space:nowrap}
+tbody td{padding:11px 12px;border-bottom:1px solid var(--line-soft);font-size:12.5px;color:#2C4234;vertical-align:middle}
+tbody tr:hover td{background:#FAFCF7}
+td.task strong{display:block;font-weight:600;font-size:12.5px;line-height:1.35}
+td.task span{display:block;font-size:10.5px;color:var(--ink3);margin-top:2px}
+td .muted{color:var(--ink3)}
+td .unit{font-size:10.5px;color:var(--ink3);margin-left:3px}
+.tickcell{text-align:center}
+.sched-foot{flex:0 0 auto;border-top:1px solid var(--line-soft);padding:11px 16px;display:flex;align-items:center;gap:10px;background:#FCFDFA}
+.sched-foot .meta{font-size:11.5px;color:var(--ink3)}
+.sched-foot .acts{margin-left:auto;display:flex;gap:8px}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:#D3DECB;border-radius:6px;border:3px solid #fff}
+::-webkit-scrollbar-track{background:transparent}
+</style>
+<div class="app">
+<aside class="side">
+<div class="brand">
+<span class="brand-mark"><i class="ti ti-plant-2"></i></span>
+<div class="brand-txt"><strong>AgriAcademy</strong><span>NÔNG NGHIỆP · CSE122</span></div>
+</div>
+<div class="season">
+<span class="season-label">VỤ ĐANG XEM</span>
+<button class="season-pick">
+<span class="crop-ico"><i class="ti ti-plant-2"></i></span>
+<span><strong>Lúa — Đông Xuân</strong><small>Ngày 56/125 · Đẻ nhánh</small></span>
+<i class="ti ti-chevron-down"></i>
+</button>
+</div>
+<nav class="nav">
+<p class="nav-label">GIẢNG DẠY</p>
+<a class="nav-item"><i class="ti ti-layout-dashboard"></i>Tổng quan lớp</a>
+<a class="nav-item"><i class="ti ti-users"></i>Lớp CSE122</a>
+<a class="nav-item"><i class="ti ti-notebook"></i>Bài giảng</a>
+<a class="nav-item"><i class="ti ti-clipboard-text"></i>Bài tập</a>
+<a class="nav-item"><i class="ti ti-checklist"></i>Duyệt &amp; chấm<span class="nav-badge">8</span></a>
+<p class="nav-label">HỌC LIỆU</p>
+<a class="nav-item on"><i class="ti ti-plant"></i>Hồ sơ cây trồng</a>
+<a class="nav-item"><i class="ti ti-bug"></i>Thư viện sâu bệnh</a>
+<p class="nav-label">BÁO CÁO</p>
+<a class="nav-item"><i class="ti ti-chart-line"></i>Tiến độ lớp</a>
+<a class="nav-item"><i class="ti ti-history"></i>Nhật ký hoạt động</a>
+</nav>
+<div class="side-foot">
+<div class="ava" style="background:#1D5238;color:#D8F0E1">TM</div>
+<div><strong>TS. Nguyễn Thị Mai</strong><small>Giảng viên · CSE122</small></div>
+</div>
+</aside>
+<div class="main">
+<header class="topbar">
+<div class="search">
+<i class="ti ti-search"></i>
+<input aria-label="Tìm hồ sơ cây, giai đoạn, công việc" placeholder="Tìm hồ sơ cây, giai đoạn, công việc" type="search"/>
+<kbd>Ctrl K</kbd>
+</div>
+<div class="top-actions">
+<button aria-label="Thông báo" class="icon-btn" title="Thông báo"><i class="ti ti-bell"></i><span class="dot"></span></button>
+<button aria-label="Trợ giúp" class="icon-btn" title="Trợ giúp"><i class="ti ti-help-circle"></i></button>
+<div class="ava top-ava" title="TS. Nguyễn Thị Mai">TM</div>
+</div>
+</header>
+<main class="page">
+<div class="page-head">
+<div>
+<h1>Hồ sơ cây trồng</h1>
+<p>6 cây trồng · 1 hồ sơ chờ duyệt · Lịch chăm sóc dùng cho vụ đang chọn</p>
+</div>
+<div class="page-actions">
+<button class="btn"><i class="ti ti-archive"></i>Lưu trữ hồ sơ</button>
+<button class="btn primary"><i class="ti ti-send"></i>Gửi duyệt</button>
+</div>
+</div>
+<section class="profile card">
+<span class="crop-badge"><i class="ti ti-plant-2"></i></span>
+<div class="pf-id">
+<h2>Cây Lúa <span class="chip warn">Chờ duyệt</span></h2>
+<p><span>Giống ĐS3</span><span class="sep"></span><span>Vùng Đồng bằng sông Hồng</span><span class="sep"></span><span>Áp dụng từ 20/01/2026</span><span class="sep"></span><span>Bản 3 đang sửa</span></p>
+</div>
+<div class="pf-right">
+<span class="chip mute">5 giai đoạn · 24 công việc</span>
+<button class="btn sm"><i class="ti ti-clock"></i>Lịch sử vụ</button>
+<button aria-label="Thao tác khác" class="btn sm" title="Thao tác khác"><i class="ti ti-dots"></i></button>
+</div>
+</section>
+<div class="ws card">
+<aside class="crops">
+<div class="col-h"><span>CÂY TRỒNG</span><span class="meta" style="font-size:10.5px;color:var(--ink3)">6</span></div>
+<div class="crop-list">
+<button class="crop on">
+<span class="ic"><i class="ti ti-plant-2"></i></span>
+<span class="nm"><strong>Lúa</strong><small>5 giai đoạn</small></span>
+</button>
+<button class="crop">
+<span class="ic"><i class="ti ti-plant-2"></i></span>
+<span class="nm"><strong>Ngô</strong><small>4 giai đoạn</small></span>
+</button>
+<button class="crop">
+<span class="ic"><i class="ti ti-plant-2"></i></span>
+<span class="nm"><strong>Cà chua</strong><small>5 giai đoạn</small></span>
+</button>
+<button class="crop">
+<span class="ic"><i class="ti ti-plant-2"></i></span>
+<span class="nm"><strong>Khoai tây</strong><small>4 giai đoạn</small></span>
+</button>
+<button class="crop">
+<span class="ic"><i class="ti ti-plant-2"></i></span>
+<span class="nm"><strong>Đậu tương</strong><small>3 giai đoạn</small></span>
+</button>
+<button class="crop">
+<span class="ic"><i class="ti ti-plant-2"></i></span>
+<span class="nm"><strong>Rau muống</strong><small>2 giai đoạn</small></span>
+</button>
+</div>
+<div class="crop-add"><button class="btn sm" style="width:100%;justify-content:center"><i class="ti ti-plus"></i>Thêm cây trồng</button></div>
+</aside>
+<section class="stages">
+<div class="col-h"><span>GIAI ĐOẠN</span><button aria-label="Thêm giai đoạn" class="btn sm" style="height:24px;padding:0 7px" title="Thêm giai đoạn"><i class="ti ti-plus"></i></button></div>
+<div class="stage-list">
+<button class="stage">
+<div class="top"><strong>Mạ</strong><span class="chip ok" style="height:17px;font-size:10px">Xong</span></div>
+<div class="dt">20/01 – 11/02</div>
+<div class="bar"><span style="width:100%"></span></div>
+</button>
+<button class="stage on">
+<div class="top"><strong>Đẻ nhánh</strong></div>
+<div class="dt">12/02 – 05/04 · 53 ngày</div>
+<div class="bar"><span style="width:64%"></span></div>
+</button>
+<button class="stage next">
+<div class="top"><strong>Làm đòng</strong></div>
+<div class="dt">06/04 – 25/04</div>
+<div class="bar"><span style="width:0"></span></div>
+</button>
+<button class="stage next">
+<div class="top"><strong>Trổ – chín</strong></div>
+<div class="dt">26/04 – 15/05</div>
+<div class="bar"><span style="width:0"></span></div>
+</button>
+<button class="stage next">
+<div class="top"><strong>Thu hoạch</strong></div>
+<div class="dt">16/05 – 25/05</div>
+<div class="bar"><span style="width:0"></span></div>
+</button>
+</div>
+</section>
+<section class="sched">
+<div class="sched-h">
+<div class="tabs">
+<span class="tab on">Lịch chăm sóc</span>
+<span class="tab">Lịch sử vụ</span>
+<span class="tab">Thông tin cây</span>
+</div>
+<div class="acts">
+<button class="btn sm"><i class="ti ti-plus"></i>Thêm công việc</button>
+</div>
+</div>
+<div class="sched-sub">
+<strong>Giai đoạn đẻ nhánh</strong>
+<span class="meta">12/02 – 05/04</span>
+<div class="right"><i class="ti ti-info-circle" style="font-size:14px"></i>6 công việc · 2 bắt buộc nộp bằng chứng</div>
+</div>
+<div class="table-wrap">
+<table>
+<colgroup>
+<col style="width:30%"/><col style="width:19%"/><col style="width:17%"/><col style="width:15%"/><col style="width:19%"/>
+</colgroup>
+<thead>
+<tr>
+<th>Công việc</th>
+<th>Thời điểm</th>
+<th>Vật tư</th>
+<th>Lượng</th>
+<th>Ghi chú</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="task"><strong>Bón phân đợt 1</strong><span>Bằng chứng bắt buộc</span></td>
+<td>12 – 14/02</td>
+<td>NPK 16-16-8</td>
+<td>10 <span class="unit">kg / 500 m²</span></td>
+<td>Rải đều hai bên hàng</td>
+</tr>
+<tr>
+<td class="task"><strong>Tưới nước ruộng</strong><span>Bằng chứng bắt buộc</span></td>
+<td>12/02 – 05/04</td>
+<td class="muted">—</td>
+<td>3–5 <span class="unit">cm mực nước</span></td>
+<td>Ghi số đo mỗi tuần</td>
+</tr>
+<tr>
+<td class="task"><strong>Làm cỏ đợt 2</strong></td>
+<td>22 – 25/02</td>
+<td class="muted">—</td>
+<td class="muted">—</td>
+<td>Dọn cỏ bờ thửa</td>
+</tr>
+<tr>
+<td class="task"><strong>Phun trừ sâu cuốn lá</strong></td>
+<td>Khi ≥ 5% khóm bị cuốn</td>
+<td>Emamectin 5%</td>
+<td>20 <span class="unit">ml / bình 16 L</span></td>
+<td>Phun chiều mát</td>
+</tr>
+<tr>
+<td class="task"><strong>Bón phân đợt 2</strong><span>Bằng chứng bắt buộc</span></td>
+<td>10 – 12/03</td>
+<td>NPK 16-16-8</td>
+<td>8 <span class="unit">kg / 500 m²</span></td>
+<td>Bón khi ruộng đủ ẩm</td>
+</tr>
+<tr>
+<td class="task"><strong>Bón kali</strong></td>
+<td>15 – 18/03</td>
+<td>KCl</td>
+<td>5 <span class="unit">kg / 500 m²</span></td>
+<td>Chia hai lượt</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sched-foot">
+<span class="meta">Đã lưu nháp · 16/03 10:12</span>
+<div class="acts">
+<button class="btn"><i class="ti ti-device-floppy"></i>Lưu nháp</button>
+<button class="btn primary"><i class="ti ti-send"></i>Gửi duyệt</button>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+</div>
+<script>
+(function(){
+  document.querySelectorAll('.crop').forEach(function(c){
+    c.addEventListener('click',function(){
+      document.querySelectorAll('.crop').forEach(function(x){ x.classList.toggle('on', x===c); });
+    });
+  });
+  document.querySelectorAll('.stage').forEach(function(s){
+    s.addEventListener('click',function(){
+      document.querySelectorAll('.stage').forEach(function(x){ x.classList.toggle('on', x===s); });
+    });
+  });
+})();
+</script>
+</div>
+<script src="../js/teacher/dashboard.js"></script></body></html>
