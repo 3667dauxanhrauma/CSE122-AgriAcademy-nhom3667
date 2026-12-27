@@ -436,8 +436,8 @@ textarea.input{min-height:100px;resize:vertical}
   .content{padding:18px 14px 32px;gap:18px}
   .topbar{padding:12px 14px;gap:10px;position:sticky;top:0}
   .topbar-left{gap:10px;width:100%}
-  .page-breadcrumb{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .topbar .search{min-width:0;flex:1}
+  .page-breadcrumb{display:none}
+  .topbar .search{min-width:0;width:100%;flex:1}
   .topbar-right{gap:6px}
   .user-menu{padding-left:8px;margin-left:0;border-left:none;gap:6px}
   .user-menu .btn{font-size:11px;padding:6px 9px}
