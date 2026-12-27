@@ -1,0 +1,41 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản lý người dùng - AgriAcademy</title>
+  <link rel="stylesheet" href="../screen.css" />
+</head>
+<body data-role="admin" data-active="users">
+  <div id="screen-content">
+    <div class="page-head">
+      <div>
+        <div class="eyebrow">AgriAcademy A Quản trị</div>
+        <h1>Quản lý người dùng</h1>
+        <p class="sub">Tìm kiếm, thêm/sửa, đổi vai trò, khóa/mở khóa, kiểm tra email trùng.</p>
+      </div>
+      <div class="row">
+        <button class="btn"><i data-lucide="plus" class="i"></i> Thêm người dùng</button>
+        <button class="btn ghost"><i data-lucide="search" class="i"></i> Tìm kiếm</button>
+      </div>
+    </div>
+
+    <div class="card flush">
+      <div class="card-head"><div class="card-title"><div class="ico"><i data-lucide="users" class="i"></i></div><h2>Danh sách người dùng</h2></div><span class="tiny muted">6 tài khoản</span></div>
+      <table class="table">
+        <thead><tr><th>Người dùng</th><th>Email</th><th>Vai trò</th><th>Trạng thái</th><th></th></tr></thead>
+        <tbody>
+          <tr><td><b>Lưu Hồng Đức</b><span class="tiny muted">SV1</span></td><td>duc.lh@sv.edu.vn</td><td><span class="pill green">Sinh viên</span></td><td><span class="pill green">Hoạt động</span></td><td><button class="btn sm">Sửa</button></td></tr>
+          <tr><td><b>Nguyễn Đình Sang</b><span class="tiny muted">SV2</span></td><td>sang.nd@sv.edu.vn</td><td><span class="pill amber">Giảng viên</span></td><td><span class="pill green">Hoạt động</span></td><td><button class="btn sm">Sửa</button></td></tr>
+          <tr><td><b>Trần Huy Đức An</b><span class="tiny muted">SV3</span></td><td>an.thd@sv.edu.vn</td><td><span class="pill green">Sinh viên</span></td><td><span class="pill green">Hoạt động</span></td><td><button class="btn sm">Sửa</button></td></tr>
+          <tr><td><b>ThS. Phạm Thu Hằng</b><span class="tiny muted">GV1</span></td><td>hang.pt@agri.edu.vn</td><td><span class="pill amber">Giảng viên</span></td><td><span class="pill green">Hoạt động</span></td><td><button class="btn sm">Sửa</button></td></tr>
+          <tr><td><b>Quản trị hệ thống</b><span class="tiny muted">QT1</span></td><td>admin@agriacademy.vn</td><td><span class="pill violet">Quản trị</span></td><td><span class="pill green">Hoạt động</span></td><td><button class="btn sm">Sửa</button></td></tr>
+          <tr><td><b>Phạm Minh Tuấn</b><span class="tiny muted">SV bị khóa</span></td><td>tuan.pm@sv.edu.vn</td><td><span class="pill green">Sinh viên</span></td><td><span class="pill red">Bị khóa</span></td><td><button class="btn sm danger">Khóa</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="../shell.js"></script>
+</body>
+</html>

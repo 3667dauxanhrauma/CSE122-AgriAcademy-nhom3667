@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đăng nhập - AgriAcademy</title>
+  <link rel="stylesheet" href="../screen.css" />
+</head>
+<body data-role="guest" data-active="login">
+  <div id="screen-content">
+    <div class="page-head">
+      <div>
+        <div class="eyebrow">AgriAcademy</div>
+        <h1>Đăng nhập</h1>
+        <p class="sub">Chọn tài khoản mẫu hoặc nhập email/mật khẩu. Tài khoản bị khóa sẽ bị từ chối.</p>
+      </div>
+      <div class="row">
+        <button class="btn"><i data-lucide="log-in" class="i"></i> Đăng nhập</button>
+        <button class="btn ghost"><i data-lucide="home" class="i"></i> Trang chủ</button>
+      </div>
+    </div>
+
+    <div class="grid g-2-1">
+      <div class="card">
+        <div class="card-head"><div class="card-title"><div class="ico"><i data-lucide="key-round" class="i"></i></div><h2>Đăng nhập</h2></div></div>
+        <div class="field"><span>Email *</span><input class="input" type="email" placeholder="vd: admin@agriacademy.vn"/></div>
+        <div class="field"><span>Mật khẩu *</span><input class="input" type="password" placeholder="Nhập mật khẩu"/></div>
+        <div style="margin-top:14px"><button class="btn primary block">Đăng nhập</button></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><div class="card-title"><div class="ico"><i data-lucide="users" class="i"></i></div><h2>Tài khoản mẫu</h2></div></div>
+        <div class="list-row"><div class="tx grow"><b>Quản trị hệ thống</b><span class="tiny muted">admin@agriacademy.vn</span></div><span class="pill green">Hoạt động</span></div>
+        <div class="list-row"><div class="tx grow"><b>ThS. Phạm Thu Hằng</b><span class="tiny muted">hang.pt@agri.edu.vn</span></div><span class="pill amber">Hoạt động</span></div>
+        <div class="list-row"><div class="tx grow"><b>Trần Huy Đức An</b><span class="tiny muted">an.thd@sv.edu.vn</span></div><span class="pill green">Hoạt động</span></div>
+        <div class="list-row"><div class="tx grow"><b>Phạm Minh Tuấn</b><span class="tiny muted">tuan.pm@sv.edu.vn</span></div><span class="pill red">Bị khóa</span></div>
+      </div>
+    </div>
+  </div>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="../shell.js"></script>
+</body>
+</html>
