@@ -1,0 +1,34 @@
+#course .quiz-head{display:grid;grid-template-columns:1fr 42%;background:#104c39;color:white}
+#course .quiz-head>div{padding:26px 36px}
+#course .quiz-head img{width:100%;height:100%;min-height:0;object-fit:cover;max-height:185px}
+#course .quiz-head h1{font-size:36px;margin:10px 0}
+#course .quiz-head a{font-size:14px;text-decoration:underline;text-underline-offset:4px}
+#course .quiz-body{padding:clamp(18px,3vw,40px)}
+#course .quiz-progress,#course .quiz-actions{display:flex;align-items:center;gap:10px;color:#146a4b}
+#course .quiz-progress{margin-bottom:18px;font-size:14px}
+#course .quiz-progress span{height:6px;width:42px;background:#dfeae2;border-radius:5px}
+#course .quiz-progress .now{background:#e8b344}
+#course .quiz-progress .past{background:#187554}
+#course .quiz fieldset{border:none;margin:0;padding:0;min-width:0}
+#course .quiz legend{padding:0;font-size:clamp(18px,1.6vw,23px);line-height:1.45;font-weight:700;letter-spacing:-.35px;margin-bottom:7px}
+#course .quiz label{border:1px solid #cddfd5;display:flex;gap:10px;align-items:baseline;border-radius:12px;margin:10px 0 0;padding:15px;font-weight:400;line-height:1.5;cursor:pointer}
+#course .quiz label span{font-weight:700}
+#course .quiz input{accent-color:#106545;margin:0;flex:none;width:17px;height:17px;align-self:center}
+#course .quiz label:has(input:enabled):hover,#course .quiz label:has(input:enabled:checked){background:#eff8f2;border-color:#267652}
+#course .quiz label:has(input:disabled){cursor:default}
+#course .quiz .right{background:#e5f5e9;border-color:#82b691;color:#104f34}
+#course .quiz .wrong{background:#fff0e9;border-color:#d99a80;color:#93391c}
+#course .quiz-result:not(:empty),#course .quiz details{padding:18px;border-radius:12px;margin:16px 0 0}
+#course .quiz p{margin-top:6px;font-size:16px;line-height:1.65}
+#course .quiz summary{color:inherit;font-size:16px}
+#course .quiz-actions{margin-top:22px;justify-content:space-between;flex-wrap:wrap;font-weight:600}
+#course .quiz-actions button:disabled{background:#e1e8e3;color:#58685d;cursor:not-allowed}
+#course .quiz-actions small{font-size:14px}
+@media(max-width:630px){
+ #course .quiz-head>div{padding:18px 12px 18px 18px}
+ #course .quiz-head h1{font-size:25px}
+ #course .quiz-head strong{font-size:12px}
+ #course .quiz label{padding:12px;gap:7px}
+ #course .quiz-actions button{width:100%}
+ #course .quiz-actions{justify-content:center}
+}

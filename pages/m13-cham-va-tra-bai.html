@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head><link rel="stylesheet" href="../css/fonts.css"><link rel="stylesheet" href="../css/icons.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>M13 · Chấm &amp; trả bài — AgriAcademy</title>
+<style>
+
+
+:root{
+  --side:#0A2A1B;--side-on:#1C4C34;
+  --bg:#EFF4E9;--card:#fff;--line:#DCE4D6;--line-soft:#E9EFE3;
+  --ink:#14261C;--ink2:#566B5E;--ink3:#87978D;
+  --brand:#1F7A50;--brand-dk:#14573A;--brand-soft:#E9F6EE;
+  --amber-bg:#FFF1D2;--amber-ink:#6C4E1E;--red-bg:#FBE7E2;--red-ink:#8B3F33;
+  --ok-bg:#E2F5E6;--ok-ink:#205034;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'VN',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+i{font-size:18px;line-height:1}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+a{color:inherit;text-decoration:none}
+.app{display:flex;height:1000px;overflow:hidden}
+.side{width:236px;flex:0 0 236px;background:var(--side);display:flex;flex-direction:column;color:#D8E7DE}
+.brand{display:flex;align-items:center;gap:10px;padding:16px 16px 12px}
+.brand-mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(150deg,#2E9C68,#166E46);display:grid;place-items:center;color:#EAF7EE;font-size:21px;box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.brand-txt strong{display:block;font-size:15px;font-weight:700;color:#fff;letter-spacing:-.01em}
+.brand-txt span{display:block;font-size:9.5px;letter-spacing:.13em;color:#7FA794;margin-top:3px;font-weight:600}
+.season{margin:6px 12px 4px;padding:10px;border-radius:12px;border:1px solid rgba(255,255,255,.11);background:rgba(255,255,255,.055)}
+.season-label{display:block;font-size:9.5px;letter-spacing:.13em;font-weight:600;color:#7FA794;margin-bottom:7px}
+.season-pick{display:flex;align-items:center;gap:9px;width:100%;text-align:left}
+.crop-ico{width:30px;height:30px;flex:0 0 30px;border-radius:9px;background:rgba(255,255,255,.12);display:grid;place-items:center;color:#BFE6CE;font-size:17px}
+.season-pick strong{display:block;font-size:12.5px;font-weight:600;color:#fff;white-space:nowrap}
+.season-pick small{display:block;font-size:10.5px;color:#9CBEA9;margin-top:2px;white-space:nowrap}
+.season-pick .ti-chevron-down{margin-left:auto;font-size:15px;color:#9CBEA9}
+.nav{padding-bottom:8px}
+.nav-label{font-size:9.5px;letter-spacing:.13em;font-weight:600;color:#6E9581;padding:14px 16px 6px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 16px;font-size:13.5px;font-weight:500;color:#C2D6C9;line-height:1.35}
+.nav-item i{font-size:18px;color:#93B7A2}
+.nav-item:hover{background:rgba(255,255,255,.05);color:#fff}
+.nav-item.on{background:var(--side-on);color:#fff;font-weight:600;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.nav-item.on i{color:#A8E6C0}
+.nav-badge{margin-left:auto;min-width:19px;height:19px;border-radius:6px;background:#D9A32E;color:#241A05;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 5px}
+.side-foot{margin-top:auto;display:flex;align-items:center;gap:10px;padding:14px 16px;border-top:1px solid rgba(255,255,255,.08)}
+.side-foot strong{display:block;font-size:12.5px;font-weight:600;color:#fff}
+.side-foot small{display:block;font-size:10.5px;color:#8FB29F;margin-top:1px}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{height:60px;flex:0 0 60px;background:#fff;border-bottom:1px solid var(--line-soft);display:flex;align-items:center;gap:16px;padding:0 22px}
+.search{position:relative;flex:0 1 400px}
+.search i{position:absolute;left:11px;top:9px;font-size:16px;color:var(--ink3)}
+.search input{width:100%;height:36px;border:1px solid var(--line);border-radius:9px;background:#FAFCF8;padding:0 62px 0 34px;font-family:inherit;font-size:13px;color:var(--ink)}
+.search input::placeholder{color:var(--ink3)}
+.search kbd{position:absolute;right:9px;top:9px;height:19px;border:1px solid var(--line);background:#fff;border-radius:5px;font-family:inherit;font-size:10px;font-weight:600;color:var(--ink3);padding:0 5px;display:grid;place-items:center}
+.top-actions{margin-left:auto;display:flex;align-items:center;gap:6px}
+.icon-btn{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;color:#5E7366;position:relative}
+.icon-btn:hover{background:#F1F6EC}
+.icon-btn .dot{position:absolute;top:7px;right:8px;width:6px;height:6px;border-radius:50%;background:#C9563F;border:1.5px solid #fff}
+.ava{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;font-weight:700;background:#DDEBE1;color:#2C513C;flex:0 0 32px}
+.top-ava{margin-left:6px;background:linear-gradient(150deg,#2C6B4C,#123B27);color:#EAF7EE}
+.page{flex:1;min-height:0;padding:22px 26px 24px;display:flex;flex-direction:column}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex:0 0 auto}
+h1{font-size:25px;font-weight:700;letter-spacing:-.015em;line-height:1.2}
+.page-head p{font-size:12.5px;color:var(--ink2);margin-top:5px}
+.page-actions{display:flex;gap:8px}
+.btn{height:36px;padding:0 13px;border-radius:9px;border:1px solid var(--line);background:#fff;font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;gap:7px;color:var(--ink);box-shadow:0 1px 1px rgba(10,42,27,.03)}
+.btn i{font-size:16px;color:#587467}
+.btn:hover{border-color:#C3D3BE}
+.btn.primary{background:var(--brand-dk);border-color:var(--brand-dk);color:#fff}
+.btn.primary i{color:#CDEEDB}
+.btn.primary:hover{background:#0F4630}
+.btn.sm{height:30px;font-size:12px;padding:0 10px;border-radius:8px}
+.btn.sm i{font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 2px rgba(10,42,27,.03),0 14px 30px -26px rgba(10,42,27,.5)}
+.workspace{flex:1;min-height:0;display:grid;grid-template-columns:292px minmax(0,1fr);gap:16px;margin-top:16px}
+.queue{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.q-head{padding:14px 16px 10px}
+.q-head .row1{display:flex;align-items:center;justify-content:space-between}
+.q-title{font-size:14px;font-weight:700;letter-spacing:-.01em}
+.q-title span{color:var(--ink3);font-weight:600}
+.q-sort{font-size:11px;color:var(--ink3)}
+.q-tabs{display:flex;gap:5px;padding:0 16px 12px}
+.q-tab{height:26px;padding:0 8px;border-radius:7px;font-size:11.5px;font-weight:600;color:var(--ink2);display:inline-flex;align-items:center;gap:5px;background:#F2F6ED;border:1px solid transparent}
+.q-tab.on{background:#fff;border-color:var(--line);color:var(--ink);box-shadow:0 1px 2px rgba(10,42,27,.05)}
+.q-tab b{font-weight:700;color:var(--brand-dk)}
+.q-list{flex:1;min-height:0;overflow-y:auto;border-top:1px solid var(--line-soft)}
+.q-group[hidden]{display:none}
+.q-item{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;padding:11px 14px;border-bottom:1px solid var(--line-soft)}
+.q-item:hover{background:#FAFCF7}
+.q-item.on{background:var(--brand-soft);box-shadow:inset 0 0 0 1px #BFE0CB}
+.q-item .ava{width:30px;height:30px;flex:0 0 30px;font-size:11px}
+.qi-body{min-width:0;flex:1}
+.qi-name{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;line-height:1.35}
+.qi-act{font-size:11.5px;color:var(--ink2);margin-top:2px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.qi-meta{font-size:10.5px;color:var(--ink3);margin-top:3px}
+.q-time{font-size:10.5px;color:var(--ink3);text-align:right;line-height:1.3;flex:0 0 auto}
+.q-foot{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-top:1px solid var(--line-soft);background:#FCFDFA}
+.q-foot span{font-size:11px;color:var(--ink3)}
+.detail{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.d-head{padding:13px 18px;border-bottom:1px solid var(--line-soft);display:flex;align-items:flex-start;gap:12px}
+.d-title{font-size:15px;font-weight:700;letter-spacing:-.01em}
+.d-meta{font-size:11.5px;color:var(--ink2);margin-top:3px;display:flex;align-items:center;flex-wrap:wrap}
+.d-meta i{font-size:3px;color:#C3D1C4;margin:0 7px;vertical-align:middle}
+.d-head .right{margin-left:auto;display:flex;align-items:center;gap:7px;flex:0 0 auto}
+.chip{height:21px;padding:0 7px;border-radius:6px;font-size:11px;font-weight:600;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.chip.warn{background:var(--amber-bg);color:var(--amber-ink)}
+.chip.bad{background:var(--red-bg);color:var(--red-ink)}
+.chip.ok{background:var(--ok-bg);color:var(--ok-ink)}
+.chip.mute{background:#F0F3EC;color:#5F7266}
+.d-body{flex:1;min-height:0;overflow-y:auto;padding:0 18px 2px}
+.rec{display:block}
+.rec[hidden]{display:none}
+.sec-label{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 5px}
+.sec-label h3{font-size:12.5px;font-weight:700;letter-spacing:-.005em;display:flex;align-items:center;gap:6px}
+.sec-label h3 i{font-size:15px;color:#6E8B7A}
+.sec-label .hint{font-size:11px;color:var(--ink3)}
+.evid{display:grid;grid-template-columns:164px minmax(0,1fr);gap:14px}
+.shots{display:flex;gap:8px}
+.shot{width:72px;height:72px;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#F4F7F0;display:block;position:relative}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.shot:hover{border-color:#9FC7AD}
+.no-shot{width:100%;border:1px dashed #E0BDB4;background:#FDF2EF;border-radius:10px;padding:11px 12px;display:flex;gap:9px;align-items:flex-start;color:var(--red-ink)}
+.no-shot i{font-size:17px;margin-top:1px}
+.no-shot strong{display:block;font-size:12px;font-weight:600}
+.no-shot span{display:block;font-size:11px;margin-top:2px;color:#9C5A4C}
+.measures{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line-soft);border-radius:10px;overflow:hidden;background:#FCFDFA}
+.m-cell{padding:9px 12px;border-right:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+.m-cell:nth-child(2n){border-right:none}
+.m-cell:nth-last-child(-n+2){border-bottom:none}
+.m-cell span{display:block;font-size:10.5px;color:var(--ink3);font-weight:500}
+.m-cell strong{display:block;font-size:13px;font-weight:600;margin-top:2px;letter-spacing:-.005em}
+.note{margin-top:8px;background:#F7FAF3;border:1px solid var(--line-soft);border-radius:9px;padding:8px 10px;font-size:12px;color:#3C5344;line-height:1.5}
+.note.rule{background:#F4F8EF;color:#43604D}
+.total-badge{font-size:11.5px;font-weight:600;color:var(--ink2);display:inline-flex;align-items:center;gap:6px}
+.total-badge b{font-size:14px;color:var(--ink);font-weight:700}
+.total-badge .grade{background:var(--brand-soft);color:var(--brand-dk);border-radius:6px;padding:2px 7px;font-weight:700;font-size:11.5px}
+.rubric{border:1px solid var(--line-soft);border-radius:10px;overflow:hidden}
+.r-row{display:flex;align-items:center;gap:12px;padding:6px 12px;border-top:1px solid var(--line-soft);background:#fff}
+.r-row:first-child{border-top:none}
+.r-info{min-width:0;flex:1}
+.r-info strong{display:block;font-size:12.5px;font-weight:600}
+.r-info span{display:block;font-size:11px;color:var(--ink3);margin-top:1px}
+.r-max{font-size:11px;color:var(--ink3);width:20px;text-align:right}
+.r-input{width:54px;height:32px;border:1px solid var(--line);border-radius:8px;background:#fff;text-align:center;font-family:inherit;font-size:13px;font-weight:600;color:var(--ink)}
+.r-input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(31,122,80,.13)}
+.r-input.bad{border-color:#CE7466;background:#FDF2EF;color:var(--red-ink)}
+.hist{border:1px solid var(--line-soft);border-radius:10px;overflow:hidden;background:#FCFDFA}
+.h-row{display:flex;align-items:center;gap:10px;padding:5px 12px;border-top:1px solid var(--line-soft)}
+.h-row:first-child{border-top:none}
+.h-row .dt{font-size:11.5px;color:var(--ink3);width:42px;flex:0 0 42px}
+.h-row .nm{flex:1;font-size:12px;font-weight:600;color:#2C4234}
+.h-row .sc{font-size:12px;font-weight:700;width:26px;text-align:right}
+.h-row .sc.muted{color:var(--ink3);font-weight:500}
+.tpl{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.tpl button{height:24px;padding:0 9px;border-radius:7px;border:1px solid var(--line);background:#fff;font-size:11px;font-weight:500;color:#425A4B}
+.tpl button:hover{background:#F5FAF1;border-color:#BBD6C4}
+textarea{width:100%;min-height:50px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:9px 11px;font-family:inherit;font-size:12.5px;color:var(--ink);resize:none;line-height:1.5}
+textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(31,122,80,.13)}
+.ans{border:1px solid var(--line-soft);border-radius:10px;overflow:hidden;background:#fff}
+.ans-row{display:flex;align-items:center;gap:10px;padding:7px 12px;border-top:1px solid var(--line-soft)}
+.ans-row:first-child{border-top:none}
+.ans-q{flex:1;min-width:0}
+.ans-q strong{display:block;font-size:12px;font-weight:600;line-height:1.35}
+.ans-q span{display:block;font-size:11px;color:var(--ink2);margin-top:1px}
+.d-foot{flex:0 0 auto;border-top:1px solid var(--line-soft);padding:11px 18px;display:flex;align-items:center;gap:12px;background:#FCFDFA}
+.d-foot .score-line{display:flex;align-items:baseline;gap:7px}
+.d-foot .score-line span{font-size:11.5px;color:var(--ink2)}
+.d-foot .score-line b{font-size:17px;font-weight:700;letter-spacing:-.02em}
+.d-foot .score-line em{font-style:normal;font-size:11.5px;color:var(--ink3);font-weight:500}
+.d-foot .acts{margin-left:auto;display:flex;gap:8px;align-items:center}
+.err-line{display:none;align-items:center;gap:5px;font-size:11.5px;color:var(--red-ink);font-weight:500}
+.err-line.show{display:inline-flex}
+.err-line i{font-size:14px}
+.lb{position:fixed;inset:0;background:rgba(8,26,17,.74);display:none;place-items:center;z-index:40;padding:40px}
+.lb.on{display:grid}
+.lb img{max-width:min(900px,86vw);max-height:76vh;border-radius:14px;box-shadow:0 30px 80px -20px rgba(0,0,0,.6)}
+.lb .cap{margin-top:12px;font-size:12.5px;color:#DCEAE0;text-align:center}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:#D3DECB;border-radius:6px;border:3px solid #fff}
+::-webkit-scrollbar-track{background:transparent}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <span class="brand-mark"><i class="ti ti-plant-2"></i></span>
+      <div class="brand-txt"><strong>AgriAcademy</strong><span>NÔNG NGHIỆP · CSE122</span></div>
+    </div>
+    <div class="season">
+      <span class="season-label">VỤ ĐANG XEM</span>
+      <button class="season-pick">
+        <span class="crop-ico"><i class="ti ti-plant-2"></i></span>
+        <span><strong>Lúa — Đông Xuân</strong><small>Ngày 56/125 · Đẻ nhánh</small></span>
+        <i class="ti ti-chevron-down"></i>
+      </button>
+    </div>
+    <nav class="nav">
+      <p class="nav-label">GIẢNG DẠY</p>
+      <a class="nav-item" href="m09-tong-quan-lop.html"><i class="ti ti-layout-dashboard"></i>Tổng quan lớp</a>
+      <a class="nav-item"><i class="ti ti-users"></i>Lớp CSE122</a>
+      <a class="nav-item" href="m10-soan-bai-giang.html"><i class="ti ti-notebook"></i>Bài giảng</a>
+      <a class="nav-item" href="m12-soan-bai-tap.html"><i class="ti ti-clipboard-text"></i>Bài tập</a>
+      <a class="nav-item on"><i class="ti ti-checklist"></i>Duyệt &amp; chấm<span class="nav-badge">8</span></a>
+      <p class="nav-label">HỌC LIỆU</p>
+      <a class="nav-item" href="m11-ho-so-cay-trong.html"><i class="ti ti-plant"></i>Hồ sơ cây trồng</a>
+      <a class="nav-item"><i class="ti ti-bug"></i>Thư viện sâu bệnh</a>
+      <p class="nav-label">BÁO CÁO</p>
+      <a class="nav-item"><i class="ti ti-chart-line"></i>Tiến độ lớp</a>
+      <a class="nav-item"><i class="ti ti-history"></i>Nhật ký hoạt động</a>
+    </nav>
+    <div class="side-foot">
+      <div class="ava" style="background:#1D5238;color:#D8F0E1">TM</div>
+      <div><strong>TS. Nguyễn Thị Mai</strong><small>Giảng viên · CSE122</small></div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="search">
+        <i class="ti ti-search"></i>
+        <input type="search" placeholder="Tìm sinh viên, nhật ký, bài nộp" aria-label="Tìm sinh viên, nhật ký, bài nộp">
+        <kbd>Ctrl K</kbd>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" aria-label="Thông báo" title="Thông báo"><i class="ti ti-bell"></i><span class="dot"></span></button>
+        <button class="icon-btn" aria-label="Trợ giúp" title="Trợ giúp"><i class="ti ti-help-circle"></i></button>
+        <div class="ava top-ava" title="TS. Nguyễn Thị Mai">TM</div>
+      </div>
+    </header>
+
+    <main class="page">
+      <div class="page-head">
+        <div>
+          <h1>Chấm &amp; trả bài</h1>
+          <p>Vụ Lúa — Đông Xuân 2026 · 6 nhật ký chờ duyệt · 2 bài nộp cần chấm</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn" data-nav="m15-thiet-lap-giao-bai.html"><i class="ti ti-settings"></i>Thiết lập giao bài</button>
+          <button class="btn"><i class="ti ti-filter"></i>Lọc theo nhóm</button>
+          <button class="btn"><i class="ti ti-checks"></i>Duyệt hàng loạt</button>
+        </div>
+      </div>
+
+      <div class="workspace">
+        <aside class="queue card">
+          <div class="q-head">
+            <div class="row1"><div class="q-title">Hàng đợi · <span>8</span></div><div class="q-sort">Mới gửi trước</div></div>
+          </div>
+          <div class="q-tabs" role="tablist" aria-label="Nhóm bài cần chấm">
+            <button class="q-tab on" data-group="journal" role="tab" aria-selected="true">Nhật ký <b>6</b></button>
+            <button class="q-tab" data-group="sub" role="tab" aria-selected="false">Bài nộp <b>2</b></button>
+            <button class="q-tab" data-group="graded" role="tab" aria-selected="false">Đã trả <b>90</b></button>
+          </div>
+          <div class="q-list" role="listbox" aria-label="Hàng đợi chấm bài">
+            <div class="q-group" data-group="journal">
+              <button class="q-item on" data-rec="1">
+                <div class="ava">ĐA</div>
+                <div class="qi-body">
+                  <div class="qi-name">Trần Huy Đức An</div>
+                  <div class="qi-act">Bón phân đợt 1 · 10 kg NPK / 500 m²</div>
+                  <div class="qi-meta">2 ảnh · đủ số đo</div>
+                </div>
+                <div class="q-time">13/03<br>16:42</div>
+              </button>
+              <button class="q-item" data-rec="2">
+                <div class="ava">LH</div>
+                <div class="qi-body">
+                  <div class="qi-name">Lê Thị Hoa <span class="chip bad" style="height:17px;font-size:10px">Thiếu ảnh</span></div>
+                  <div class="qi-act">Tưới nước ruộng · mực nước 4 cm</div>
+                  <div class="qi-meta">0 ảnh</div>
+                </div>
+                <div class="q-time">14/03<br>07:10</div>
+              </button>
+              <button class="q-item" data-rec="3">
+                <div class="ava">NB</div>
+                <div class="qi-body">
+                  <div class="qi-name">Nguyễn Văn Bình</div>
+                  <div class="qi-act">Bón phân đợt 1 · 12 kg NPK / 500 m²</div>
+                  <div class="qi-meta">1 ảnh · mực nước 2 cm</div>
+                </div>
+                <div class="q-time">15/03<br>17:20</div>
+              </button>
+              <button class="q-item" data-rec="4">
+                <div class="ava">MK</div>
+                <div class="qi-body">
+                  <div class="qi-name">Phạm Minh Khoa</div>
+                  <div class="qi-act">Làm cỏ đợt 2 · dọn cỏ bờ thửa</div>
+                  <div class="qi-meta">2 ảnh</div>
+                </div>
+                <div class="q-time">15/03<br>15:30</div>
+              </button>
+              <button class="q-item" data-rec="5">
+                <div class="ava">VT</div>
+                <div class="qi-body">
+                  <div class="qi-name">Vũ Thu Trang</div>
+                  <div class="qi-act">Kiểm tra sâu bệnh · 22/50 khóm</div>
+                  <div class="qi-meta">2 ảnh · có chẩn đoán</div>
+                </div>
+                <div class="q-time">15/03<br>09:05</div>
+              </button>
+            </div>
+
+            <div class="q-group" data-group="sub" hidden>
+              <button class="q-item" data-rec="s1">
+                <div class="ava">MK</div>
+                <div class="qi-body">
+                  <div class="qi-name">Phạm Minh Khoa</div>
+                  <div class="qi-act">Bài 21 · Nhận biết sâu cuốn lá nhỏ</div>
+                  <div class="qi-meta">Đã trả lời 5/5 câu · 8,0 tạm tính</div>
+                </div>
+                <div class="q-time">18/03<br>21:40</div>
+              </button>
+              <button class="q-item" data-rec="s2">
+                <div class="ava">TA</div>
+                <div class="qi-body">
+                  <div class="qi-name">Bùi Tuấn Anh</div>
+                  <div class="qi-act">Bài 22 · Quản lý mực nước và sâu bệnh</div>
+                  <div class="qi-meta">Đã trả lời 5/5 câu · chưa chấm</div>
+                </div>
+                <div class="q-time">19/03<br>20:15</div>
+              </button>
+            </div>
+
+            <div class="q-group" data-group="graded" hidden>
+              <button class="q-item" data-rec="g1">
+                <div class="ava">ĐA</div>
+                <div class="qi-body">
+                  <div class="qi-name">Trần Huy Đức An</div>
+                  <div class="qi-act">Làm cỏ đợt 1 · dọn cỏ bờ thửa</div>
+                  <div class="qi-meta">Đã trả 16/03 · 8,4 điểm</div>
+                </div>
+                <div class="q-time">16/03<br>09:20</div>
+              </button>
+              <button class="q-item" data-rec="g2">
+                <div class="ava">MK</div>
+                <div class="qi-body">
+                  <div class="qi-name">Phạm Minh Khoa</div>
+                  <div class="qi-act">Bón phân đợt 1 · 10 kg NPK / 500 m²</div>
+                  <div class="qi-meta">Đã trả 15/03 · 8,0 điểm</div>
+                </div>
+                <div class="q-time">15/03<br>16:05</div>
+              </button>
+            </div>
+          </div>
+          <div class="q-foot"><span id="qCount">3 / 8 mục</span><button class="btn sm">Trang tiếp <i class="ti ti-arrow-right"></i></button></div>
+        </aside>
+
+        <section class="detail card">
+          <div class="d-head">
+            <div>
+              <div class="d-title" id="dTitle">Bón phân đợt 1 — Trần Huy Đức An</div>
+              <div class="d-meta" id="dMeta">Gửi 13/03 · 16:42 <i class="ti ti-point-filled"></i> Nhóm 3 <i class="ti ti-point-filled"></i> Ô thực hành số 3 <i class="ti ti-point-filled"></i> Đẻ nhánh</div>
+            </div>
+            <div class="right">
+              <span class="chip warn" id="dChip">Chờ duyệt</span>
+              <button class="btn sm"><i class="ti ti-history"></i>Lịch sử</button>
+            </div>
+          </div>
+
+          <div class="d-body">
+            <!-- 1. nhật ký chờ duyệt -->
+            <article class="rec" data-rec="1">
+              <div class="sec-label"><h3><i class="ti ti-photo"></i>Minh chứng thực địa</h3><span class="hint">2 ảnh · 4 số đo</span></div>
+              <div class="evid">
+                <div class="shots">
+                  <button class="shot" data-img="../assets/paddy.jpg" data-cap="Minh chứng 1: hàng lúa sau khi bón phân · 13/03 16:10" aria-label="Mở ảnh minh chứng 1">
+                    <img src="../assets/paddy.jpg" alt="Ảnh minh chứng 1: hàng lúa sau khi bón phân — IAN on Pexels" decoding="async" loading="lazy">
+                  </button>
+                  <button class="shot" data-img="../assets/water.jpg" data-cap="Minh chứng 2: mực nước ruộng sau bón · 13/03 16:14" aria-label="Mở ảnh minh chứng 2">
+                    <img src="../assets/water.jpg" alt="Ảnh minh chứng 2: thước đo mực nước ruộng sau bón — Robert So on Pexels" decoding="async" loading="lazy">
+                  </button>
+                </div>
+                <div>
+                  <div class="measures">
+                    <div class="m-cell"><span>Ngày thực hiện</span><strong>13/03 · 16:10</strong></div>
+                    <div class="m-cell"><span>Vật tư</span><strong>NPK 16-16-8</strong></div>
+                    <div class="m-cell"><span>Lượng</span><strong>10 kg / 500 m²</strong></div>
+                    <div class="m-cell"><span>Mực nước sau bón</span><strong>3 cm</strong></div>
+                  </div>
+                </div>
+              </div>
+              <p class="note">Rải đều hai bên hàng lúa, tránh để phân dính lá. Mưa nhẹ sau bón 2 giờ.</p>
+
+              <div class="sec-label">
+                <h3><i class="ti ti-list-check"></i>Chấm theo 4 tiêu chí</h3>
+                <span class="total-badge">Tổng <b class="sum">86</b>/100 · <span class="grade">8,6</span></span>
+              </div>
+              <div class="rubric">
+                <div class="r-row">
+                  <div class="r-info"><strong>Đúng giai đoạn kỹ thuật</strong><span>Bón đợt 1 trong đẻ nhánh, đúng lịch</span></div>
+                  <div class="r-max">25</div>
+                  <input class="r-input score" type="text" inputmode="numeric" value="25" aria-label="Điểm đúng giai đoạn kỹ thuật, tối đa 25">
+                </div>
+                <div class="r-row">
+                  <div class="r-info"><strong>Số đo đầy đủ</strong><span>Lượng phân, diện tích, mực nước</span></div>
+                  <div class="r-max">25</div>
+                  <input class="r-input score" type="text" inputmode="numeric" value="23" aria-label="Điểm số đo đầy đủ, tối đa 25">
+                </div>
+                <div class="r-row">
+                  <div class="r-info"><strong>Ảnh minh chứng</strong><span>2 ảnh, thấy rõ hàng lúa và mực nước</span></div>
+                  <div class="r-max">25</div>
+                  <input class="r-input score" type="text" inputmode="numeric" value="19" aria-label="Điểm ảnh minh chứng, tối đa 25">
+                </div>
+                <div class="r-row">
+                  <div class="r-info"><strong>Ghi chú rõ ràng</strong><span>Cách rải phân, thời điểm mưa</span></div>
+                  <div class="r-max">25</div>
+                  <input class="r-input score" type="text" inputmode="numeric" value="19" aria-label="Điểm ghi chú rõ ràng, tối đa 25">
+                </div>
+              </div>
+
+              <div class="sec-label"><h3><i class="ti ti-message-2"></i>Nhận xét</h3><span class="hint">Lưu trong hồ sơ sinh viên</span></div>
+              <div class="tpl">
+                <button>Đủ số đo</button>
+                <button>Bổ sung ảnh trước bón</button>
+                <button>Sai liều so với hướng dẫn</button>
+                <button>Thiếu ghi chú thời tiết</button>
+              </div>
+              <textarea aria-label="Nhận xét cho Trần Huy Đức An">Số đo và ảnh đạt yêu cầu. Bổ sung ảnh chụp bao phân trước khi rải cho bản ghi lần sau.</textarea>
+
+              <div class="sec-label"><h3><i class="ti ti-history"></i>Các bản ghi gần đây</h3><span class="hint">Giai đoạn đẻ nhánh</span></div>
+              <div class="hist">
+                <div class="h-row"><span class="dt">05/03</span><span class="nm">Kiểm tra mực nước</span><span class="chip ok">Đã duyệt</span><span class="sc">8,0</span></div>
+                <div class="h-row"><span class="dt">28/02</span><span class="nm">Làm cỏ đợt 1</span><span class="chip ok">Đã duyệt</span><span class="sc">8,4</span></div>
+              </div>
+            </article>
+
+            <!-- 2. nhật ký thiếu ảnh -->
+            <article class="rec" data-rec="2" hidden>
+              <div class="sec-label"><h3><i class="ti ti-photo"></i>Minh chứng thực địa</h3><span class="hint">0 ảnh · 4 số đo</span></div>
+              <div class="evid">
+                <div>
+                  <div class="no-shot">
+                    <i class="ti ti-photo-off"></i>
+                    <div><strong>Không có ảnh minh chứng</strong><span>Sinh viên chưa nộp ảnh cho bản ghi này</span></div>
+                  </div>
+                </div>
+                <div class="measures">
+                  <div class="m-cell"><span>Ngày thực hiện</span><strong>14/03 · 06:40</strong></div>
+                  <div class="m-cell"><span>Hình thức</span><strong>Tưới tràn</strong></div>
+                  <div class="m-cell"><span>Mực nước</span><strong>4 cm</strong></div>
+                  <div class="m-cell"><span>Thời gian tưới</span><strong>45 phút</strong></div>
+                </div>
+              </div>
+              <p class="note">Tưới buổi sáng, nước vào đều hai bờ. Kiểm tra rò rỉ bờ thửa số 5.</p>
+
+              <div class="sec-label">
+                <h3><i class="ti ti-list-check"></i>Chấm theo 4 tiêu chí</h3>
+                <span class="total-badge">Tổng <b class="sum">67</b>/100 · <span class="grade">6,7</span></span>
+              </div>
+              <div class="rubric">
+                <div class="r-row">
+                  <div class="r-info"><strong>Đúng giai đoạn kỹ thuật</strong><span>Tưới trong đẻ nhánh, đúng lịch</span></div>
+                  <div class="r-max">25</div>
+                  <input class="r-input score" type="text" inputmode="numeric" value="25" aria-label="Điểm đúng giai đoạn kỹ thuật, tối đa 25">
+                </div>
+                <div class="r-row">
+                  <div class="r-info"><strong>Số đo đầy đủ</strong><span>Thiếu số đo lưu lượng nước</span></div>
+                  <div class="r-max">25</div>
+                  <input class="r-input score" type="text" inputmode="numeric" value="18" aria-label="Điểm số đo đầy đủ, tối đa 25">
+                </div>
+                <div class="r-row">
+                  <div class="r-info"><strong>Ảnh minh chứng</strong><span>Không nộp ảnh</span></div>
+                  <div class="r-max">25</div>
+                  <input class="r-input score" type="text" inputmode="numeric" value="9" aria-label="Điểm ảnh minh chứng, tối đa 25">
+                </div>
+                <div class="r-row">
+                  <div class="r-info"><strong>Ghi chú rõ ràng</strong><span>Có thời điểm và bờ thửa</span></div>
+                  <div class="r-max">25</div>
+                  <input class="r-input score" type="text" inputmode="numeric" value="15" aria-label="Điểm ghi chú rõ ràng, tối đa 25">
+                </div>
+              </div>
+
+              <div class="sec-label"><h3><i class="ti ti-message-2"></i>Nhận xét</h3><span class="hint">Lưu trong hồ sơ sinh viên</span></div>
+              <div class="tpl">
+                <button>Bổ sung ảnh minh chứng</button>
+                <button>Thiếu số đo lưu lượng</button>
+                <button>Đủ số đo</button>
+                <button>Thiếu ghi chú thời tiết</button>
+              </div>
+              <textarea aria-label="Nhận xét cho Lê Thị Hoa">Bản ghi chưa có ảnh minh chứng và thiếu lưu lượng nước. Bổ sung ảnh mặt ruộng sau tưới và số đo lưu lượng cho lần ghi tiếp theo.</textarea>
+
+              <div class="sec-label"><h3><i class="ti ti-history"></i>Các bản ghi gần đây</h3><span class="hint">Giai đoạn đẻ nhánh</span></div>
+              <div class="hist">
+                <div class="h-row"><span class="dt">09/03</span><span class="nm">Bón phân đợt 1</span><span class="chip bad">Yêu cầu bổ sung</span><span class="sc muted">—</span></div>
+                <div class="h-row"><span class="dt">03/03</span><span class="nm">Kiểm tra mực nước</span><span class="chip ok">Đã duyệt</span><span class="sc">7,5</span></div>
+              </div>
+            </article>
+
+            <!-- 3. nhật ký chờ duyệt -->
+            <article class="rec" data-rec="3" hidden>
+              <div class="sec-label"><h3><i class="ti ti-photo"></i>Minh chứng thực địa</h3><span class="hint">1 ảnh · 4 số đo</span></div>
+              <div class="evid">
+                <div class="shots">
+                  <button class="shot" data-img="../assets/water.jpg" data-cap="Minh chứng 1: hàng lúa sau bón đợt 1 · 15/03 17:05" aria-label="Mở ảnh minh chứng">
+                    <img src="../assets/water.jpg" alt="Ảnh minh chứng: hàng lúa sau bón đợt 1 — Sayeed Chowdhury on Pexels" decoding="async" loading="lazy">
+                  </button>
+                </div>
+                <div class="measures">
+                  <div class="m-cell"><span>Ngày thực hiện</span><strong>15/03 · 17:05</strong></div>
+                  <div class="m-cell"><span>Vật tư</span><strong>NPK 16-16-8</strong></div>
+                  <div class="m-cell"><span>Lượng</span><strong>12 kg / 500 m²</strong></div>
+                  <div class="m-cell"><span>Mực nước sau bón</span><strong>2 cm</strong></div>
+                </div>
+              </div>
+              <p class="note">Bón buổi chiều, rải tay theo hàng. Giữ nước nông để phân tan đều.</p>
+
+              <div class="sec-label">
+                <h3><i class="ti ti-list-check"></i>Chấm theo 4 tiêu chí</h3>
+                <span class="total-badge">Tổng <b class="sum">79</b>/100 · <span class="grade">7,9</span></span>
+              </div>
+              <div class="rubric">
+                <div class="r-row">
+                  <div class="r-info"><strong>Đúng giai đoạn kỹ thuật</strong><span>Bón đợt 1 trong đẻ nhánh, đúng lịch</span></div>
+                  <div class="r-max">25</div>
+                  <input class="r-input score" type="text" inputmode="numeric" value="25" aria-label="Điểm đúng giai đoạn kỹ thuật, tối đa 25">
+                </div>
+                <div class="r-row">
+                  <div class="r-info"><strong>Số đo đầy đủ</strong><span>Đủ lượng, diện tích, mực nước</span></div>
+                  <div class="r-max">25</div>
+                  <input class="r-input score" type="text" inputmode="numeric" value="20" aria-label="Điểm số đo đầy đủ, tối đa 25">
+                </div>
+                <div class="r-row">
+                  <div class="r-info"><strong>Ảnh minh chứng</strong><span>1 ảnh, chưa thấy bao phân</span></div>
+                  <div class="r-max">25</div>
+                  <input class="r-input score" type="text" inputmode="numeric" value="16" aria-label="Điểm ảnh minh chứng, tối đa 25">
+                </div>
+                <div class="r-row">
+                  <div class="r-info"><strong>Ghi chú rõ ràng</strong><span>Có cách rải và mực nước</span></div>
+                  <div class="r-max">25</div>
+                  <input class="r-input score" type="text" inputmode="numeric" value="18" aria-label="Điểm ghi chú rõ ràng, tối đa 25">
+                </div>
+              </div>
+
+              <div class="sec-label"><h3><i class="ti ti-message-2"></i>Nhận xét</h3><span class="hint">Lưu trong hồ sơ sinh viên</span></div>
+              <div class="tpl">
+                <button>Bổ sung ảnh trước bón</button>
+                <button>Đủ số đo</button>
+                <button>Mực nước thấp hơn hướng dẫn</button>
+              </div>
+              <textarea aria-label="Nhận xét cho Nguyễn Văn Bình">Số đo đầy đủ, đúng lịch bón. Cần thêm ảnh bao phân trước khi rải và giữ mực nước 3–5 cm sau bón.</textarea>
+
+              <div class="sec-label"><h3><i class="ti ti-history"></i>Các bản ghi gần đây</h3><span class="hint">Giai đoạn đẻ nhánh</span></div>
+              <div class="hist">
+                <div class="h-row"><span class="dt">11/03</span><span class="nm">Làm cỏ đợt 2</span><span class="chip ok">Đã duyệt</span><span class="sc">8,1</span></div>
+                <div class="h-row"><span class="dt">04/03</span><span class="nm">Tưới nước ruộng</span><span class="chip ok">Đã duyệt</span><span class="sc">8,0</span></div>
+              </div>
+            </article>
+
+            <!-- 4. bài nộp chờ chấm -->
+            <article class="rec" data-rec="s1" data-max="10" hidden>
+              <div class="sec-label"><h3><i class="ti ti-list-check"></i>Câu trả lời</h3><span class="hint">5/5 câu · 3 câu đúng</span></div>
+              <div class="ans">
+                <div class="ans-row">
+                  <div class="ans-q"><strong>Sâu cuốn lá gây hại ở bộ phận nào?</strong><span>Trả lời: Lá lúa, mặt trên của lá</span></div>
+                  <span class="chip ok">Đúng</span>
+                  <div class="r-max">2</div>
+                  <input class="r-input score" type="text" inputmode="numeric" value="2" data-max="2" aria-label="Điểm câu 1, tối đa 2">
+                </div>
+                <div class="ans-row">
+                  <div class="ans-q"><strong>Ngưỡng phun trừ sâu cuốn lá trên lúa</strong><span>Trả lời: Từ 5% số khóm bị cuốn</span></div>
+                  <span class="chip ok">Đúng</span>
+                  <div class="r-max">2</div>
+                  <input class="r-input score" type="text" inputmode="numeric" value="2" data-max="2" aria-label="Điểm câu 2, tối đa 2">
+                </div>
+                <div class="ans-row">
+                  <div class="ans-q"><strong>Nhận diện triệu chứng sâu cuốn lá trên ruộng</strong><span>Trả lời: Lá cuốn thành ống dọc gân, bị ăn trắng</span></div>
+                  <span class="chip ok">Đúng</span>
+                  <div class="r-max">2</div>
+                  <input class="r-input score" type="text" inputmode="numeric" value="2" data-max="2" aria-label="Điểm câu 3, tối đa 2">
+                </div>
+                <div class="ans-row">
+                  <div class="ans-q"><strong>Chọn thuốc và liều phun phù hợp</strong><span>Trả lời: Emamectin 5% · 40 ml / bình 16 L</span></div>
+                  <span class="chip bad">Sai liều</span>
+                  <div class="r-max">2</div>
+                  <input class="r-input score" type="text" inputmode="numeric" value="1" data-max="2" aria-label="Điểm câu 4, tối đa 2">
+                </div>
+                <div class="ans-row">
+                  <div class="ans-q"><strong>Ghi lại biện pháp xử lý sau phun</strong><span>Trả lời: Giữ nước 3–5 cm sau phun</span></div>
+                  <span class="chip warn">Thiếu bước</span>
+                  <div class="r-max">2</div>
+                  <input class="r-input score" type="text" inputmode="numeric" value="1" data-max="2" aria-label="Điểm câu 5, tối đa 2">
+                </div>
+              </div>
+
+              <div class="sec-label"><h3><i class="ti ti-message-2"></i>Nhận xét</h3><span class="hint">Lưu trong hồ sơ sinh viên</span></div>
+              <div class="tpl">
+                <button>Đúng liều thuốc</button>
+                <button>Bổ sung bước theo dõi</button>
+                <button>Thiếu số đo mực nước</button>
+              </div>
+              <textarea aria-label="Nhận xét bài 21 cho Phạm Minh Khoa">Ba câu đầu đúng. Câu 4 sai liều thuốc (40 ml thay vì 20 ml/bình 16 L), câu 5 thiếu bước kiểm tra lại sau 5 ngày.</textarea>
+
+              <div class="sec-label"><h3><i class="ti ti-history"></i>Bài nộp gần đây</h3><span class="hint">Lớp CSE122</span></div>
+              <div class="hist">
+                <div class="h-row"><span class="dt">12/03</span><span class="nm">Bài 19 · Kiểm tra sâu bệnh</span><span class="chip ok">Đã trả</span><span class="sc">8,5</span></div>
+              </div>
+            </article>
+
+            <!-- 5. bài nộp chờ chấm -->
+            <article class="rec" data-rec="s2" data-max="10" hidden>
+              <div class="sec-label"><h3><i class="ti ti-list-check"></i>Câu trả lời</h3><span class="hint">5/5 câu · 2 câu đúng</span></div>
+              <div class="ans">
+                <div class="ans-row">
+                  <div class="ans-q"><strong>Mực nước phù hợp sau bón phân đợt 1</strong><span>Trả lời: Giữ 3–5 cm</span></div>
+                  <span class="chip ok">Đúng</span>
+                  <div class="r-max">2</div>
+                  <input class="r-input score" type="text" inputmode="numeric" value="2" data-max="2" aria-label="Điểm câu 1, tối đa 2">
+                </div>
+                <div class="ans-row">
+                  <div class="ans-q"><strong>Thời điểm kiểm tra mực nước trong tuần</strong><span>Trả lời: Buổi sáng, sau khi tưới</span></div>
+                  <span class="chip ok">Đúng</span>
+                  <div class="r-max">2</div>
+                  <input class="r-input score" type="text" inputmode="numeric" value="2" data-max="2" aria-label="Điểm câu 2, tối đa 2">
+                </div>
+                <div class="ans-row">
+                  <div class="ans-q"><strong>Dấu hiệu bờ thửa bị rò rỉ</strong><span>Trả lời: Nước rút nhanh ở góc thửa</span></div>
+                  <span class="chip warn">Thiếu bước</span>
+                  <div class="r-max">2</div>
+                  <input class="r-input score" type="text" inputmode="numeric" value="1" data-max="2" aria-label="Điểm câu 3, tối đa 2">
+                </div>
+                <div class="ans-row">
+                  <div class="ans-q"><strong>Cách xử lý khi mực nước quá cao</strong><span>Trả lời: Mở rãnh cho nước ra</span></div>
+                  <span class="chip bad">Sai quy trình</span>
+                  <div class="r-max">2</div>
+                  <input class="r-input score" type="text" inputmode="numeric" value="1" data-max="2" aria-label="Điểm câu 4, tối đa 2">
+                </div>
+                <div class="ans-row">
+                  <div class="ans-q"><strong>Ghi lại số đo vào nhật ký</strong><span>Trả lời: Ghi mỗi tuần một lần</span></div>
+                  <span class="chip warn">Thiếu số đo</span>
+                  <div class="r-max">2</div>
+                  <input class="r-input score" type="text" inputmode="numeric" value="1" data-max="2" aria-label="Điểm câu 5, tối đa 2">
+                </div>
+              </div>
+
+              <div class="sec-label"><h3><i class="ti ti-message-2"></i>Nhận xét</h3><span class="hint">Lưu trong hồ sơ sinh viên</span></div>
+              <div class="tpl">
+                <button>Bổ sung số đo mực nước</button>
+                <button>Kiểm tra bờ thửa</button>
+                <button>Đúng quy trình</button>
+              </div>
+              <textarea aria-label="Nhận xét bài 22 cho Bùi Tuấn Anh">Hai câu đầu đúng. Câu 3 thiếu bước kiểm tra bờ thửa, câu 4 sai quy trình xử lý nước, câu 5 cần ghi số đo cụ thể mỗi lần.</textarea>
+
+              <div class="sec-label"><h3><i class="ti ti-history"></i>Bài nộp gần đây</h3><span class="hint">Lớp CSE122</span></div>
+              <div class="hist">
+                <div class="h-row"><span class="dt">10/03</span><span class="nm">Bài 20 · Tính lượng phân bón</span><span class="chip ok">Đã trả</span><span class="sc">7,5</span></div>
+              </div>
+            </article>
+
+            <!-- 6. đã trả — mở lại để xem/sửa -->
+            <article class="rec" data-rec="g1" hidden>
+              <div class="sec-label"><h3><i class="ti ti-photo"></i>Minh chứng thực địa</h3><span class="hint">2 ảnh · 3 số đo</span></div>
+              <div class="evid">
+                <div class="shots">
+                  <button class="shot" data-img="../assets/paddy.jpg" data-cap="Minh chứng 1: bờ thửa sau khi dọn cỏ · 12/03" aria-label="Mở ảnh minh chứng 1">
+                    <img src="../assets/paddy.jpg" alt="Ảnh minh chứng 1: bờ thửa sau khi dọn cỏ — IAN on Pexels" decoding="async" loading="lazy">
+                  </button>
+                  <button class="shot" data-img="../assets/water.jpg" data-cap="Minh chứng 2: mực nước sau dọn cỏ · 12/03" aria-label="Mở ảnh minh chứng 2">
+                    <img src="../assets/water.jpg" alt="Ảnh minh chứng 2: mực nước sau dọn cỏ — Robert So on Pexels" decoding="async" loading="lazy">
+                  </button>
+                </div>
+                <div class="measures">
+                  <div class="m-cell"><span>Ngày thực hiện</span><strong>12/03 · 07:15</strong></div>
+                  <div class="m-cell"><span>Phạm vi</span><strong>Bờ thửa số 3</strong></div>
+                  <div class="m-cell"><span>Thời gian</span><strong>90 phút</strong></div>
+                  <div class="m-cell"><span>Mực nước giữ</span><strong>4 cm</strong></div>
+                </div>
+              </div>
+              <p class="note rule">Điểm đã trả có thể sửa; sinh viên nhận thông báo sau khi lưu.</p>
+
+              <div class="sec-label">
+                <h3><i class="ti ti-list-check"></i>Chấm theo 4 tiêu chí</h3>
+                <span class="total-badge">Tổng <b class="sum">84</b>/100 · <span class="grade">8,4</span></span>
+              </div>
+              <div class="rubric">
+                <div class="r-row">
+                  <div class="r-info"><strong>Đúng giai đoạn kỹ thuật</strong><span>Dọn cỏ trong đẻ nhánh, đúng lịch</span></div>
+                  <div class="r-max">25</div>
+                  <input class="r-input score" type="text" inputmode="numeric" value="25" aria-label="Điểm đúng giai đoạn kỹ thuật, tối đa 25">
+                </div>
+                <div class="r-row">
+                  <div class="r-info"><strong>Số đo đầy đủ</strong><span>Phạm vi, thời gian, mực nước</span></div>
+                  <div class="r-max">25</div>
+                  <input class="r-input score" type="text" inputmode="numeric" value="22" aria-label="Điểm số đo đầy đủ, tối đa 25">
+                </div>
+                <div class="r-row">
+                  <div class="r-info"><strong>Ảnh minh chứng</strong><span>2 ảnh, thấy rõ bờ thửa và mặt nước</span></div>
+                  <div class="r-max">25</div>
+                  <input class="r-input score" type="text" inputmode="numeric" value="19" aria-label="Điểm ảnh minh chứng, tối đa 25">
+                </div>
+                <div class="r-row">
+                  <div class="r-info"><strong>Ghi chú rõ ràng</strong><span>Có cách dọn và xử lý cỏ</span></div>
+                  <div class="r-max">25</div>
+                  <input class="r-input score" type="text" inputmode="numeric" value="18" aria-label="Điểm ghi chú rõ ràng, tối đa 25">
+                </div>
+              </div>
+
+              <div class="sec-label"><h3><i class="ti ti-message-2"></i>Nhận xét đã trả</h3><span class="hint">Sửa được khi mở lại</span></div>
+              <div class="tpl">
+                <button>Đủ số đo</button>
+                <button>Bổ sung ảnh</button>
+                <button>Đổi điểm sau phúc khảo</button>
+              </div>
+              <textarea aria-label="Nhận xét đã trả cho Trần Huy Đức An">Dọn sạch bờ thửa, giữ mực nước ổn định. Lần sau chụp thêm ảnh cận cảnh gốc lúa để đối chiếu.</textarea>
+            </article>
+
+            <article class="rec" data-rec="g2" hidden>
+              <div class="sec-label"><h3><i class="ti ti-photo"></i>Minh chứng thực địa</h3><span class="hint">1 ảnh · 4 số đo</span></div>
+              <div class="evid">
+                <div class="shots">
+                  <button class="shot" data-img="../assets/water.jpg" data-cap="Minh chứng 1: hàng lúa sau bón đợt 1 · 14/03" aria-label="Mở ảnh minh chứng">
+                    <img src="../assets/water.jpg" alt="Ảnh minh chứng: hàng lúa sau bón đợt 1 — Sayeed Chowdhury on Pexels" decoding="async" loading="lazy">
+                  </button>
+                </div>
+                <div class="measures">
+                  <div class="m-cell"><span>Ngày thực hiện</span><strong>14/03 · 16:20</strong></div>
+                  <div class="m-cell"><span>Vật tư</span><strong>NPK 16-16-8</strong></div>
+                  <div class="m-cell"><span>Lượng</span><strong>10 kg / 500 m²</strong></div>
+                  <div class="m-cell"><span>Mực nước sau bón</span><strong>3 cm</strong></div>
+                </div>
+              </div>
+              <p class="note rule">Điểm đã trả có thể sửa; sinh viên nhận thông báo sau khi lưu.</p>
+
+              <div class="sec-label">
+                <h3><i class="ti ti-list-check"></i>Chấm theo 4 tiêu chí</h3>
+                <span class="total-badge">Tổng <b class="sum">80</b>/100 · <span class="grade">8,0</span></span>
+              </div>
+              <div class="rubric">
+                <div class="r-row">
+                  <div class="r-info"><strong>Đúng giai đoạn kỹ thuật</strong><span>Bón đợt 1 trong đẻ nhánh, đúng lịch</span></div>
+                  <div class="r-max">25</div>
+                  <input class="r-input score" type="text" inputmode="numeric" value="25" aria-label="Điểm đúng giai đoạn kỹ thuật, tối đa 25">
+                </div>
+                <div class="r-row">
+                  <div class="r-info"><strong>Số đo đầy đủ</strong><span>Đủ lượng, diện tích, mực nước</span></div>
+                  <div class="r-max">25</div>
+                  <input class="r-input score" type="text" inputmode="numeric" value="21" aria-label="Điểm số đo đầy đủ, tối đa 25">
+                </div>
+                <div class="r-row">
+                  <div class="r-info"><strong>Ảnh minh chứng</strong><span>1 ảnh, chưa thấy bao phân</span></div>
+                  <div class="r-max">25</div>
+                  <input class="r-input score" type="text" inputmode="numeric" value="18" aria-label="Điểm ảnh minh chứng, tối đa 25">
+                </div>
+                <div class="r-row">
+                  <div class="r-info"><strong>Ghi chú rõ ràng</strong><span>Có cách rải, thiếu thời tiết</span></div>
+                  <div class="r-max">25</div>
+                  <input class="r-input score" type="text" inputmode="numeric" value="16" aria-label="Điểm ghi chú rõ ràng, tối đa 25">
+                </div>
+              </div>
+
+              <div class="sec-label"><h3><i class="ti ti-message-2"></i>Nhận xét đã trả</h3><span class="hint">Sửa được khi mở lại</span></div>
+              <div class="tpl">
+                <button>Đủ số đo</button>
+                <button>Bổ sung ảnh bao phân</button>
+                <button>Đổi điểm sau phúc khảo</button>
+              </div>
+              <textarea aria-label="Nhận xét đã trả cho Phạm Minh Khoa">Bón đúng lịch và đủ liều. Bổ sung ảnh bao phân và ghi thời tiết lúc bón cho bản ghi lần sau.</textarea>
+            </article>
+          </div>
+
+          <div class="d-foot">
+            <div class="score-line"><span id="scoreLabel">Điểm sau duyệt</span><b class="gradeBig">8,6</b><em>/ 10</em></div>
+            <span class="err-line" id="errLine"><i class="ti ti-alert-triangle"></i><span>Nhập điểm từ 0 đến 25</span></span>
+            <div class="acts" id="actsPending">
+              <button class="btn"><i class="ti ti-arrow-back-up"></i>Yêu cầu bổ sung</button>
+              <button class="btn primary"><i class="ti ti-check"></i>Trả điểm</button>
+            </div>
+            <div class="acts" id="actsGraded" style="display:none">
+              <button class="btn">Hủy</button>
+              <button class="btn primary"><i class="ti ti-device-floppy"></i>Lưu thay đổi</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-label="Ảnh minh chứng">
+  <div>
+    <img id="lbImg" src="" alt="">
+    <div class="cap" id="lbCap"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var titles={
+    '1':{t:'Bón phân đợt 1 — Trần Huy Đức An', m:'Gửi 13/03 · 16:42 · Nhóm 3 · Ô thực hành số 3 · Đẻ nhánh', c:'Chờ duyệt', k:'warn'},
+    '2':{t:'Tưới nước ruộng — Lê Thị Hoa', m:'Gửi 14/03 · 07:10 · Nhóm 2 · Ô thực hành số 5 · Đẻ nhánh', c:'Thiếu ảnh', k:'bad'},
+    '3':{t:'Bón phân đợt 1 — Nguyễn Văn Bình', m:'Gửi 15/03 · 17:20 · Nhóm 1 · Ô thực hành số 7 · Đẻ nhánh', c:'Chờ duyệt', k:'warn'},
+    's1':{t:'Bài 21 · Phạm Minh Khoa', m:'Nộp 18/03 · 21:40 · Lớp CSE122 · Nhóm 1', c:'Chờ chấm', k:'warn'},
+    's2':{t:'Bài 22 · Bùi Tuấn Anh', m:'Nộp 19/03 · 20:15 · Lớp CSE122 · Nhóm 2', c:'Chờ chấm', k:'warn'},
+    'g1':{t:'Làm cỏ đợt 1 — Trần Huy Đức An', m:'Trả 16/03 · 09:20 · Nhóm 3 · Ô thực hành số 3 · Đẻ nhánh', c:'Đã trả', k:'ok', state:'graded'},
+    'g2':{t:'Bón phân đợt 1 — Phạm Minh Khoa', m:'Trả 15/03 · 16:05 · Nhóm 6 · Ô thực hành số 1 · Đẻ nhánh', c:'Đã trả', k:'ok', state:'graded'}
+  };
+  var groupCount={'journal':'3 / 8 mục','sub':'2 / 2 mục','graded':'1–2 / 90 mục'};
+  var items=[].slice.call(document.querySelectorAll('.q-item'));
+  var recs=[].slice.call(document.querySelectorAll('.rec'));
+  var dTitle=document.getElementById('dTitle'), dMeta=document.getElementById('dMeta'), dChip=document.getElementById('dChip');
+  var actsPending=document.getElementById('actsPending'), actsGraded=document.getElementById('actsGraded');
+  var scoreLabel=document.getElementById('scoreLabel');
+
+  function activeRec(){ return document.querySelector('.rec:not([hidden])'); }
+
+  function updateScores(){
+    var rec=activeRec(); if(!rec) return;
+    var recMax=Number(rec.getAttribute('data-max')||100);
+    var inputs=[].slice.call(rec.querySelectorAll('.score'));
+    var sum=0, bad=false;
+    inputs.forEach(function(inp){
+      var m=Number(inp.getAttribute('data-max')||25);
+      var v=inp.value.trim();
+      var n=Number(v.replace(',','.'));
+      if(v===''||isNaN(n)||n<0||n>m){ inp.classList.add('bad'); bad=true; }
+      else { inp.classList.remove('bad'); sum+=n; }
+    });
+    var gradeEl=document.querySelector('.d-foot .gradeBig');
+    var errLine=document.getElementById('errLine');
+    var sumEl=rec.querySelector('.sum'), gEl=rec.querySelector('.grade');
+    var perRow = recMax===100 ? 25 : 2;
+    var errText = errLine.querySelector('span');
+    if(errText) errText.textContent='Nhập điểm từ 0 đến '+perRow;
+    if(bad){ errLine.classList.add('show'); gradeEl.textContent='—'; }
+    else {
+      errLine.classList.remove('show');
+      var g=(sum/(recMax/10)).toFixed(1).replace('.',',');
+      gradeEl.textContent=g;
+      if(sumEl) sumEl.textContent=Math.round(sum);
+      if(gEl) gEl.textContent=g;
+    }
+  }
+
+  function selectItem(item){
+    var id=item.getAttribute('data-rec');
+    items.forEach(function(i){ i.classList.toggle('on', i===item); });
+    recs.forEach(function(r){ r.hidden = r.getAttribute('data-rec')!==id; });
+    var info=titles[id];
+    if(info){
+      dTitle.textContent=info.t;
+      dMeta.innerHTML=info.m.split(' · ').join(' <i class="ti ti-point-filled"></i> ');
+      dChip.textContent=info.c;
+      dChip.className='chip '+info.k;
+      var graded = info.state==='graded';
+      actsPending.style.display = graded ? 'none' : 'flex';
+      actsGraded.style.display = graded ? 'flex' : 'none';
+      scoreLabel.textContent = graded ? 'Điểm đã trả' : 'Điểm sau duyệt';
+    }
+    document.querySelector('.d-body').scrollTop=0;
+    updateScores();
+  }
+
+  items.forEach(function(item){
+    item.addEventListener('click',function(){ selectItem(item); });
+  });
+
+  document.querySelectorAll('.q-tab[data-group]').forEach(function(tab){
+    tab.addEventListener('click',function(){
+      var g=tab.getAttribute('data-group');
+      document.querySelectorAll('.q-tab[data-group]').forEach(function(x){
+        var on = x===tab;
+        x.classList.toggle('on', on);
+        x.setAttribute('aria-selected', on?'true':'false');
+      });
+      document.querySelectorAll('.q-group').forEach(function(gr){
+        gr.hidden = gr.getAttribute('data-group')!==g;
+      });
+      document.getElementById('qCount').textContent=groupCount[g]||'';
+      var first=document.querySelector('.q-group[data-group="'+g+'"] .q-item');
+      if(first) selectItem(first);
+    });
+  });
+
+  document.querySelector('.d-body').addEventListener('input',function(e){
+    if(e.target.classList.contains('score')) updateScores();
+  });
+
+  document.querySelector('.d-body').addEventListener('click',function(e){
+    var btn=e.target.closest('.tpl button');
+    if(!btn) return;
+    var rec=activeRec(); if(!rec) return;
+    var ta=rec.querySelector('textarea'); if(!ta) return;
+    ta.value = ta.value.trim() ? ta.value.replace(/\s*$/,' ') + btn.textContent : btn.textContent;
+  });
+
+  var lb=document.getElementById('lb'), lbImg=document.getElementById('lbImg'), lbCap=document.getElementById('lbCap');
+  document.querySelectorAll('.shot').forEach(function(s){
+    s.addEventListener('click',function(){
+      lbImg.src=s.getAttribute('data-img'); lbImg.alt=s.getAttribute('data-cap');
+      lbCap.textContent=s.getAttribute('data-cap'); lb.classList.add('on');
+    });
+  });
+  lb.addEventListener('click',function(){ lb.classList.remove('on'); lbImg.src=''; });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ lb.classList.remove('on'); } });
+
+  document.querySelectorAll('[data-nav]').forEach(function(el){
+    el.addEventListener('click',function(e){ e.preventDefault(); window.location.href=el.getAttribute('data-nav'); });
+  });
+
+  updateScores();
+})();
+</script>
+<script src="../js/teacher/dashboard.js"></script></body>
+</html>
