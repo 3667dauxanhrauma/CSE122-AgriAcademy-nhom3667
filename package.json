@@ -1,0 +1,13 @@
+{
+  "name": "cse122-agriacademy",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node scripts/check.js",
+    "data": "node scripts/check.js --export"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
