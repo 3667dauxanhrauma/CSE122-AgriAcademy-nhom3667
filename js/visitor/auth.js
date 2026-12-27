@@ -34,6 +34,8 @@ const accounts = (() => {
   show.onclick=()=>reveal(pass.type==='password');
   function change(reg){
     signup=reg;
+    pass.minLength=reg?8:1;
+    pass.placeholder=reg?'Ít nhất 8 ký tự':'Mật khẩu';
     form.reset();reveal(false);msg.textContent='';
     tabs.forEach((b,i)=>b.setAttribute('aria-pressed',i===Number(reg)));
     for(const field of [fullname,again]){
@@ -63,12 +65,13 @@ const accounts = (() => {
     e.preventDefault();
     const addr=email.value.trim().toLowerCase(),pw=pass.value,name=fullname.value.trim();
     const sample=demo.find(d=>d.email===addr);
+    const managed=loadState().users.find(u=>sample?u.id===['u3','u4','u5'][sample.role]:u.email===addr);
     const saved=students.find(d=>d.email===addr);
     const fail=t=>msg.textContent=t;
     if(signup){
       if(!name)return fail('Vui lòng nhập họ tên.');
       if(pw!==again.value)return fail('Hai mật khẩu chưa khớp.');
-      if(saved||sample)return fail('Email đã được đăng ký.');
+      if(saved||sample||managed)return fail('Email đã được đăng ký.');
     }
     const callback=ready;
     const controls=box.querySelectorAll('button:not(.close)');
@@ -83,10 +86,11 @@ const accounts = (() => {
         msg.textContent='Đã tạo tài khoản. Hãy đăng nhập để tiếp tục.';
         return;
       }
-      const ok=sample?pw==='Agri2026':saved && (await derive(pw,saved.salt))===saved.hash;
+      const ok=managed?(sample&&managed.password==='123456'?pw==='Agri2026':pw===managed.password):saved && (await derive(pw,saved.salt))===saved.hash;
       if(!box.open||ready!==callback)return;
       if(!ok)return fail('Email hoặc mật khẩu chưa đúng.');
-      user=sample||{role:0,email:addr,name:saved.name};
+      if(managed?.status==='locked')return fail('Tài khoản đã bị khóa.');
+      user=managed?{id:managed.id,role:['student','teacher','admin'].indexOf(managed.role),name:managed.name,email:managed.email}:{role:0,email:addr,name:saved.name};
     }catch{return fail('Không thể lưu hoặc đọc tài khoản. Hãy mở bằng localhost và cho phép lưu dữ liệu.')}
     finally{controls.forEach(b=>b.disabled=false)}
     box.close();callback(user);
@@ -94,16 +98,6 @@ const accounts = (() => {
   return {
     roles,get user(){return user},
     open(fn){if(box.open)return;ready=fn;change(false);box.showModal();email.focus()},
-    logout(){user=null;ready=null;box.close()},
-    admin(){
-      const panel=document.createElement('section');
-      panel.className='ag-admin';
-      panel.innerHTML='<h2>Tài khoản trên thiết bị</h2><p>Danh sách mô phỏng · Chỉ xem</p>';
-      for(const d of [...demo,...students]){
-        const row=document.createElement('div');
-        row.textContent=d.email+' · '+roles[d.role??0];panel.append(row)
-      }
-      return panel
-    }
+    logout(){user=null;ready=null;box.close()}
   };
 })();

@@ -104,5 +104,30 @@ const files = {
   "gv12": "pages/m12-soan-bai-tap.html",
   "gv13": "pages/m13-cham-va-tra-bai.html",
   "gv14": "pages/m14-ngan-hang-cau-hoi.html",
-  "gv15": "pages/m15-thiet-lap-giao-bai.html"
+  "gv15": "pages/m15-thiet-lap-giao-bai.html",
+  "gvclass": "pages/gv-lop-cse122.html",
+  "gvpests": "pages/gv-thu-vien-sau-benh.html",
+  "gvprogress": "pages/gv-tien-do-lop.html",
+  "gvlog": "pages/gv-nhat-ky-hoat-dong.html"
+}
+const teacherRoutes = {
+  "index.html": "d18",
+  "m09-tong-quan-lop.html": "gv09",
+  "teacher-dashboard.html": "gv09",
+  "m10-soan-bai-giang.html": "gv10",
+  "teacher-lesson-manage.html": "gv10",
+  "m11-ho-so-cay-trong.html": "gv11",
+  "teacher-crop-manage.html": "gv11",
+  "m12-soan-bai-tap.html": "gv12",
+  "teacher-exercise-build.html": "gv12",
+  "m13-cham-va-tra-bai.html": "gv13",
+  "teacher-grading.html": "gv13",
+  "m14-ngan-hang-cau-hoi.html": "gv14",
+  "teacher-question-bank.html": "gv14",
+  "m15-thiet-lap-giao-bai.html": "gv15",
+  "teacher-assignment-setup.html": "gv15",
+  "gv-lop-cse122.html": "gvclass",
+  "gv-thu-vien-sau-benh.html": "gvpests",
+  "gv-tien-do-lop.html": "gvprogress",
+  "gv-nhat-ky-hoat-dong.html": "gvlog"
 }

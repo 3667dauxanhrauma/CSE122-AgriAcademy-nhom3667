@@ -15,6 +15,9 @@ Các đường dẫn bên dưới nối sau index.html. Mã màn hình cũ đư�
 | Giảng viên | #gv09, #gv10, #gv11 | Tổng quan lớp, soạn bài, hồ sơ cây |
 | Giảng viên | #gv12, #gv13 | Soạn bài tập, chấm và trả bài |
 | Giảng viên | #gv14, #gv15 | Ngân hàng câu hỏi và thiết lập giao bài |
-| Quản trị | #admin, #review, #accounts | Tổng quan, duyệt báo cáo, quản lý tài khoản trong js/admin/dashboard.js |
+| Giảng viên | #gvclass, #gvpests | Lớp CSE122 và thư viện sâu bệnh |
+| Giảng viên | #gvprogress, #gvlog | Tiến độ lớp và nhật ký hoạt động |
+| Quản trị | #admin, #review | Bảng điều khiển, duyệt báo cáo và thư viện sâu bệnh |
+| Quản trị | #accounts, #config | Người dùng và cấu hình trong js/admin/dashboard.js |
 
 Bản tích hợp dùng điều hướng bằng hash cho Khách và Sinh viên. Nếu bảng kiểm kê được duyệt yêu cầu mỗi màn hình có tệp HTML riêng, cần đối chiếu tên tệp trước khi nộp.

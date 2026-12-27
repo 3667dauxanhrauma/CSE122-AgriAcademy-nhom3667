@@ -52,6 +52,23 @@ function showDiagnosis(){
  const norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('đ','d')
  form.onsubmit=e=>{
   e.preventDefault()
+  const query=norm(input.value.trim())
+  const record=loadState().pests.find(p=>p.status==='approved' &&
+   norm(p.crop).startsWith(norm(cropNames[i])) &&
+   [p.name,...p.symptoms].some(term=>term.trim()&&query.includes(norm(term.trim()))))
+  if(record){
+   result.replaceChildren()
+   for(const [tag,text] of [['h2',record.name],['p',record.signs],['p',record.remedy]]){
+    const el=document.createElement(tag)
+    el.textContent=text
+    result.append(el)
+   }
+   const link=document.createElement('a')
+   link.href='#d07new'
+   link.textContent='Ghi nhật ký'
+   result.append(link)
+   return
+  }
   const found=cases[i].find(([symptoms])=>symptoms.some(term=>norm(input.value).includes(norm(term))))
   if(!found){result.textContent='Chưa đủ dấu hiệu trùng khớp. Hãy mô tả vị trí, hình dạng và màu sắc cụ thể hơn.';return}
   const [,title,harm,action]=found

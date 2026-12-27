@@ -1,18 +1,52 @@
 <!DOCTYPE html>
-<html lang="vi"><head><link rel="stylesheet" href="../css/fonts.css"><link rel="stylesheet" href="../css/icons.css">
+<html lang="vi"><head><meta charset="utf-8">
+<script>
+/* AgriAcademy single-file bundle · internal routing shim · page: teacher-dashboard.html */
+(function () {
+  var PAGE = 'teacher-dashboard.html';
+  window.__AA_PAGE__ = PAGE;
+  function send(msg) { try { window.parent.postMessage(msg, '*'); } catch (e) {} }
+  window.__AA_ROUTE__ = function (url) { send({ __aa: 'route', page: String(url == null ? '' : url) }); };
+  window.__AA_ERRORS__ = [];
+  window.addEventListener('error', function (ev) {
+    var m = String((ev && ev.message) || 'error');
+    window.__AA_ERRORS__.push(m);
+    send({ __aa: 'error', page: PAGE, message: m });
+  });
+  window.addEventListener('unhandledrejection', function (ev) {
+    var r = ev && ev.reason, m = 'rejection: ' + String((r && r.message) || r || '');
+    window.__AA_ERRORS__.push(m);
+    send({ __aa: 'error', page: PAGE, message: m });
+  });
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button) return;
+    var t = e.target, a = t && t.closest ? t.closest('a[href]') : null;
+    if (!a || a.hasAttribute('download')) return;
+    var raw = a.getAttribute('href') || '';
+    if (!raw || raw.charAt(0) === '#' || /^(javascript|mailto|tel|data):/i.test(raw)) return;
+    if (a.target && a.target !== '_self') return;
+    var file = raw.split('#')[0].split('?')[0].split('/').pop();
+    if (!/\.html$/i.test(file)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    window.__AA_ROUTE__(file);
+  }, true);
+})();
+</script>
   <meta charset="utf-8">
+<title>M09 · Tổng quan lớp — AgriAcademy</title>
   <meta name="kombai-design-canvas" content="true">
-
-
-
-
-
-
+  
+  
+  
+  
+  
+  
   <style>html, body { margin: 0; padding: 0; } #root { display: contents; }</style>
 </head><body>
   <div id="root"><style>
-
-
+@import url("../css/fonts.css");
+@import url("../css/icons.css");
 :root{
   --side:#0A2A1B;--side-pick:#123A28;--side-on:#1C4C34;
   --bg:#EFF4E9;--card:#fff;--line:#DCE4D6;--line-soft:#E9EFE3;
@@ -159,225 +193,225 @@ h1{font-size:26px;font-weight:700;letter-spacing:-.015em;line-height:1.2}
 ::-webkit-scrollbar-thumb{background:#D3DECB;border-radius:6px;border:3px solid var(--bg)}
 ::-webkit-scrollbar-track{background:transparent}
 </style>
-<div class="app">
-<aside class="side">
-<div class="brand">
-<span class="brand-mark"><i class="ti ti-plant-2"></i></span>
-<div class="brand-txt"><strong>AgriAcademy</strong><span>NÔNG NGHIỆP · CSE122</span></div>
+<div class="app" data-kid="1">
+<aside class="side" data-kid="1-1">
+<div class="brand" data-kid="1-1-1">
+<span class="brand-mark" data-kid="1-1-1-1"><i class="ti ti-plant-2" data-kid="1-1-1-1-1"></i></span>
+<div class="brand-txt" data-kid="1-1-1-2"><strong data-kid="1-1-1-2-1">AgriAcademy</strong><span data-kid="1-1-1-2-2">NÔNG NGHIỆP · CSE122</span></div>
 </div>
-<div class="season">
-<span class="season-label">VỤ ĐANG XEM</span>
-<button class="season-pick">
-<span class="crop-ico"><i class="ti ti-plant-2"></i></span>
-<span><strong>Lúa — Đông Xuân</strong><small>Ngày 56/125 · Đẻ nhánh</small></span>
-<i class="ti ti-chevron-down"></i>
+<div class="season" data-kid="1-1-2">
+<span class="season-label" data-kid="1-1-2-1">VỤ ĐANG XEM</span>
+<button class="season-pick" data-kid="1-1-2-2">
+<span class="crop-ico" data-kid="1-1-2-2-1"><i class="ti ti-plant-2" data-kid="1-1-2-2-1-1"></i></span>
+<span data-kid="1-1-2-2-2"><strong data-kid="1-1-2-2-2-1">Lúa — Đông Xuân</strong><small data-kid="1-1-2-2-2-2">Ngày 56/125 · Đẻ nhánh</small></span>
+<i class="ti ti-chevron-down" data-kid="1-1-2-2-3"></i>
 </button>
 </div>
-<nav class="nav">
-<p class="nav-label">GIẢNG DẠY</p>
-<a class="nav-item on"><i class="ti ti-layout-dashboard"></i>Tổng quan lớp</a>
-<a class="nav-item"><i class="ti ti-users"></i>Lớp CSE122</a>
-<a class="nav-item"><i class="ti ti-notebook"></i>Bài giảng</a>
-<a class="nav-item"><i class="ti ti-clipboard-text"></i>Bài tập</a>
-<a class="nav-item"><i class="ti ti-checklist"></i>Duyệt &amp; chấm<span class="nav-badge">8</span></a>
-<p class="nav-label">HỌC LIỆU</p>
-<a class="nav-item"><i class="ti ti-plant"></i>Hồ sơ cây trồng</a>
-<a class="nav-item"><i class="ti ti-bug"></i>Thư viện sâu bệnh</a>
-<p class="nav-label">BÁO CÁO</p>
-<a class="nav-item"><i class="ti ti-chart-line"></i>Tiến độ lớp</a>
-<a class="nav-item"><i class="ti ti-history"></i>Nhật ký hoạt động</a>
+<nav class="nav" data-kid="1-1-3">
+<p class="nav-label" data-kid="1-1-3-1">GIẢNG DẠY</p>
+<a class="nav-item on" data-kid="1-1-3-2"><i class="ti ti-layout-dashboard" data-kid="1-1-3-2-1"></i>Tổng quan lớp</a>
+<a class="nav-item" data-kid="1-1-3-3"><i class="ti ti-users" data-kid="1-1-3-3-1"></i>Lớp CSE122</a>
+<a class="nav-item" data-kid="1-1-3-4"><i class="ti ti-notebook" data-kid="1-1-3-4-1"></i>Bài giảng</a>
+<a class="nav-item" data-kid="1-1-3-5"><i class="ti ti-clipboard-text" data-kid="1-1-3-5-1"></i>Bài tập</a>
+<a class="nav-item" data-kid="1-1-3-6"><i class="ti ti-checklist" data-kid="1-1-3-6-1"></i>Duyệt &amp; chấm<span class="nav-badge" data-kid="1-1-3-6-2">8</span></a>
+<p class="nav-label" data-kid="1-1-3-7">HỌC LIỆU</p>
+<a class="nav-item" data-kid="1-1-3-8"><i class="ti ti-plant" data-kid="1-1-3-8-1"></i>Hồ sơ cây trồng</a>
+<a class="nav-item" data-kid="1-1-3-9"><i class="ti ti-bug" data-kid="1-1-3-9-1"></i>Thư viện sâu bệnh</a>
+<p class="nav-label" data-kid="1-1-3-10">BÁO CÁO</p>
+<a class="nav-item" data-kid="1-1-3-11"><i class="ti ti-chart-line" data-kid="1-1-3-11-1"></i>Tiến độ lớp</a>
+<a class="nav-item" data-kid="1-1-3-12"><i class="ti ti-history" data-kid="1-1-3-12-1"></i>Nhật ký hoạt động</a>
 </nav>
-<div class="side-foot">
-<div class="ava" style="background:#1D5238;color:#D8F0E1">TM</div>
-<div><strong>TS. Nguyễn Thị Mai</strong><small>Giảng viên · CSE122</small></div>
+<div class="side-foot" data-kid="1-1-4">
+<div class="ava" data-kid="1-1-4-1" style="background:#1D5238;color:#D8F0E1">TM</div>
+<div data-kid="1-1-4-2"><strong data-kid="1-1-4-2-1">TS. Nguyễn Thị Mai</strong><small data-kid="1-1-4-2-2">Giảng viên · CSE122</small></div>
 </div>
 </aside>
-<div class="main">
-<header class="topbar">
-<div class="search">
-<i class="ti ti-search"></i>
-<input aria-label="Tìm sinh viên, nhật ký, bài nộp" placeholder="Tìm sinh viên, nhật ký, bài nộp" type="search" value=""/>
-<kbd>Ctrl K</kbd>
+<div class="main" data-kid="1-2">
+<header class="topbar" data-kid="1-2-1">
+<div class="search" data-kid="1-2-1-1">
+<i class="ti ti-search" data-kid="1-2-1-1-1"></i>
+<input aria-label="Tìm sinh viên, nhật ký, bài nộp" data-kid="1-2-1-1-2" placeholder="Tìm sinh viên, nhật ký, bài nộp" type="search" value=""/>
+<kbd data-kid="1-2-1-1-3">Ctrl K</kbd>
 </div>
-<div class="top-actions">
-<button aria-label="Thông báo" class="icon-btn" title="Thông báo"><i class="ti ti-bell"></i><span class="dot"></span></button>
-<button aria-label="Trợ giúp" class="icon-btn" title="Trợ giúp"><i class="ti ti-help-circle"></i></button>
-<div class="ava top-ava" title="TS. Nguyễn Thị Mai">TM</div>
+<div class="top-actions" data-kid="1-2-1-2">
+<button aria-label="Thông báo" class="icon-btn" data-kid="1-2-1-2-1" title="Thông báo"><i class="ti ti-bell" data-kid="1-2-1-2-1-1"></i><span class="dot" data-kid="1-2-1-2-1-2"></span></button>
+<button aria-label="Trợ giúp" class="icon-btn" data-kid="1-2-1-2-2" title="Trợ giúp"><i class="ti ti-help-circle" data-kid="1-2-1-2-2-1"></i></button>
+<div class="ava top-ava" data-kid="1-2-1-2-3" title="TS. Nguyễn Thị Mai">TM</div>
 </div>
 </header>
-<main class="page">
-<div class="page-head">
-<div>
-<h1>Tổng quan lớp</h1>
-<p>CSE122 · 32 sinh viên · Học kỳ 2 · 2025–2026</p>
+<main class="page" data-kid="1-2-2">
+<div class="page-head" data-kid="1-2-2-1">
+<div data-kid="1-2-2-1-1">
+<h1 data-kid="1-2-2-1-1-1">Tổng quan lớp</h1>
+<p data-kid="1-2-2-1-1-2">CSE122 · 32 sinh viên · Học kỳ 2 · 2025–2026</p>
 </div>
-<div class="page-actions">
-<button class="btn"><i class="ti ti-file-download"></i>Xuất báo cáo</button>
-<button class="btn primary"><i class="ti ti-plus"></i>Giao bài tập</button>
-</div>
-</div>
-<section class="season-card card">
-<div class="season-top">
-<span class="crop-badge"><i class="ti ti-plant-2"></i></span>
-<div class="season-id">
-<h2>Vụ Lúa — Đông Xuân 2026</h2>
-<p>Lớp <b>CSE122</b> · Sinh viên <b>32</b> · Vùng <b>Đồng bằng sông Hồng</b> · Ô thực hành <b>8 ô · 500 m²/ô</b> · Giảng viên <b>TS. Nguyễn Thị Mai</b></p>
-</div>
-<div class="season-day">
-<strong>56/125</strong>
-<span>ngày của vụ</span>
-<small>Giai đoạn đẻ nhánh · ngày 34/53</small>
+<div class="page-actions" data-kid="1-2-2-1-2">
+<button class="btn" data-kid="1-2-2-1-2-1"><i class="ti ti-file-download" data-kid="1-2-2-1-2-1-1"></i>Xuất báo cáo</button>
+<button class="btn primary" data-kid="1-2-2-1-2-2"><i class="ti ti-plus" data-kid="1-2-2-1-2-2-1"></i>Giao bài tập</button>
 </div>
 </div>
-<div class="phases">
-<div class="phase done">
-<div class="ph-name"><i class="ti ti-check"></i>Mạ</div>
-<div class="track"><span style="width:100%"></span></div>
-<div class="ph-date">20/01 – 11/02</div>
+<section class="season-card card" data-kid="1-2-2-2">
+<div class="season-top" data-kid="1-2-2-2-1">
+<span class="crop-badge" data-kid="1-2-2-2-1-1"><i class="ti ti-plant-2" data-kid="1-2-2-2-1-1-1"></i></span>
+<div class="season-id" data-kid="1-2-2-2-1-2">
+<h2 data-kid="1-2-2-2-1-2-1">Vụ Lúa — Đông Xuân 2026</h2>
+<p data-kid="1-2-2-2-1-2-2">Lớp <b data-kid="1-2-2-2-1-2-2-1">CSE122</b> · Sinh viên <b data-kid="1-2-2-2-1-2-2-2">32</b> · Vùng <b data-kid="1-2-2-2-1-2-2-3">Đồng bằng sông Hồng</b> · Ô thực hành <b data-kid="1-2-2-2-1-2-2-4">8 ô · 500 m²/ô</b> · Giảng viên <b data-kid="1-2-2-2-1-2-2-5">TS. Nguyễn Thị Mai</b></p>
 </div>
-<div class="phase cur">
-<div class="ph-name">Đẻ nhánh</div>
-<div class="track"><span style="width:64%"></span></div>
-<div class="ph-date">12/02 – 05/04 · 96 bản ghi</div>
+<div class="season-day" data-kid="1-2-2-2-1-3">
+<strong data-kid="1-2-2-2-1-3-1">56/125</strong>
+<span data-kid="1-2-2-2-1-3-2">ngày của vụ</span>
+<small data-kid="1-2-2-2-1-3-3">Giai đoạn đẻ nhánh · ngày 34/53</small>
 </div>
-<div class="phase next">
-<div class="ph-name">Làm đòng</div>
-<div class="track"><span style="width:0"></span></div>
-<div class="ph-date">06/04 – 25/04</div>
 </div>
-<div class="phase next">
-<div class="ph-name">Trổ – chín</div>
-<div class="track"><span style="width:0"></span></div>
-<div class="ph-date">26/04 – 15/05</div>
+<div class="phases" data-kid="1-2-2-2-2">
+<div class="phase done" data-kid="1-2-2-2-2-1">
+<div class="ph-name" data-kid="1-2-2-2-2-1-1"><i class="ti ti-check" data-kid="1-2-2-2-2-1-1-1"></i>Mạ</div>
+<div class="track" data-kid="1-2-2-2-2-1-2"><span data-kid="1-2-2-2-2-1-2-1" style="width:100%"></span></div>
+<div class="ph-date" data-kid="1-2-2-2-2-1-3">20/01 – 11/02</div>
 </div>
-<div class="phase next">
-<div class="ph-name">Thu hoạch</div>
-<div class="track"><span style="width:0"></span></div>
-<div class="ph-date">16/05 – 25/05</div>
+<div class="phase cur" data-kid="1-2-2-2-2-2">
+<div class="ph-name" data-kid="1-2-2-2-2-2-1">Đẻ nhánh</div>
+<div class="track" data-kid="1-2-2-2-2-2-2"><span data-kid="1-2-2-2-2-2-2-1" style="width:64%"></span></div>
+<div class="ph-date" data-kid="1-2-2-2-2-2-3">12/02 – 05/04 · 96 bản ghi</div>
+</div>
+<div class="phase next" data-kid="1-2-2-2-2-3">
+<div class="ph-name" data-kid="1-2-2-2-2-3-1">Làm đòng</div>
+<div class="track" data-kid="1-2-2-2-2-3-2"><span data-kid="1-2-2-2-2-3-2-1" style="width:0"></span></div>
+<div class="ph-date" data-kid="1-2-2-2-2-3-3">06/04 – 25/04</div>
+</div>
+<div class="phase next" data-kid="1-2-2-2-2-4">
+<div class="ph-name" data-kid="1-2-2-2-2-4-1">Trổ – chín</div>
+<div class="track" data-kid="1-2-2-2-2-4-2"><span data-kid="1-2-2-2-2-4-2-1" style="width:0"></span></div>
+<div class="ph-date" data-kid="1-2-2-2-2-4-3">26/04 – 15/05</div>
+</div>
+<div class="phase next" data-kid="1-2-2-2-2-5">
+<div class="ph-name" data-kid="1-2-2-2-2-5-1">Thu hoạch</div>
+<div class="track" data-kid="1-2-2-2-2-5-2"><span data-kid="1-2-2-2-2-5-2-1" style="width:0"></span></div>
+<div class="ph-date" data-kid="1-2-2-2-2-5-3">16/05 – 25/05</div>
 </div>
 </div>
 </section>
-<div class="grid">
-<div class="col-main">
-<section class="card">
-<div class="card-h">
-<span class="t"><i class="ti ti-inbox"></i>Hàng đợi cần xử lý</span>
-<div class="r"><span class="meta">Cập nhật 17/03 · 08:10</span><span class="chip warn">11 mục</span></div>
+<div class="grid" data-kid="1-2-2-3">
+<div class="col-main" data-kid="1-2-2-3-1">
+<section class="card" data-kid="1-2-2-3-1-1">
+<div class="card-h" data-kid="1-2-2-3-1-1-1">
+<span class="t" data-kid="1-2-2-3-1-1-1-1"><i class="ti ti-inbox" data-kid="1-2-2-3-1-1-1-1-1"></i>Hàng đợi cần xử lý</span>
+<div class="r" data-kid="1-2-2-3-1-1-1-2"><span class="meta" data-kid="1-2-2-3-1-1-1-2-1">Cập nhật 17/03 · 08:10</span><span class="chip warn" data-kid="1-2-2-3-1-1-1-2-2">11 mục</span></div>
 </div>
-<div class="q-row">
-<span class="q-ico"><i class="ti ti-file-text"></i></span>
-<div class="q-body">
-<strong>6 nhật ký chờ duyệt</strong>
-<span>Sớm nhất 13/03 · 4 sinh viên · 1 bản ghi thiếu ảnh</span>
+<div class="q-row" data-kid="1-2-2-3-1-1-2">
+<span class="q-ico" data-kid="1-2-2-3-1-1-2-1"><i class="ti ti-file-text" data-kid="1-2-2-3-1-1-2-1-1"></i></span>
+<div class="q-body" data-kid="1-2-2-3-1-1-2-2">
+<strong data-kid="1-2-2-3-1-1-2-2-1">6 nhật ký chờ duyệt</strong>
+<span data-kid="1-2-2-3-1-1-2-2-2">Sớm nhất 13/03 · 4 sinh viên · 1 bản ghi thiếu ảnh</span>
 </div>
-<div class="q-act">
-<button class="btn sm">Xem hàng đợi</button>
-<button class="btn sm primary"><i class="ti ti-check"></i>Duyệt ngay</button>
+<div class="q-act" data-kid="1-2-2-3-1-1-2-3">
+<button class="btn sm" data-kid="1-2-2-3-1-1-2-3-1">Xem hàng đợi</button>
+<button class="btn sm primary" data-kid="1-2-2-3-1-1-2-3-2"><i class="ti ti-check" data-kid="1-2-2-3-1-1-2-3-2-1"></i>Duyệt ngay</button>
 </div>
 </div>
-<div class="q-row">
-<span class="q-ico"><i class="ti ti-clipboard-text"></i></span>
-<div class="q-body">
-<strong>2 bài tập sắp hạn</strong>
-<span>Bài 21 · hạn 19/03 · 28/32 đã nộp   Bài 22 · hạn 22/03 · 12/32 đã nộp</span>
+<div class="q-row" data-kid="1-2-2-3-1-1-3">
+<span class="q-ico" data-kid="1-2-2-3-1-1-3-1"><i class="ti ti-clipboard-text" data-kid="1-2-2-3-1-1-3-1-1"></i></span>
+<div class="q-body" data-kid="1-2-2-3-1-1-3-2">
+<strong data-kid="1-2-2-3-1-1-3-2-1">2 bài tập sắp hạn</strong>
+<span data-kid="1-2-2-3-1-1-3-2-2">Bài 21 · hạn 19/03 · 28/32 đã nộp   Bài 22 · hạn 22/03 · 12/32 đã nộp</span>
 </div>
-<div class="q-act"><button class="btn sm">Xem bài nộp</button></div>
+<div class="q-act" data-kid="1-2-2-3-1-1-3-3"><button class="btn sm" data-kid="1-2-2-3-1-1-3-3-1">Xem bài nộp</button></div>
 </div>
-<div class="q-row">
-<span class="q-ico"><i class="ti ti-message-circle"></i></span>
-<div class="q-body">
-<strong>3 câu hỏi chẩn đoán chưa trả lời</strong>
-<span>Gửi từ 12/03 · 2 câu về sâu cuốn lá · 1 câu về đạo ôn</span>
+<div class="q-row" data-kid="1-2-2-3-1-1-4">
+<span class="q-ico" data-kid="1-2-2-3-1-1-4-1"><i class="ti ti-message-circle" data-kid="1-2-2-3-1-1-4-1-1"></i></span>
+<div class="q-body" data-kid="1-2-2-3-1-1-4-2">
+<strong data-kid="1-2-2-3-1-1-4-2-1">3 câu hỏi chẩn đoán chưa trả lời</strong>
+<span data-kid="1-2-2-3-1-1-4-2-2">Gửi từ 12/03 · 2 câu về sâu cuốn lá · 1 câu về đạo ôn</span>
 </div>
-<div class="q-act"><button class="btn sm">Trả lời</button></div>
-</div>
-</section>
-<section class="card">
-<div class="card-h">
-<span class="t"><i class="ti ti-file-text"></i>Nhật ký chờ duyệt</span>
-<div class="r"><a class="link" href="#">Tất cả 6 <i class="ti ti-arrow-right"></i></a></div>
-</div>
-<div class="j-row">
-<div class="ava">ĐA</div>
-<div style="min-width:0">
-<div class="j-name">Trần Huy Đức An · Bón phân đợt 1</div>
-<div class="j-meta"><span>Đẻ nhánh</span><span class="sep"></span><span>10 kg NPK 16-16-8 / 500 m²</span><span class="sep"></span><span>1 ảnh</span></div>
-</div>
-<div class="j-time"><b>13/03</b><small>16:42</small></div>
-<div class="j-state"><span class="chip warn">Chờ duyệt</span></div>
-</div>
-<div class="j-row">
-<div class="ava">LH</div>
-<div style="min-width:0">
-<div class="j-name">Lê Thị Hoa · Tưới nước ruộng</div>
-<div class="j-meta"><span>Đẻ nhánh</span><span class="sep"></span><span>mực nước 4 cm</span><span class="sep"></span><span>0 ảnh</span></div>
-</div>
-<div class="j-time"><b>14/03</b><small>07:10</small></div>
-<div class="j-state"><span class="chip bad">Thiếu ảnh</span></div>
-</div>
-<div class="j-row">
-<div class="ava">MK</div>
-<div style="min-width:0">
-<div class="j-name">Phạm Minh Khoa · Làm cỏ đợt 2</div>
-<div class="j-meta"><span>Đẻ nhánh</span><span class="sep"></span><span>dọn cỏ bờ thửa</span><span class="sep"></span><span>2 ảnh</span></div>
-</div>
-<div class="j-time"><b>15/03</b><small>15:30</small></div>
-<div class="j-state"><span class="chip warn">Chờ duyệt</span></div>
-</div>
-<div class="j-row">
-<div class="ava">VT</div>
-<div style="min-width:0">
-<div class="j-name">Vũ Thu Trang · Kiểm tra sâu bệnh</div>
-<div class="j-meta"><span>Đẻ nhánh</span><span class="sep"></span><span>22/50 khóm bị cuốn</span><span class="sep"></span><span>2 ảnh · có chẩn đoán</span></div>
-</div>
-<div class="j-time"><b>15/03</b><small>09:05</small></div>
-<div class="j-state"><span class="chip warn">Chờ duyệt</span></div>
+<div class="q-act" data-kid="1-2-2-3-1-1-4-3"><button class="btn sm" data-kid="1-2-2-3-1-1-4-3-1">Trả lời</button></div>
 </div>
 </section>
+<section class="card" data-kid="1-2-2-3-1-2">
+<div class="card-h" data-kid="1-2-2-3-1-2-1">
+<span class="t" data-kid="1-2-2-3-1-2-1-1"><i class="ti ti-file-text" data-kid="1-2-2-3-1-2-1-1-1"></i>Nhật ký chờ duyệt</span>
+<div class="r" data-kid="1-2-2-3-1-2-1-2"><a class="link" data-kid="1-2-2-3-1-2-1-2-1" href="#">Tất cả 6 <i class="ti ti-arrow-right" data-kid="1-2-2-3-1-2-1-2-1-1"></i></a></div>
 </div>
-<aside class="col-side">
-<section class="card">
-<div class="card-h">
-<span class="t"><i class="ti ti-chart-bar"></i>Tiến độ vụ theo giai đoạn</span>
-<div class="r"><span class="meta">32 SV · 8 ô</span></div>
+<div class="j-row" data-kid="1-2-2-3-1-2-2">
+<div class="ava" data-kid="1-2-2-3-1-2-2-1">ĐA</div>
+<div data-kid="1-2-2-3-1-2-2-2" style="min-width:0">
+<div class="j-name" data-kid="1-2-2-3-1-2-2-2-1">Trần Huy Đức An · Bón phân đợt 1</div>
+<div class="j-meta" data-kid="1-2-2-3-1-2-2-2-2"><span data-kid="1-2-2-3-1-2-2-2-2-1">Đẻ nhánh</span><span class="sep" data-kid="1-2-2-3-1-2-2-2-2-2"></span><span data-kid="1-2-2-3-1-2-2-2-2-3">10 kg NPK 16-16-8 / 500 m²</span><span class="sep" data-kid="1-2-2-3-1-2-2-2-2-4"></span><span data-kid="1-2-2-3-1-2-2-2-2-5">1 ảnh</span></div>
 </div>
-<div class="p-row">
-<div><div class="p-name">Mạ</div><div class="p-date">20/01 – 11/02</div></div>
-<div class="p-val"><span class="p-num">58</span><span class="chip ok">Đã duyệt</span></div>
+<div class="j-time" data-kid="1-2-2-3-1-2-2-3"><b data-kid="1-2-2-3-1-2-2-3-1">13/03</b><small data-kid="1-2-2-3-1-2-2-3-2">16:42</small></div>
+<div class="j-state" data-kid="1-2-2-3-1-2-2-4"><span class="chip warn" data-kid="1-2-2-3-1-2-2-4-1">Chờ duyệt</span></div>
 </div>
-<div class="p-row">
-<div><div class="p-name">Đẻ nhánh</div><div class="p-date">12/02 – 05/04</div></div>
-<div class="p-val"><span class="p-num">90</span><span class="chip ok">Đã duyệt</span></div>
+<div class="j-row" data-kid="1-2-2-3-1-2-3">
+<div class="ava" data-kid="1-2-2-3-1-2-3-1">LH</div>
+<div data-kid="1-2-2-3-1-2-3-2" style="min-width:0">
+<div class="j-name" data-kid="1-2-2-3-1-2-3-2-1">Lê Thị Hoa · Tưới nước ruộng</div>
+<div class="j-meta" data-kid="1-2-2-3-1-2-3-2-2"><span data-kid="1-2-2-3-1-2-3-2-2-1">Đẻ nhánh</span><span class="sep" data-kid="1-2-2-3-1-2-3-2-2-2"></span><span data-kid="1-2-2-3-1-2-3-2-2-3">mực nước 4 cm</span><span class="sep" data-kid="1-2-2-3-1-2-3-2-2-4"></span><span data-kid="1-2-2-3-1-2-3-2-2-5">0 ảnh</span></div>
 </div>
-<div class="p-row p-sub">
-<div><div class="p-name">Chờ duyệt trong giai đoạn</div></div>
-<div class="p-val"><span class="p-num" style="font-size:13px">6</span><span class="chip warn">Chờ duyệt</span></div>
+<div class="j-time" data-kid="1-2-2-3-1-2-3-3"><b data-kid="1-2-2-3-1-2-3-3-1">14/03</b><small data-kid="1-2-2-3-1-2-3-3-2">07:10</small></div>
+<div class="j-state" data-kid="1-2-2-3-1-2-3-4"><span class="chip bad" data-kid="1-2-2-3-1-2-3-4-1">Thiếu ảnh</span></div>
 </div>
-<div class="p-row">
-<div><div class="p-name">Làm đòng</div><div class="p-date">06/04 – 25/04</div></div>
-<div class="p-val"><span class="p-num" style="color:#9AA99F">0</span><span class="chip mute">Chưa mở</span></div>
+<div class="j-row" data-kid="1-2-2-3-1-2-4">
+<div class="ava" data-kid="1-2-2-3-1-2-4-1">MK</div>
+<div data-kid="1-2-2-3-1-2-4-2" style="min-width:0">
+<div class="j-name" data-kid="1-2-2-3-1-2-4-2-1">Phạm Minh Khoa · Làm cỏ đợt 2</div>
+<div class="j-meta" data-kid="1-2-2-3-1-2-4-2-2"><span data-kid="1-2-2-3-1-2-4-2-2-1">Đẻ nhánh</span><span class="sep" data-kid="1-2-2-3-1-2-4-2-2-2"></span><span data-kid="1-2-2-3-1-2-4-2-2-3">dọn cỏ bờ thửa</span><span class="sep" data-kid="1-2-2-3-1-2-4-2-2-4"></span><span data-kid="1-2-2-3-1-2-4-2-2-5">2 ảnh</span></div>
 </div>
-<div class="foot-link"><a class="link" href="#">Mở tiến độ lớp <i class="ti ti-arrow-right"></i></a></div>
+<div class="j-time" data-kid="1-2-2-3-1-2-4-3"><b data-kid="1-2-2-3-1-2-4-3-1">15/03</b><small data-kid="1-2-2-3-1-2-4-3-2">15:30</small></div>
+<div class="j-state" data-kid="1-2-2-3-1-2-4-4"><span class="chip warn" data-kid="1-2-2-3-1-2-4-4-1">Chờ duyệt</span></div>
+</div>
+<div class="j-row" data-kid="1-2-2-3-1-2-5">
+<div class="ava" data-kid="1-2-2-3-1-2-5-1">VT</div>
+<div data-kid="1-2-2-3-1-2-5-2" style="min-width:0">
+<div class="j-name" data-kid="1-2-2-3-1-2-5-2-1">Vũ Thu Trang · Kiểm tra sâu bệnh</div>
+<div class="j-meta" data-kid="1-2-2-3-1-2-5-2-2"><span data-kid="1-2-2-3-1-2-5-2-2-1">Đẻ nhánh</span><span class="sep" data-kid="1-2-2-3-1-2-5-2-2-2"></span><span data-kid="1-2-2-3-1-2-5-2-2-3">22/50 khóm bị cuốn</span><span class="sep" data-kid="1-2-2-3-1-2-5-2-2-4"></span><span data-kid="1-2-2-3-1-2-5-2-2-5">2 ảnh · có chẩn đoán</span></div>
+</div>
+<div class="j-time" data-kid="1-2-2-3-1-2-5-3"><b data-kid="1-2-2-3-1-2-5-3-1">15/03</b><small data-kid="1-2-2-3-1-2-5-3-2">09:05</small></div>
+<div class="j-state" data-kid="1-2-2-3-1-2-5-4"><span class="chip warn" data-kid="1-2-2-3-1-2-5-4-1">Chờ duyệt</span></div>
+</div>
 </section>
-<section class="card">
-<div class="card-h">
-<span class="t"><i class="ti ti-user-exclamation"></i>Sinh viên cần hỗ trợ</span>
-<div class="r"><span class="meta">3 bạn</span></div>
 </div>
-<div class="s-row">
-<div class="ava">LH</div>
-<div class="s-body"><strong>Lê Thị Hoa</strong><span>2 bản ghi bị yêu cầu bổ sung · 5 ngày chưa ghi</span></div>
-<button class="btn sm">Nhắn</button>
+<aside class="col-side" data-kid="1-2-2-3-2">
+<section class="card" data-kid="1-2-2-3-2-1">
+<div class="card-h" data-kid="1-2-2-3-2-1-1">
+<span class="t" data-kid="1-2-2-3-2-1-1-1"><i class="ti ti-chart-bar" data-kid="1-2-2-3-2-1-1-1-1"></i>Tiến độ vụ theo giai đoạn</span>
+<div class="r" data-kid="1-2-2-3-2-1-1-2"><span class="meta" data-kid="1-2-2-3-2-1-1-2-1">32 SV · 8 ô</span></div>
 </div>
-<div class="s-row">
-<div class="ava">MK</div>
-<div class="s-body"><strong>Phạm Minh Khoa</strong><span>3 bản ghi không có ảnh · bài 21 chưa nộp</span></div>
-<button class="btn sm">Nhắn</button>
+<div class="p-row" data-kid="1-2-2-3-2-1-2">
+<div data-kid="1-2-2-3-2-1-2-1"><div class="p-name" data-kid="1-2-2-3-2-1-2-1-1">Mạ</div><div class="p-date" data-kid="1-2-2-3-2-1-2-1-2">20/01 – 11/02</div></div>
+<div class="p-val" data-kid="1-2-2-3-2-1-2-2"><span class="p-num" data-kid="1-2-2-3-2-1-2-2-1">58</span><span class="chip ok" data-kid="1-2-2-3-2-1-2-2-2">Đã duyệt</span></div>
 </div>
-<div class="s-row">
-<div class="ava">TA</div>
-<div class="s-body"><strong>Bùi Tuấn Anh</strong><span>Mực nước ghi 8 cm, ngoài ngưỡng 3–5 cm</span></div>
-<button class="btn sm">Nhắn</button>
+<div class="p-row" data-kid="1-2-2-3-2-1-3">
+<div data-kid="1-2-2-3-2-1-3-1"><div class="p-name" data-kid="1-2-2-3-2-1-3-1-1">Đẻ nhánh</div><div class="p-date" data-kid="1-2-2-3-2-1-3-1-2">12/02 – 05/04</div></div>
+<div class="p-val" data-kid="1-2-2-3-2-1-3-2"><span class="p-num" data-kid="1-2-2-3-2-1-3-2-1">90</span><span class="chip ok" data-kid="1-2-2-3-2-1-3-2-2">Đã duyệt</span></div>
+</div>
+<div class="p-row p-sub" data-kid="1-2-2-3-2-1-4">
+<div data-kid="1-2-2-3-2-1-4-1"><div class="p-name" data-kid="1-2-2-3-2-1-4-1-1">Chờ duyệt trong giai đoạn</div></div>
+<div class="p-val" data-kid="1-2-2-3-2-1-4-2"><span class="p-num" data-kid="1-2-2-3-2-1-4-2-1" style="font-size:13px">6</span><span class="chip warn" data-kid="1-2-2-3-2-1-4-2-2">Chờ duyệt</span></div>
+</div>
+<div class="p-row" data-kid="1-2-2-3-2-1-5">
+<div data-kid="1-2-2-3-2-1-5-1"><div class="p-name" data-kid="1-2-2-3-2-1-5-1-1">Làm đòng</div><div class="p-date" data-kid="1-2-2-3-2-1-5-1-2">06/04 – 25/04</div></div>
+<div class="p-val" data-kid="1-2-2-3-2-1-5-2"><span class="p-num" data-kid="1-2-2-3-2-1-5-2-1" style="color:#9AA99F">0</span><span class="chip mute" data-kid="1-2-2-3-2-1-5-2-2">Chưa mở</span></div>
+</div>
+<div class="foot-link" data-kid="1-2-2-3-2-1-6"><a class="link" data-kid="1-2-2-3-2-1-6-1" href="#">Mở tiến độ lớp <i class="ti ti-arrow-right" data-kid="1-2-2-3-2-1-6-1-1"></i></a></div>
+</section>
+<section class="card" data-kid="1-2-2-3-2-2">
+<div class="card-h" data-kid="1-2-2-3-2-2-1">
+<span class="t" data-kid="1-2-2-3-2-2-1-1"><i class="ti ti-user-exclamation" data-kid="1-2-2-3-2-2-1-1-1"></i>Sinh viên cần hỗ trợ</span>
+<div class="r" data-kid="1-2-2-3-2-2-1-2"><span class="meta" data-kid="1-2-2-3-2-2-1-2-1">3 bạn</span></div>
+</div>
+<div class="s-row" data-kid="1-2-2-3-2-2-2">
+<div class="ava" data-kid="1-2-2-3-2-2-2-1">LH</div>
+<div class="s-body" data-kid="1-2-2-3-2-2-2-2"><strong data-kid="1-2-2-3-2-2-2-2-1">Lê Thị Hoa</strong><span data-kid="1-2-2-3-2-2-2-2-2">2 bản ghi bị yêu cầu bổ sung · 5 ngày chưa ghi</span></div>
+<button class="btn sm" data-kid="1-2-2-3-2-2-2-3">Nhắn</button>
+</div>
+<div class="s-row" data-kid="1-2-2-3-2-2-3">
+<div class="ava" data-kid="1-2-2-3-2-2-3-1">MK</div>
+<div class="s-body" data-kid="1-2-2-3-2-2-3-2"><strong data-kid="1-2-2-3-2-2-3-2-1">Phạm Minh Khoa</strong><span data-kid="1-2-2-3-2-2-3-2-2">3 bản ghi không có ảnh · bài 21 chưa nộp</span></div>
+<button class="btn sm" data-kid="1-2-2-3-2-2-3-3">Nhắn</button>
+</div>
+<div class="s-row" data-kid="1-2-2-3-2-2-4">
+<div class="ava" data-kid="1-2-2-3-2-2-4-1">TA</div>
+<div class="s-body" data-kid="1-2-2-3-2-2-4-2"><strong data-kid="1-2-2-3-2-2-4-2-1">Bùi Tuấn Anh</strong><span data-kid="1-2-2-3-2-2-4-2-2">Mực nước ghi 8 cm, ngoài ngưỡng 3–5 cm</span></div>
+<button class="btn sm" data-kid="1-2-2-3-2-2-4-3">Nhắn</button>
 </div>
 </section>
 </aside>
@@ -386,4 +420,788 @@ h1{font-size:26px;font-weight:700;letter-spacing:-.015em;line-height:1.2}
 </div>
 </div>
 </div>
-<script src="../js/teacher/dashboard.js"></script></body></html>
+<script>
+/* ==== local-js/aa.js (inlined) ==== */
+/* AgriAcademy — tiện ích dùng chung cho bản local M09–M15 (thuần trình duyệt, không phụ thuộc). */
+(function () {
+  var NS = 'agri-local-';
+  var mem = {};
+
+  /* ---------- lưu trữ ---------- */
+  function log(action, detail) {
+    var raw = null;
+    try { raw = localStorage.getItem(NS + 'activity-log'); } catch (e) {}
+    if (raw == null) { try { raw = sessionStorage.getItem(NS + 'activity-log'); } catch (e) {} }
+    if (raw == null) raw = mem['activity-log'] || null;
+    var list = [];
+    try { list = raw ? JSON.parse(raw) : []; } catch (e) { list = []; }
+    if (!Array.isArray(list)) list = [];
+    list.unshift({
+      at: now(),
+      action: String(action || 'Thao tác').slice(0, 140),
+      detail: String(detail || '').slice(0, 700),
+      actor: 'TS. Nguyễn Thị Mai'
+    });
+    store('activity-log', list.slice(0, 200));
+  }
+  function store(key, val) {
+    var raw = JSON.stringify(val);
+    mem[key] = raw;
+    try { localStorage.setItem(NS + key, raw); return true; }
+    catch (e) {
+      try {
+        localStorage.removeItem(NS + key); // đừng để bản cũ trong localStorage che bản mới
+        sessionStorage.setItem(NS + key, raw);
+      } catch (e2) {}
+      return false;
+    }
+  }
+  function load(key, def) {
+    var raw = null;
+    try { raw = localStorage.getItem(NS + key); } catch (e) {}
+    if (raw == null) { try { raw = sessionStorage.getItem(NS + key); } catch (e) {} }
+    if (raw == null) raw = (key in mem) ? mem[key] : null;
+    if (raw == null) return def;
+    try { return JSON.parse(raw); } catch (e) { return def; }
+  }
+  function del(key) {
+    delete mem[key];
+    try { localStorage.removeItem(NS + key); } catch (e) {}
+    try { sessionStorage.removeItem(NS + key); } catch (e) {}
+  }
+
+  /* ---------- tiện ích ---------- */
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function now() {
+    var d = new Date();
+    return pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+  function uid(p) { return (p || 'id') + '-' + Date.now().toString(36) + Math.floor(Math.random() * 1e4).toString(36); }
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function go(url) { if (window.__AA_ROUTE__) { window.__AA_ROUTE__(url); return; } window.location.href = url; }
+
+  /* ---------- CSS dùng chung (toast, modal, form, menu) ---------- */
+  function injectCss() {
+    if (document.getElementById('aa-css')) return;
+    var st = document.createElement('style');
+    st.id = 'aa-css';
+    st.textContent =
+      '.aa-toast-wrap{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99999;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}' +
+      '.aa-toast{background:#0A2A1B;color:#fff;font:600 12.5px/1.45 "VN",system-ui,sans-serif;padding:9px 14px;border-radius:10px;box-shadow:0 12px 30px -10px rgba(0,0,0,.45);max-width:560px;text-align:center}' +
+      '.aa-toast.ok{background:#14573A}.aa-toast.err{background:#8B3F33}.aa-toast.warn{background:#6C4E1E}' +
+      '.aa-mask{position:fixed;inset:0;background:rgba(8,26,17,.55);z-index:90000;display:grid;place-items:center;padding:24px}' +
+      '.aa-modal{background:#fff;border-radius:16px;width:min(480px,100%);max-height:88vh;display:flex;flex-direction:column;box-shadow:0 30px 80px -20px rgba(0,0,0,.5);color:#14261C;font:500 13px/1.5 "VN",system-ui,sans-serif;text-align:left}' +
+      '.aa-mh{padding:15px 18px 12px;border-bottom:1px solid #E9EFE3;display:flex;align-items:center;gap:10px}' +
+      '.aa-mh h3{font-size:15px;font-weight:700;flex:1;margin:0}' +
+      '.aa-mx{width:30px;height:30px;border-radius:8px;border:none;background:none;color:#6C8175;font-size:20px;line-height:1;cursor:pointer}' +
+      '.aa-mx:hover{background:#F1F6EC}' +
+      '.aa-mb{padding:14px 18px;overflow:auto;display:flex;flex-direction:column;gap:11px}' +
+      '.aa-mb p{margin:0}' +
+      '.aa-mf{padding:12px 18px;border-top:1px solid #E9EFE3;display:flex;justify-content:flex-end;gap:8px;background:#FCFDFA;border-radius:0 0 16px 16px}' +
+      '.aa-btn{height:34px;padding:0 13px;border-radius:9px;border:1px solid #DCE4D6;background:#fff;font:600 12.5px/1 "VN",system-ui,sans-serif;color:#14261C;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}' +
+      '.aa-btn:hover{border-color:#C3D3BE}.aa-btn.primary{background:#14573A;border-color:#14573A;color:#fff}' +
+      '.aa-btn.danger{border-color:#E7C1B7;color:#8B3F33}.aa-btn[disabled]{opacity:.5;cursor:not-allowed}' +
+      '.aa-field{display:flex;flex-direction:column;gap:4px}' +
+      '.aa-field>label{font-size:11.5px;font-weight:600;color:#6A7F72}' +
+      '.aa-field input,.aa-field select,.aa-field textarea{width:100%;box-sizing:border-box;border:1px solid #DCE4D6;border-radius:9px;background:#fff;padding:8px 10px;font:500 12.5px/1.5 "VN",system-ui,sans-serif;color:#14261C}' +
+      '.aa-field textarea{min-height:74px;resize:vertical}' +
+      '.aa-field input:focus,.aa-field select:focus,.aa-field textarea:focus{outline:none;border-color:#1F7A50;box-shadow:0 0 0 3px rgba(31,122,80,.13)}' +
+      '.aa-field .hint{font-size:11px;color:#87978D}' +
+      '.aa-check{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:500;cursor:pointer}' +
+      '.aa-check input{width:16px;height:16px;accent-color:#1F7A50}' +
+      '.aa-grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}' +
+      '.aa-ferr{display:none;color:#8B3F33;background:#FBE7E2;border-radius:8px;padding:7px 9px;font-size:11.5px;font-weight:500}' +
+      '.aa-ferr.on{display:block}' +
+      '.aa-menu{position:fixed;z-index:95000;background:#fff;border:1px solid #DCE4D6;border-radius:11px;box-shadow:0 18px 40px -16px rgba(10,42,27,.45);padding:5px;min-width:180px;font:500 12.5px/1.3 "VN",system-ui,sans-serif;color:#14261C}' +
+      '.aa-menu button{display:flex;width:100%;align-items:center;gap:8px;text-align:left;padding:8px 10px;border:none;background:none;border-radius:7px;font:inherit;color:inherit;cursor:pointer}' +
+      '.aa-menu button:hover{background:#F1F7EC}.aa-menu button.on{background:#E9F6EE;color:#14573A;font-weight:700}' +
+      '.aa-menu button.danger{color:#8B3F33}.aa-menu button[disabled]{opacity:.45;cursor:not-allowed}' +
+      '.aa-menu .sep{height:1px;background:#E9EFE3;margin:4px 2px}' +
+      '.aa-menu .lab{padding:6px 10px 3px;font-size:10.5px;font-weight:700;letter-spacing:.06em;color:#87978D;text-transform:uppercase}';
+    document.head.appendChild(st);
+  }
+
+  /* ---------- toast ---------- */
+  function toast(msg, kind, ms) {
+    injectCss();
+    var wrap = document.querySelector('.aa-toast-wrap');
+    if (!wrap) { wrap = document.createElement('div'); wrap.className = 'aa-toast-wrap'; document.body.appendChild(wrap); }
+    var t = document.createElement('div');
+    t.className = 'aa-toast' + (kind ? ' ' + kind : '');
+    t.textContent = msg;
+    wrap.appendChild(t);
+    setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, ms || (kind === 'err' ? 4200 : 2800));
+  }
+
+  /* ---------- modal ---------- */
+  function modal(opts) {
+    injectCss();
+    opts = opts || {};
+    var mask = document.createElement('div');
+    mask.className = 'aa-mask';
+    mask.innerHTML = '<div class="aa-modal" role="dialog" aria-modal="true" style="width:min(' + (opts.width || 480) + 'px,100%)">' +
+      '<div class="aa-mh"><h3></h3><button type="button" class="aa-mx" aria-label="Đóng">&times;</button></div>' +
+      '<div class="aa-mb"></div><div class="aa-mf"></div></div>';
+    mask.querySelector('.aa-mh h3').textContent = opts.title || '';
+    var body = mask.querySelector('.aa-mb');
+    var foot = mask.querySelector('.aa-mf');
+    if (typeof opts.html === 'string') body.innerHTML = opts.html;
+    else if (opts.body) body.appendChild(opts.body);
+    var closed = false;
+    function close() {
+      if (closed) return; closed = true;
+      document.removeEventListener('keydown', onKey, true);
+      if (mask.parentNode) mask.parentNode.removeChild(mask);
+      if (opts.onClose) opts.onClose();
+    }
+    function onKey(e) { if (e.key === 'Escape') { e.stopPropagation(); close(); } }
+    document.addEventListener('keydown', onKey, true);
+    mask.addEventListener('mousedown', function (e) { if (e.target === mask) close(); });
+    mask.querySelector('.aa-mx').addEventListener('click', close);
+    (opts.buttons || []).forEach(function (b) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'aa-btn' + (b.kind ? ' ' + b.kind : '');
+      btn.textContent = b.label;
+      btn.addEventListener('click', function () {
+        if (b.onClick) { var r = b.onClick(close, mask); if (r === false) return; }
+        if (b.close !== false) close();
+      });
+      foot.appendChild(btn);
+    });
+    if (!opts.buttons || !opts.buttons.length) foot.style.display = 'none';
+    document.body.appendChild(mask);
+    var first = mask.querySelector('input,select,textarea,button.primary,.aa-mf button');
+    if (first && opts.focus !== false) setTimeout(function () { try { first.focus(); } catch (e) {} }, 30);
+    return { close: close, root: mask, body: body, foot: foot };
+  }
+  function confirm(opts, onOk) {
+    modal({
+      title: opts.title || 'Xác nhận',
+      width: opts.width || 440,
+      html: '<p>' + (opts.html || esc(opts.text || '')) + '</p>',
+      buttons: [
+        { label: opts.cancel || 'Hủy' },
+        { label: opts.ok || 'Đồng ý', kind: opts.danger ? 'primary' : 'primary', onClick: function () { if (onOk) onOk(); } }
+      ]
+    });
+  }
+  function alert(title, html) { modal({ title: title, html: html, buttons: [{ label: 'Đóng', kind: 'primary' }] }); }
+
+  /* ---------- form ---------- */
+  function form(opts) {
+    var m = modal({ title: opts.title, width: opts.width || 460, buttons: [], focus: false });
+    var err = document.createElement('div'); err.className = 'aa-ferr';
+    var inputs = {};
+    var wrap = document.createElement('div');
+    wrap.style.display = 'flex'; wrap.style.flexDirection = 'column'; wrap.style.gap = '10px';
+    var gridOpen = false;
+    function ensureWrap() { if (gridOpen) { gridOpen = false; } }
+    (opts.fields || []).forEach(function (f, idx) {
+      if (f.grid === 'start') { wrap.insertAdjacentHTML('beforeend', '<div class="aa-grid2"></div>'); gridOpen = true; }
+      var target = gridOpen ? wrap.lastElementChild : wrap;
+      var row = document.createElement('div'); row.className = 'aa-field';
+      var id = 'aa-f-' + idx + '-' + Date.now();
+      var html = '';
+      if (f.type === 'checkbox') {
+        html = '<label class="aa-check"><input type="checkbox" id="' + id + '"' + (f.value ? ' checked' : '') + '> ' + esc(f.label) + '</label>';
+      } else {
+        html = '<label for="' + id + '">' + esc(f.label) + (f.required ? ' *' : '') + '</label>';
+        if (f.type === 'select') {
+          html += '<select id="' + id + '">' + (f.options || []).map(function (o) {
+            var val = typeof o === 'object' ? o.value : o, lab = typeof o === 'object' ? o.label : o;
+            return '<option value="' + esc(val) + '"' + (String(val) === String(f.value == null ? '' : f.value) ? ' selected' : '') + '>' + esc(lab) + '</option>';
+          }).join('') + '</select>';
+        } else if (f.type === 'textarea') {
+          html += '<textarea id="' + id + '" placeholder="' + esc(f.placeholder || '') + '">' + esc(f.value || '') + '</textarea>';
+        } else {
+          html += '<input id="' + id + '" type="' + esc(f.type || 'text') + '" value="' + esc(f.value == null ? '' : f.value) + '" placeholder="' + esc(f.placeholder || '') + '"' +
+            (f.min != null ? ' min="' + esc(f.min) + '"' : '') + (f.step ? ' step="' + esc(f.step) + '"' : '') + (f.required ? ' required' : '') + '>';
+        }
+        if (f.hint) html += '<span class="hint">' + esc(f.hint) + '</span>';
+      }
+      row.innerHTML = html;
+      target.appendChild(row);
+      var el = row.querySelector('#' + id);
+      inputs[f.name] = { el: el, f: f };
+    });
+    m.body.appendChild(wrap);
+    m.body.appendChild(err);
+    m.foot.style.display = 'flex';
+    var cancel = document.createElement('button'); cancel.type = 'button'; cancel.className = 'aa-btn'; cancel.textContent = opts.cancel || 'Hủy';
+    cancel.addEventListener('click', m.close);
+    var ok = document.createElement('button'); ok.type = 'button'; ok.className = 'aa-btn primary'; ok.textContent = opts.submit || 'Lưu';
+    ok.addEventListener('click', function () {
+      err.className = 'aa-ferr';
+      var vals = {}, firstBad = null;
+      (opts.fields || []).forEach(function (f) {
+        var el = inputs[f.name].el;
+        var v = f.type === 'checkbox' ? el.checked : el.value.trim();
+        if (f.type === 'number' && v !== '') v = Number(v);
+        if (f.required && (v === '' || v == null || v === false)) { if (!firstBad) firstBad = { el: el, f: f }; }
+        vals[f.name] = v;
+      });
+      if (firstBad) {
+        err.textContent = 'Vui lòng nhập ' + firstBad.f.label.replace(/\s*\*$/, '').toLowerCase() + '.';
+        err.className = 'aa-ferr on'; firstBad.el.focus(); return;
+      }
+      var res;
+      try { res = opts.onSubmit ? opts.onSubmit(vals) : undefined; }
+      catch (ex) { res = ex && ex.message ? ex.message : 'Có lỗi khi lưu dữ liệu.'; }
+      if (typeof res === 'string' && res) { err.textContent = res; err.className = 'aa-ferr on'; return; }
+      if (res === false) return;
+      m.close();
+    });
+    m.foot.appendChild(cancel); m.foot.appendChild(ok);
+    if (opts.fields && opts.fields.length) {
+      var f0 = inputs[opts.fields[0].name];
+      setTimeout(function () { try { f0.el.focus(); if (f0.el.select && f0.f.type !== 'select' && f0.f.type !== 'checkbox') f0.el.select(); } catch (e) {} }, 30);
+    }
+    return m;
+  }
+
+  /* ---------- menu nổi neo theo phần tử ---------- */
+  var openMenu = null;
+  function closeMenu() { if (openMenu) { openMenu.remove(); openMenu = null; } }
+  function menu(anchor, items, opts) {
+    injectCss(); closeMenu();
+    opts = opts || {};
+    var el = document.createElement('div'); el.className = 'aa-menu';
+    items.forEach(function (it) {
+      if (it.sep) { var s = document.createElement('div'); s.className = 'sep'; el.appendChild(s); return; }
+      if (it.label && it.heading) { var l = document.createElement('div'); l.className = 'lab'; l.textContent = it.label; el.appendChild(l); return; }
+      var b = document.createElement('button'); b.type = 'button';
+      if (it.active) b.className = 'on';
+      if (it.danger) b.className = (b.className ? b.className + ' ' : '') + 'danger';
+      if (it.disabled) b.disabled = true;
+      b.textContent = (it.active ? '✓ ' : '') + it.label;
+      b.addEventListener('click', function (e) {
+        e.stopPropagation(); closeMenu();
+        if (it.onClick) it.onClick();
+      });
+      el.appendChild(b);
+    });
+    document.body.appendChild(el);
+    var r = anchor.getBoundingClientRect(), w = el.offsetWidth, h = el.offsetHeight;
+    var left = opts.align === 'right' ? r.right - w : r.left;
+    left = Math.max(8, Math.min(left, window.innerWidth - w - 8));
+    var top = r.bottom + 6; if (top + h > window.innerHeight - 8) top = Math.max(8, r.top - h - 6);
+    el.style.left = left + 'px'; el.style.top = top + 'px';
+    openMenu = el;
+    setTimeout(function () {
+      function onDoc(e) { if (el.contains(e.target)) return; closeMenu(); cleanup(); }
+      function onKey(e) { if (e.key === 'Escape') { closeMenu(); cleanup(); } }
+      function cleanup() { document.removeEventListener('mousedown', onDoc, true); document.removeEventListener('keydown', onKey, true); window.removeEventListener('resize', onDoc); }
+      document.addEventListener('mousedown', onDoc, true); document.addEventListener('keydown', onKey, true); window.addEventListener('resize', onDoc);
+    }, 0);
+    return el;
+  }
+
+  /* ---------- thông báo chuyển trang ---------- */
+  function flash(msg, kind) { store('flash', { msg: msg, kind: kind || 'ok' }); }
+  function showFlash() {
+    var f = load('flash', null);
+    if (f && f.msg) { del('flash'); setTimeout(function () { toast(f.msg, f.kind, 3600); }, 250); }
+  }
+
+  /* ---------- nối sidebar / topbar dùng chung ---------- */
+  var NAV = {
+    'Tổng quan lớp': 'teacher-dashboard.html',
+    'Bài giảng': 'teacher-lesson-manage.html',
+    'Bài tập': 'teacher-exercise-build.html',
+    'Duyệt & chấm': 'teacher-grading.html',
+    'Hồ sơ cây trồng': 'teacher-crop-manage.html'
+    ,'Lớp CSE122': 'gv-lop-cse122.html'
+    ,'Thư viện sâu bệnh': 'gv-thu-vien-sau-benh.html'
+    ,'Tiến độ lớp': 'gv-tien-do-lop.html'
+    ,'Nhật ký hoạt động': 'gv-nhat-ky-hoat-dong.html'
+  };
+  function wireSidebar() {
+    var items = document.querySelectorAll('.nav-item');
+    Array.prototype.forEach.call(items, function (a) {
+      var copy = a.cloneNode(true);
+      Array.prototype.forEach.call(copy.querySelectorAll('.nav-badge'), function (b) { b.parentNode.removeChild(b); });
+      var label = (copy.textContent || '').replace(/\s+/g, ' ').trim();
+      var target = NAV[label];
+      if (target) {
+        a.setAttribute('href', target);
+        a.style.cursor = 'pointer';
+      } else {
+        var href = a.getAttribute('href');
+        if (!href || href === '#') {
+          a.setAttribute('href', 'javascript:void(0)');
+          a.title = 'Màn này chưa có trong bộ local M09–M15';
+          a.addEventListener('click', function (e) {
+            e.preventDefault();
+            toast('Màn “' + label + '” chưa có trong bộ local M09–M15.', 'warn');
+          });
+        }
+      }
+    });
+  }
+  function wireTopbar() {
+    var bell = document.querySelector('.icon-btn[title="Thông báo"]');
+    if (bell) bell.addEventListener('click', function () {
+      var n = store('seen-bell', true);
+      bell.querySelector('.dot') && (bell.querySelector('.dot').style.display = 'none');
+      toast('Thông báo: 2 bài nộp mới chờ chấm · 1 yêu cầu bổ sung đã được phản hồi.', 'ok', 3600);
+    });
+    var help = document.querySelector('.icon-btn[title="Trợ giúp"]');
+    if (help) help.addEventListener('click', function () { toast('Dùng thanh bên để chuyển màn, hoặc tìm kiếm trong từng màn. Bộ local M09–M15 lưu dữ liệu trong trình duyệt.', 'ok', 3600); });
+    var ava = document.querySelector('.top-ava');
+    if (ava) ava.addEventListener('click', function () { toast('TS. Nguyễn Thị Mai · Giảng viên phụ trách CSE122 · Vụ Lúa — Đông Xuân 2026.', 'ok'); });
+    var season = document.querySelector('.season-pick');
+    if (season) season.addEventListener('click', function () { toast('Vụ đang xem: Lúa — Đông Xuân 2026 · Ngày 56/125 · Giai đoạn đẻ nhánh. Bộ local chỉ có vụ này.', 'ok'); });
+    document.addEventListener('keydown', function (e) {
+      if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) {
+        var inp = document.querySelector('.topbar .search input');
+        if (inp) { e.preventDefault(); inp.focus(); inp.select(); }
+      }
+    });
+  }
+  function ready(fn) {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn); else fn();
+  }
+
+  window.AA = {
+    store: store, load: load, del: del, esc: esc, now: now, uid: uid, clone: clone, go: go,
+    toast: toast, modal: modal, confirm: confirm, alert: alert, form: form, menu: menu, closeMenu: closeMenu,
+    flash: flash, wireSidebar: wireSidebar, wireTopbar: wireTopbar, ready: ready, log: log
+  };
+
+  ready(function () {
+    injectCss();
+    wireSidebar();
+    wireTopbar();
+    showFlash();
+  });
+})();
+
+</script>
+<script>
+/* ==== local-js/m09.js (inlined) ==== */
+/* M09 — Tổng quan lớp: số liệu động, hàng đợi có hành vi thật, duyệt nhanh, trả lời chẩn đoán, nhắn hỗ trợ, xuất báo cáo. */
+(function () {
+  var AA = window.AA, KEY = 'm09';
+  var DEFAULT_STATE = {
+    updated: '17/03 · 08:10', query: '',
+    journals: [
+      { id: '1', ini: 'ĐA', name: 'Trần Huy Đức An', task: 'Bón phân đợt 1', stage: 'Đẻ nhánh', detail: '10 kg NPK 16-16-8 / 500 m²', evidence: '1 ảnh', date: '13/03', time: '16:42', status: 'pending' },
+      { id: '2', ini: 'LH', name: 'Lê Thị Hoa', task: 'Tưới nước ruộng', stage: 'Đẻ nhánh', detail: 'mực nước 4 cm', evidence: '0 ảnh', date: '14/03', time: '07:10', status: 'missing' },
+      { id: '3', ini: 'NB', name: 'Nguyễn Văn Bình', task: 'Bón phân đợt 1', stage: 'Đẻ nhánh', detail: '10 kg NPK 16-16-8 / 500 m²', evidence: '2 ảnh', date: '15/03', time: '17:20', status: 'pending' },
+      { id: '4', ini: 'MK', name: 'Phạm Minh Khoa', task: 'Làm cỏ đợt 2', stage: 'Đẻ nhánh', detail: 'dọn cỏ bờ thửa', evidence: '2 ảnh', date: '15/03', time: '15:30', status: 'pending' },
+      { id: '5', ini: 'VT', name: 'Vũ Thu Trang', task: 'Kiểm tra sâu bệnh', stage: 'Đẻ nhánh', detail: '22/50 khóm bị cuốn', evidence: '2 ảnh · có chẩn đoán', date: '15/03', time: '09:05', status: 'pending' }
+      ,{ id: '6', ini: 'BT', name: 'Bùi Tuấn Anh', task: 'Theo dõi mực nước', stage: 'Đẻ nhánh', detail: 'mực nước 4 cm', evidence: '1 ảnh', date: '16/03', time: '08:15', status: 'pending' }
+    ],
+    assignments: [
+      { title: 'Bài 21', due: '19/03', submitted: 28, total: 32 },
+      { title: 'Bài 22', due: '22/03', submitted: 12, total: 32 }
+    ],
+    diagnoses: [
+      { id: 'd1', text: 'Vì sao lá lúa bị cuốn thành ống dọc gân?', tag: 'Sâu cuốn lá', from: '12/03', answer: '' },
+      { id: 'd2', text: 'Cách phân biệt sâu cuốn lá nhỏ và sâu đục thân?', tag: 'Sâu cuốn lá', from: '12/03', answer: '' },
+      { id: 'd3', text: 'Vết bệnh đạo ôn trên lá lúa trông như thế nào?', tag: 'Đạo ôn', from: '12/03', answer: '' }
+    ],
+    progress: [
+      { name: 'Mạ', date: '20/01 – 11/02', approved: 58, state: 'done' },
+      { name: 'Đẻ nhánh', date: '12/02 – 05/04', approved: 90, state: 'active' },
+      { name: 'Làm đòng', date: '06/04 – 25/04', approved: 0, state: 'next' },
+      { name: 'Trổ – chín', date: '26/04 – 15/05', approved: 0, state: 'next' },
+      { name: 'Thu hoạch', date: '16/05 – 25/05', approved: 0, state: 'next' }
+    ],
+    support: [
+      { ini: 'LH', name: 'Lê Thị Hoa', reason: '2 bản ghi bị yêu cầu bổ sung · 5 ngày chưa ghi', contacted: false },
+      { ini: 'MK', name: 'Phạm Minh Khoa', reason: '3 bản ghi không có ảnh · bài 21 chưa nộp', contacted: false },
+      { ini: 'TA', name: 'Bùi Tuấn Anh', reason: 'Mực nước ghi 8 cm, ngoài ngưỡng 3–5 cm', contacted: false }
+    ],
+    messages: []
+  };
+  var state;
+  var qs = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
+  var el = function (s) { return document.querySelector(s); };
+
+  function loadState() {
+    var saved = AA.load(KEY, null), s = AA.clone(DEFAULT_STATE);
+    if (saved && typeof saved === 'object') {
+      Object.keys(s).forEach(function (k) {
+        if (k === 'query') return;
+        if (Array.isArray(s[k]) && Array.isArray(saved[k])) s[k] = saved[k];
+        else if (typeof saved[k] === 'string' && k === 'updated') s[k] = saved[k];
+      });
+    }
+    s.query = '';
+    return s;
+  }
+  function saveState() { AA.store(KEY, state); }
+  function loadM13() {
+    var m = AA.load('m13', null);
+    if (!m || typeof m !== 'object') m = {};
+    if (!m.recs || typeof m.recs !== 'object') m.recs = {};
+    if (!m.log || typeof m.log !== 'object') m.log = {};
+    return m;
+  }
+  function effStatus(j, m13) {
+    var r = m13.recs && m13.recs[j.id];
+    if (r && r.status === 'graded') return 'graded';
+    if (r && r.status === 'returned') return 'returned';
+    return j.status;
+  }
+  function situation() {
+    var m13 = loadM13(), pending = [], eligible = [], missing = [], returned = [], graded = [];
+    state.journals.forEach(function (j) {
+      var e = effStatus(j, m13);
+      if (e === 'graded') { graded.push(j); return; }
+      if (e === 'returned') { returned.push(j); return; }
+      pending.push(j);
+      if (e === 'missing') missing.push(j); else eligible.push(j);
+    });
+    var unanswered = state.diagnoses.filter(function (d) { return !String(d.answer || '').trim(); });
+    return { m13: m13, pending: pending, eligible: eligible, missing: missing, returned: returned, graded: graded, unanswered: unanswered,
+      total: pending.length + state.assignments.length + unanswered.length };
+  }
+  function downloadCsv(name, rows) {
+    var csv = '\uFEFF' + rows.map(function (r) { return r.map(function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }).join(','); }).join('\r\n');
+    var blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); if (a.parentNode) a.parentNode.removeChild(a); }, 500);
+  }
+  function matches(query, text) { var q = query.trim().toLowerCase(); return !q || String(text).toLowerCase().indexOf(q) >= 0; }
+
+  /* ---------- dữ liệu dẫn xuất ---------- */
+  function journalView() {
+    var m13 = loadM13();
+    return state.journals.map(function (j) { return { j: j, e: effStatus(j, m13) }; });
+  }
+  function pendingList() {
+    return journalView().filter(function (x) { return x.e !== 'graded' && x.e !== 'returned'; });
+  }
+  function returnedCount() {
+    return journalView().filter(function (x) { return x.e === 'returned'; }).length;
+  }
+  function unanswered() { return state.diagnoses.filter(function (d) { return !String(d.answer || '').trim(); }); }
+  function statusText(e) {
+    if (e === 'graded') return 'Đã chấm';
+    if (e === 'returned') return 'Yêu cầu bổ sung';
+    if (e === 'missing') return 'Thiếu ảnh';
+    return 'Chờ duyệt';
+  }
+  function queueCounts() {
+    var p = pendingList(), un = unanswered();
+    return { journals: p.length, assignments: state.assignments.length, diagnoses: un.length, total: p.length + state.assignments.length + un.length };
+  }
+  function journalMatches(j) {
+    return matches(state.query, [j.name, j.task, j.stage, j.detail, j.evidence, j.date, j.time].join(' '));
+  }
+  function supportMatches(s) {
+    return matches(state.query, [s.name, s.reason].join(' '));
+  }
+  function touch() { state.updated = AA.now(); }
+
+  /* ---------- render ---------- */
+  function renderQueue() {
+    var card = qs('.col-main .card')[0]; if (!card) return;
+    var c = queueCounts(), p = pendingList(), un = unanswered();
+    var old = '—';
+    if (p.length) {
+      old = p.map(function (x) { return x.j.date; }).sort(function (a, b) {
+        var pa = a.split('/'), pb = b.split('/');
+        return (Number(pa[1]) * 100 + Number(pa[0])) - (Number(pb[1]) * 100 + Number(pb[0]));
+      })[0];
+    }
+    var students = {};
+    p.forEach(function (x) { students[x.j.name] = 1; });
+    var missing = p.filter(function (x) { return x.e === 'missing'; }).length;
+    var ret = returnedCount();
+    var sub1 = p.length
+      ? 'Sớm nhất ' + old + ' · ' + Object.keys(students).length + ' sinh viên' + (missing ? ' · ' + missing + ' bản ghi thiếu ảnh' : '') + (ret ? ' · ' + ret + ' yêu cầu bổ sung' : '')
+      : 'Không còn nhật ký nào đang chờ duyệt.';
+    var asgSub = state.assignments.map(function (a) {
+      return AA.esc(a.title) + ' · hạn ' + AA.esc(a.due) + ' · ' + a.submitted + '/' + a.total + ' đã nộp';
+    }).join('&nbsp;&nbsp; ');
+    var tagCount = {};
+    un.forEach(function (d) { tagCount[d.tag] = (tagCount[d.tag] || 0) + 1; });
+    var tagTxt = Object.keys(tagCount).map(function (k) { return tagCount[k] + ' câu về ' + k.toLowerCase(); }).join(' · ');
+    var diagSub = un.length
+      ? 'Gửi từ ' + un[0].from + (un.length > 1 ? ' và các ngày sau' : '') + (tagTxt ? ' · ' + tagTxt : '')
+      : 'Đã trả lời tất cả câu hỏi chẩn đoán của sinh viên.';
+
+    card.innerHTML =
+      '<div class="card-h"><span class="t"><i class="ti ti-inbox"></i>Hàng đợi cần xử lý</span>' +
+      '<div class="r"><span class="meta">Cập nhật ' + AA.esc(state.updated) + '</span>' +
+      '<span class="chip ' + (c.total ? 'warn' : 'ok') + '">' + c.total + ' mục</span></div></div>' +
+      '<div class="q-row"><span class="q-ico"><i class="ti ti-file-text"></i></span>' +
+      '<div class="q-body"><strong>' + p.length + ' nhật ký chờ duyệt</strong><span>' + AA.esc(sub1) + '</span></div>' +
+      '<div class="q-act"><button type="button" class="btn sm" data-q="queue">Xem hàng đợi</button>' +
+      '<button type="button" class="btn sm primary" data-q="approve"' + (p.length ? '' : ' disabled') + '><i class="ti ti-check"></i>Duyệt ngay</button></div></div>' +
+      '<div class="q-row"><span class="q-ico"><i class="ti ti-clipboard-text"></i></span>' +
+      '<div class="q-body"><strong>' + state.assignments.length + ' bài tập sắp hạn</strong><span>' + asgSub + '</span></div>' +
+      '<div class="q-act"><button type="button" class="btn sm" data-q="subs">Xem bài nộp</button></div></div>' +
+      '<div class="q-row"><span class="q-ico"><i class="ti ti-message-circle"></i></span>' +
+      '<div class="q-body"><strong>' + un.length + ' câu hỏi chẩn đoán chưa trả lời</strong><span>' + AA.esc(diagSub) + '</span></div>' +
+      '<div class="q-act"><button type="button" class="btn sm" data-q="diag"' + (un.length ? '' : ' disabled') + '>' + (un.length ? 'Trả lời' : 'Đã trả lời') + '</button></div></div>';
+  }
+
+  function journalRow(x) {
+    var j = x.j, cls = x.e === 'missing' ? 'bad' : (x.e === 'returned' ? 'bad' : 'warn');
+    return '<div class="j-row" data-jid="' + AA.esc(j.id) + '" title="Mở trong Duyệt &amp; chấm" style="cursor:pointer">' +
+      '<div class="ava">' + AA.esc(j.ini) + '</div>' +
+      '<div style="min-width:0"><div class="j-name">' + AA.esc(j.name) + ' · ' + AA.esc(j.task) + '</div>' +
+      '<div class="j-meta"><span>' + AA.esc(j.stage) + '</span><span class="sep"></span><span>' + AA.esc(j.detail) + '</span><span class="sep"></span><span>' + AA.esc(j.evidence) + '</span></div></div>' +
+      '<div class="j-time"><b>' + AA.esc(j.date) + '</b><small>' + AA.esc(j.time) + '</small></div>' +
+      '<div class="j-state"><span class="chip ' + cls + '">' + statusText(x.e) + '</span></div></div>';
+  }
+  function renderJournals() {
+    var card = qs('.col-main .card')[1]; if (!card) return;
+    var all = pendingList(), list = all.filter(function (x) { return journalMatches(x.j); });
+    var q = state.query.trim(), head = '';
+    if (q) head = '<span class="meta">' + list.length + '/' + all.length + ' khớp “' + AA.esc(q) + '”</span>';
+    var rows = list.length
+      ? list.map(journalRow).join('')
+      : '<div style="padding:30px 18px;text-align:center;color:#6C8175;font-size:12.5px;line-height:1.7">' +
+        (all.length ? 'Không có nhật ký nào khớp từ khóa tìm kiếm.' : 'Không còn nhật ký chờ duyệt.') + '</div>';
+    card.innerHTML =
+      '<div class="card-h"><span class="t"><i class="ti ti-file-text"></i>Nhật ký chờ duyệt</span>' +
+      '<div class="r">' + head + '<a class="link" href="#" data-j="all">Tất cả ' + all.length + ' <i class="ti ti-arrow-right"></i></a></div></div>' + rows;
+  }
+
+  function pendingInStage(stageName) {
+    var m = loadM13();
+    return state.journals.filter(function (j) { return j.stage === stageName && effStatus(j, m) !== 'graded'; }).length;
+  }
+  function renderProgress() {
+    var card = qs('.col-side .card')[0]; if (!card) return;
+    var html = '<div class="card-h"><span class="t"><i class="ti ti-chart-bar"></i>Tiến độ vụ theo giai đoạn</span>' +
+      '<div class="r"><span class="meta">32 SV · 8 ô</span></div></div>';
+    state.progress.forEach(function (p) {
+      var chip = p.state === 'next'
+        ? '<span class="chip mute">Chưa mở</span>'
+        : '<span class="chip ok">Đã duyệt</span>';
+      var numStyle = p.state === 'next' ? ' style="color:#9AA99F"' : '';
+      html += '<div class="p-row"><div><div class="p-name">' + AA.esc(p.name) + '</div><div class="p-date">' + AA.esc(p.date) + '</div></div>' +
+        '<div class="p-val"><span class="p-num"' + numStyle + '>' + p.approved + '</span>' + chip + '</div></div>';
+      if (p.state === 'active') {
+        html += '<div class="p-row p-sub"><div><div class="p-name">Chờ duyệt trong giai đoạn</div></div>' +
+          '<div class="p-val"><span class="p-num" style="font-size:13px">' + pendingInStage(p.name) + '</span><span class="chip warn">Chờ duyệt</span></div></div>';
+      }
+    });
+    html += '<div class="foot-link"><a class="link" href="#" data-p="progress">Mở tiến độ lớp <i class="ti ti-arrow-right"></i></a></div>';
+    card.innerHTML = html;
+  }
+
+  function supportRow(s, i) {
+    return '<div class="s-row"><div class="ava">' + AA.esc(s.ini) + '</div>' +
+      '<div class="s-body"><strong>' + AA.esc(s.name) + '</strong><span>' + AA.esc(s.reason) + '</span>' +
+      (s.contacted ? '<span style="color:#1F7A50;margin-top:2px"><i class="ti ti-check" style="font-size:12px;vertical-align:-1px"></i> Đã nhắn' +
+        (s.lastMessage ? ' · ' + AA.esc(s.lastMessage.length > 64 ? s.lastMessage.slice(0, 64) + '…' : s.lastMessage) : '') + '</span>' : '') + '</div>' +
+      '<button type="button" class="btn sm" data-s="' + i + '">' + (s.contacted ? 'Nhắn lại' : 'Nhắn') + '</button></div>';
+  }
+  function renderSupport() {
+    var card = qs('.col-side .card')[1]; if (!card) return;
+    var q = state.query.trim(), list = [];
+    state.support.forEach(function (s, i) { if (supportMatches(s)) list.push({ s: s, i: i }); });
+    var remain = state.support.filter(function (s) { return !s.contacted; }).length;
+    var rows = list.length
+      ? list.map(function (x) { return supportRow(x.s, x.i); }).join('')
+      : '<div style="padding:26px 18px;text-align:center;color:#6C8175;font-size:12.5px;line-height:1.7">Không có sinh viên nào khớp từ khóa tìm kiếm.</div>';
+    card.innerHTML =
+      '<div class="card-h"><span class="t"><i class="ti ti-user-exclamation"></i>Sinh viên cần hỗ trợ</span>' +
+      '<div class="r">' + (q ? '<span class="meta">' + list.length + '/' + state.support.length + ' khớp</span>' : '') +
+      '<span class="meta">' + remain + ' bạn</span></div></div>' + rows;
+  }
+
+  function renderAll() {
+    renderQueue(); renderJournals(); renderProgress(); renderSupport();
+  }
+
+  /* ---------- hành động ---------- */
+  var M13 = 'teacher-grading.html';
+  function goM13() { AA.go(M13); }
+
+  function statusRow(label, value) { return '<div class="aa-kv"><span>' + label + '</span><strong>' + AA.esc(value) + '</strong></div>'; }
+
+  function combine(s) { return '<div class="aa-comb">' + s + '</div>'; }
+
+  function openProgress() {
+    var rows = state.progress.map(function (p) {
+      var pc = pendingInStage(p.name), pct = Math.max(0, Math.min(100, Number(p.approved) || 0));
+      var chip = p.state === 'next' ? '<span class="chip mute">Chưa mở</span>' : '<span class="chip ok">Đã duyệt</span>';
+      return '<div class="aa-prog"><div class="aa-prog-top"><strong>' + AA.esc(p.name) + '</strong>' + chip +
+        '<span class="aa-prog-date">' + AA.esc(p.date) + '</span></div>' +
+        '<div class="aa-prog-bar"><span style="width:' + pct + '%"></span></div>' +
+        '<div class="aa-prog-meta">' + (p.state === 'active'
+          ? '<span>' + p.approved + ' bản ghi đã duyệt</span><span>' + pc + ' chờ duyệt</span>'
+          : (p.state === 'done' ? '<span>' + p.approved + ' bản ghi đã duyệt · giai đoạn đã đóng</span>' : '<span>Chưa mở · 0 bản ghi</span>')) +
+        '</div></div>';
+    }).join('');
+    var m = AA.modal({
+      title: 'Tiến độ lớp theo giai đoạn', width: 600,
+      html: '<p style="color:#566B5E;font-size:12.5px;line-height:1.6">Lớp CSE122 · 32 sinh viên · 8 ô thực hành · Vụ Lúa — Đông Xuân 2026. Số liệu đồng bộ với thẻ “Tiến độ vụ theo giai đoạn”.</p>' + rows,
+      buttons: [
+        { label: 'Xuất báo cáo', onClick: function () { exportReport(); } },
+        { label: 'Đóng', kind: 'primary' }
+      ]
+    });
+    return m;
+  }
+
+  function openDiagnoses() {
+    var un = unanswered();
+    var body = '';
+    if (un.length) {
+      body += '<p style="color:#566B5E;font-size:12.5px;line-height:1.6">Trả lời từng câu hỏi chẩn đoán của sinh viên. Sau khi gửi, câu hỏi được đánh dấu đã trả lời và không còn trong hàng đợi.</p>';
+      body += un.map(function (d) {
+        return '<div class="aa-diag" data-did="' + AA.esc(d.id) + '">' +
+          '<div class="aa-diag-top"><span class="chip brand">' + AA.esc(d.tag) + '</span><span class="aa-diag-date">Gửi ' + AA.esc(d.from) + '</span></div>' +
+          '<p class="aa-diag-q">' + AA.esc(d.text) + '</p>' +
+          '<div class="aa-field"><label for="diag-' + AA.esc(d.id) + '">Trả lời sinh viên *</label>' +
+          '<textarea id="diag-' + AA.esc(d.id) + '" placeholder="Nhập câu trả lời ngắn, có thể gợi ý sinh viên xem lại bài giảng…">' + AA.esc(d.answer || '') + '</textarea></div>' +
+          '<div class="aa-diag-foot"><span class="aa-diag-err"></span><button type="button" class="aa-btn primary" data-dsend="' + AA.esc(d.id) + '"><i class="ti ti-send"></i>Gửi trả lời</button></div></div>';
+      }).join('');
+    } else {
+      body += '<p style="color:#566B5E;font-size:12.5px;line-height:1.6">Bạn đã trả lời tất cả câu hỏi chẩn đoán. Lịch sử trả lời:</p>';
+      body += state.diagnoses.map(function (d) {
+        return '<div class="aa-diag"><div class="aa-diag-top"><span class="chip brand">' + AA.esc(d.tag) + '</span><span class="aa-diag-date">Gửi ' + AA.esc(d.from) + '</span></div>' +
+          '<p class="aa-diag-q">' + AA.esc(d.text) + '</p><div class="aa-diag-ans"><i class="ti ti-corner-down-right"></i><span>' + AA.esc(d.answer || '') + '</span></div></div>';
+      }).join('') || '<p style="color:#87978D">Chưa có câu hỏi chẩn đoán nào.</p>';
+    }
+    var m = AA.modal({
+      title: un.length ? 'Trả lời câu hỏi chẩn đoán (' + un.length + ')' : 'Câu hỏi chẩn đoán', width: 640,
+      html: body, buttons: [{ label: 'Đóng', kind: 'primary' }]
+    });
+    m.body.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-dsend]'); if (!btn) return;
+      var id = btn.getAttribute('data-dsend'), box = btn.closest('.aa-diag'), ta = box.querySelector('textarea'), err = box.querySelector('.aa-diag-err');
+      var txt = ta.value.trim();
+      if (!txt) { err.textContent = 'Vui lòng nhập nội dung trả lời trước khi gửi.'; ta.focus(); return; }
+      var d = state.diagnoses.filter(function (x) { return x.id === id; })[0]; if (!d) return;
+      d.answer = txt; d.answeredAt = AA.now();
+      AA.log('Trả lời câu hỏi chẩn đoán', d.tag + ' · ' + d.text + ' → ' + txt);
+      touch(); saveState(); renderAll();
+      var left = unanswered().length;
+      m.close();
+      AA.toast('Đã gửi trả lời câu hỏi về ' + d.tag.toLowerCase() + '. ' + (left ? 'Còn ' + left + ' câu chưa trả lời.' : 'Đã trả lời hết câu hỏi chẩn đoán.'), 'ok', 3600);
+    });
+  }
+
+  function openMessage(i) {
+    var s = state.support[i]; if (!s) return;
+    var def = s.lastMessage || ('Chào ' + s.name + ', cô thấy em đang gặp một số vấn đề trong nhật ký thực hành: ' + s.reason.charAt(0).toLowerCase() + s.reason.slice(1) + '. Em kiểm tra lại và bổ sung trước buổi thực hành tới nhé. Nếu cần hỗ trợ thêm, em nhắn lại cho cô.');
+    AA.form({
+      title: 'Nhắn ' + s.name, submit: 'Gửi tin nhắn', width: 520,
+      fields: [
+        { name: 'who', label: 'Người nhận', value: s.name + ' (' + s.ini + ')', hint: s.reason },
+        { name: 'text', label: 'Nội dung tin nhắn', type: 'textarea', required: true, value: def, placeholder: 'Nhập nội dung nhắn sinh viên…' }
+      ],
+      onSubmit: function (v) {
+        if (!v.text) return 'Vui lòng nhập nội dung tin nhắn.';
+        s.contacted = true; s.lastMessage = v.text;
+        state.messages.push({ to: s.name, ini: s.ini, text: v.text, at: AA.now() });
+        AA.log('Nhắn sinh viên', s.name + ' (' + s.ini + '): ' + v.text);
+        touch(); saveState(); renderAll();
+        AA.toast('Đã gửi tin nhắn tới ' + s.name + '.', 'ok');
+      }
+    });
+  }
+
+  function exportReport() {
+    var p = pendingList(), un = unanswered(), m = loadM13();
+    var rows = [
+      ['Mục', 'Đối tượng', 'Chi tiết', 'Trạng thái', 'Thời gian'],
+      ['Lớp', 'CSE122', '32 sinh viên · Học kỳ 2 · 2025–2026 · Vụ Lúa — Đông Xuân 2026', 'Cập nhật ' + state.updated, '']
+    ];
+    p.forEach(function (x) {
+      var j = x.j;
+      rows.push(['Nhật ký chờ duyệt', j.name, j.task + ' · ' + j.stage + ' · ' + j.detail + ' · ' + j.evidence, statusText(x.e), j.date + ' ' + j.time]);
+    });
+    state.assignments.forEach(function (a) {
+      rows.push(['Bài tập sắp hạn', a.title, 'Hạn ' + a.due, a.submitted + '/' + a.total + ' đã nộp', '']);
+    });
+    state.diagnoses.forEach(function (d) {
+      rows.push(['Câu hỏi chẩn đoán', d.tag, d.text, d.answer ? 'Đã trả lời: ' + d.answer : 'Chưa trả lời', 'Gửi ' + d.from]);
+    });
+    state.progress.forEach(function (g) {
+      rows.push(['Tiến độ vụ', g.name, g.date, g.approved + ' bản ghi đã duyệt', g.state === 'done' ? 'Đã đóng' : (g.state === 'active' ? 'Đang diễn ra' : 'Chưa mở')]);
+    });
+    state.support.forEach(function (s) {
+      rows.push(['Sinh viên cần hỗ trợ', s.name, s.reason, s.contacted ? 'Đã nhắn' : 'Chưa nhắn', '']);
+    });
+    var name = 'bao-cao-cse122-' + AA.now().replace(/[\/\s:]/g, '-').replace(/--+/g, '-') + '.csv';
+    AA.log('Xuất báo cáo tổng quan lớp', 'Tệp ' + name + ' · ' + (rows.length - 1) + ' dòng');
+    downloadCsv(name, rows);
+    AA.toast('Đã xuất báo cáo tổng quan lớp (' + (rows.length - 1) + ' dòng) ra tệp CSV.', 'ok', 3200);
+  }
+
+  /* ---------- khởi tạo & sự kiện ---------- */
+  function init() {
+    state = loadState();
+    var css = document.createElement('style');
+    css.textContent =
+      '.aa-diag{border:1px solid #E9EFE3;background:#FCFDFA;border-radius:11px;padding:11px 12px;display:flex;flex-direction:column;gap:8px}' +
+      '.aa-diag-top{display:flex;align-items:center;gap:8px}.aa-diag-date{font-size:11px;color:#87978D;margin-left:auto}' +
+      '.aa-diag-q{font-size:13px;font-weight:600;line-height:1.5;color:#14261C}' +
+      '.aa-diag .aa-field textarea{background:#fff}' +
+      '.aa-diag-foot{display:flex;align-items:center;justify-content:flex-end;gap:10px}' +
+      '.aa-diag-err{font-size:11.5px;color:#8B3F33;margin-right:auto}' +
+      '.aa-diag-ans{display:flex;gap:7px;font-size:12.5px;line-height:1.55;color:#31503D;background:#EAF4EE;border-radius:8px;padding:8px 10px}' +
+      '.aa-diag-ans i{font-size:15px;color:#1F7A50;margin-top:2px;flex:0 0 15px}' +
+      '.aa-prog{border:1px solid #E9EFE3;background:#FCFDFA;border-radius:11px;padding:10px 12px}' +
+      '.aa-prog-top{display:flex;align-items:center;gap:8px}.aa-prog-top strong{font-size:12.5px;font-weight:600}' +
+      '.aa-prog-date{font-size:11px;color:#87978D;margin-left:auto}' +
+      '.aa-prog-bar{height:5px;border-radius:4px;background:#E4EADF;margin:8px 0 6px;overflow:hidden}.aa-prog-bar span{display:block;height:5px;border-radius:4px;background:#1F7A50}' +
+      '.aa-prog-meta{display:flex;gap:12px;font-size:11.5px;color:#566B5E}' +
+      '.q-act .btn[disabled]{opacity:.45;cursor:not-allowed}' +
+      '.page-actions .btn[disabled]{opacity:.45;cursor:not-allowed}' +
+      '.btn.sm[disabled]{opacity:.45;cursor:not-allowed}';
+    document.head.appendChild(css);
+
+    /* tìm kiếm topbar: lọc nhật ký & sinh viên cần hỗ trợ */
+    var search = el('.topbar .search input');
+    if (search) search.addEventListener('input', function () {
+      state.query = search.value;
+      renderJournals(); renderSupport();
+    });
+
+    /* đầu trang */
+    var acts = el('.page-actions');
+    if (acts) acts.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b || b.disabled) return;
+      if (b.textContent.indexOf('Xuất báo cáo') >= 0) exportReport();
+      else if (b.textContent.indexOf('Giao bài tập') >= 0) AA.go('teacher-assignment-setup.html');
+    });
+
+    /* hàng đợi */
+    var colMain = el('.col-main');
+    if (colMain) colMain.addEventListener('click', function (e) {
+      var qb = e.target.closest('[data-q]');
+      if (qb) {
+        if (qb.disabled) return;
+        var a = qb.getAttribute('data-q');
+        if (a === 'queue' || a === 'approve') { AA.go(M13); }
+        else if (a === 'subs') { AA.go(M13); }
+        else if (a === 'diag') openDiagnoses();
+        return;
+      }
+      var more = e.target.closest('[data-j]'); if (more) { e.preventDefault(); AA.go(M13); return; }
+      var row = e.target.closest('.j-row[data-jid]'); if (row) { AA.go(M13); }
+    });
+
+    /* thẻ tiến độ + hỗ trợ */
+    var colSide = el('.col-side');
+    if (colSide) colSide.addEventListener('click', function (e) {
+      var pg = e.target.closest('[data-p="progress"]'); if (pg) { e.preventDefault(); AA.log('Mở tiến độ lớp', 'Từ Tổng quan lớp M09'); AA.go('gv-tien-do-lop.html'); return; }
+      var sb = e.target.closest('[data-s]'); if (sb) openMessage(Number(sb.getAttribute('data-s')));
+    });
+
+    renderAll();
+  }
+  AA.ready(init);
+})();
+
+</script>
+</body></html>

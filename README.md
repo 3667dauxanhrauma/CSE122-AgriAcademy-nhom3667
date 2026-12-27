@@ -47,11 +47,13 @@ Học phần gồm **6 cây trồng, 24 phần kiến thức và 18 câu hỏi**
 
 - Xem tổng quan lớp, soạn bài giảng và quản lý hồ sơ cây trồng.
 - Soạn câu hỏi, thiết lập bài tập, xem bài nộp mẫu và thực hành trả nhận xét.
+- Chọn lớp CSE122, thư viện sâu bệnh, tiến độ hoặc nhật ký hoạt động từ danh sách trên cùng.
 
 ### Quản trị viên
 
 - Xem thống kê, tìm kiếm tài khoản và lọc danh sách theo trạng thái.
-- Xem nội dung báo cáo sâu bệnh và mô phỏng quy trình xét duyệt.
+- Thêm, sửa, phân quyền và khóa tài khoản mẫu. Xét duyệt hồ sơ cây, sâu bệnh và báo cáo.
+- Thử duyệt **Sâu keo mùa thu** trong thư viện sâu bệnh. Đăng xuất, vào vai Sinh viên trên cùng trình duyệt, chọn **Ngô** và tra “lá bị thủng” ở M08.
 
 ## 4. Trải nghiệm tương tác
 
@@ -109,6 +111,10 @@ Chọn **Đăng nhập / Đăng ký**, bấm một vai trò để điền nhanh 
 
 **Đây là bản mô phỏng frontend.** Chỉ dùng thông tin thử nghiệm. Tải lại trang sẽ kết thúc phiên đăng nhập. Thông tin học tập và ảnh được lưu theo trình duyệt và địa chỉ website. Bản trên GitHub Pages, bản trên ChatGPT Sites và bản chạy trên máy có vùng lưu trữ riêng.
 
+Ba nút điền nhanh tương ứng với hồ sơ u3, u4 và u5. Khóa hồ sơ sẽ chặn cả đăng nhập nhanh. Có thể thử tài khoản đã khóa `tuan.pm@sv.edu.vn` với mật khẩu mẫu `123456`. Chỉ dùng dữ liệu giả vì tài khoản quản trị tạo trong bản demo được lưu cục bộ với mật khẩu dạng văn bản. Tài khoản sinh viên tự đăng ký được lưu riêng.
+
+Hai trang triển khai có vùng lưu khác nhau. Dữ liệu giảng viên và quản trị là hai bộ mẫu độc lập. Bản web dùng giao diện tĩnh của gói GV và không chạy API Node đi kèm.
+
 Tài khoản và thao tác quản lý lớp chưa được xác thực hoặc đồng bộ qua máy chủ. Việc chấm bài, trả điểm và duyệt báo cáo dùng dữ liệu mẫu.
 
 ## 8. Cấu trúc thư mục
@@ -124,10 +130,9 @@ CSE122-AgriAcademy-nhom3667/
 │   ├── data/           Học liệu và tình huống
 │   ├── shared/         Sơ đồ cây lúa
 │   ├── student/        Học tập và thực hành
-│   ├── teacher/        Tương tác lớp học
 │   ├── visitor/        Trang công khai và đăng nhập
 │   └── main.js         Điều hướng
-├── pages/              Bảy giao diện giảng viên
+├── pages/              11 màn giảng viên và điểm vào quản trị
 ├── scripts/check.js    Kiểm tra và xuất dữ liệu
 ├── db.json             Dữ liệu mẫu xuất từ học liệu
 ├── index.html          Điểm vào ứng dụng

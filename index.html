@@ -15,34 +15,7 @@
 <div id="course" hidden></div>
 <main id="garden" hidden></main>
 <section id="teacher" hidden><iframe title="Không gian giảng viên" width="1440" height="1000"></iframe></section>
-<section id="admin" hidden>
-<aside>
-<a class="brand" href="#d18"><span><i aria-hidden="true" class="ti ti-plant"></i></span>AgriAcademy</a>
-<small>QUẢN LÝ</small>
-<a href="#admin"><i aria-hidden="true" class="ti ti-layout-dashboard"></i>Quản trị hệ thống</a>
-<a href="#review"><i aria-hidden="true" class="ti ti-bug"></i>Báo cáo sâu bệnh</a>
-<a href="#accounts"><i aria-hidden="true" class="ti ti-users"></i>Quản lý tài khoản</a>
-<a href="#d02"><i aria-hidden="true" class="ti ti-plant-2"></i>Thư viện cây trồng</a>
-<div class="user"><b>QT</b><div>Quản trị viên<small>AgriAcademy</small></div></div>
-</aside>
-<div class="workspace">
-<div class="breadcrumb"><a href="#admin">Không gian quản trị</a><i aria-hidden="true" class="ti ti-chevron-right"></i><b id="crumb"></b></div>
-<div class="room">
-<small>QUẢN TRỊ &nbsp; / &nbsp; VẬN HÀNH</small><h1 id="heading"></h1>
-<div class="numbers">
-<a href="#accounts"><i aria-hidden="true" class="ti ti-users"></i><strong>1.248</strong>Người dùng</a>
-<a href="#review"><i aria-hidden="true" class="ti ti-clipboard-check"></i><strong id="pending">6</strong>Hồ sơ chờ duyệt</a>
-<a href="#d06"><i aria-hidden="true" class="ti ti-calendar"></i><strong>24</strong>Lịch mùa vụ</a>
-<button id="sync"><i aria-hidden="true" class="ti ti-cloud-off"></i><strong id="errors">3</strong>Lỗi đồng bộ</button>
-</div>
-<section id="reports" class="sheet"><div class="tablehead"><h2>Duyệt báo cáo sâu bệnh</h2><select aria-label="Lọc trạng thái" id="filter"><option>Tất cả trạng thái</option><option>Chờ duyệt</option><option>Đã duyệt</option><option>Cần bổ sung</option></select></div>
-<div class="scroller"><table><thead><tr><th>Mã</th><th>Nguồn báo</th><th>Cây trồng</th><th>Thời gian</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody id="rows"></tbody></table></div><a class="all" href="#review">Xem tất cả báo cáo</a></section>
-<section id="users" class="sheet"><div class="tablehead"><h2>Quản lý tài khoản</h2><input id="search" type="search" placeholder="Tìm họ tên hoặc mã" aria-label="Tìm tài khoản"></div>
-<div class="scroller"><table><thead><tr><th>Họ và tên</th><th>Mã</th><th>Vai trò</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody id="people"></tbody></table></div><a class="all" href="#accounts">Xem tất cả tài khoản mẫu</a></section>
-</div></div>
-<dialog id="edit" aria-labelledby="editTitle"><form method="dialog"><h2 id="editTitle"></h2><div id="detail"></div><div class="actions"><button value="cancel">Hủy</button><button id="extra" value="more">Yêu cầu bổ sung</button><button class="primary" value="ok" id="accept">Lưu</button></div></form></dialog>
-</section>
-
+<iframe id="admin-view" hidden title="Không gian quản trị"></iframe>
 <footer><div class="foot">AgriAcademy · BTL-31 &nbsp; | &nbsp; Bản tương tác sử dụng dữ liệu mẫu</div>
 <details><summary>Nguồn ảnh, giấy phép và thông tin sử dụng AI</summary><h2 id="journal-credits">Ảnh minh họa nhật ký canh tác</h2>18 ảnh từ Wikimedia Commons. Chọn ảnh trong nhật ký để xem toàn khung.
 <a target="_blank" rel="noopener noreferrer" href="https://commons.wikimedia.org/wiki/File:Lapantan.jpg">Ruộng bậc thang ở La Pán Tẩn</a> · jihadv · <a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>
@@ -268,4 +241,4 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 <h2>Biểu tượng giao diện</h2><a href="css/tabler-LICENSE.txt">Tabler Icons · Giấy phép MIT</a></details></footer>
-<script src="js/data/library.js"></script><script src="js/data/cases.js"></script><script src="js/admin/dashboard.js"></script><script src="js/visitor/auth.js"></script><script src="js/data/lessons.js"></script><script src="js/student/lessons.js"></script><script src="js/data/quiz.js"></script><script src="js/student/quiz.js"></script><script src="js/student/farm.js"></script><script src="js/shared/rice.js"></script><script src="js/visitor/home.js"></script><script src="js/student/dashboard.js"></script><script src="js/main.js"></script></body></html>
+<script src="js/data/library.js"></script><script src="js/data/cases.js"></script><script src="js/admin/store.js"></script><script src="js/visitor/auth.js"></script><script src="js/data/lessons.js"></script><script src="js/student/lessons.js"></script><script src="js/data/quiz.js"></script><script src="js/student/quiz.js"></script><script src="js/student/farm.js"></script><script src="js/shared/rice.js"></script><script src="js/visitor/home.js"></script><script src="js/student/dashboard.js"></script><script src="js/main.js"></script></body></html>
