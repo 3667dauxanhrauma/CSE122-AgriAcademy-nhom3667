@@ -2,6 +2,35 @@ const $=s=>document.querySelector(s), outer=$('#garden'), list=$('#teacher-pages
 const lessons=['Tổng quan lớp','Soạn bài giảng','Hồ sơ cây trồng','Soạn bài tập','Chấm và trả bài','Ngân hàng câu hỏi','Thiết lập giao bài','Lớp CSE122','Thư viện sâu bệnh','Tiến độ lớp','Nhật ký hoạt động']
 const sections={admin:'Quản trị hệ thống',config:'Cấu hình',review:'Thư viện sâu bệnh',accounts:'Quản lý tài khoản'}
 const adminRoutes={admin:'a-dashboard',accounts:'a-users',review:'a-pests',config:'a-config'}
+const teacherSearch = document.createElement('input');
+teacherSearch.type = 'search';
+teacherSearch.placeholder = 'Tìm trang giảng viên…';
+teacherSearch.setAttribute('aria-label', 'Tìm trang giảng viên');
+const teacherHome = document.createElement('button');
+teacherHome.type = 'button';
+teacherHome.textContent = 'Về tổng quan lớp';
+teacherHome.addEventListener('click', () => go('gv09'));
+const session = document.getElementById('session');
+if (session) {
+  const accountBtn = document.getElementById('ag-account');
+  if (accountBtn) session.insertBefore(teacherSearch, accountBtn);
+  if (accountBtn) session.insertBefore(teacherHome, accountBtn);
+}
+function filterTeacherPages() {
+  const q = teacherSearch && teacherSearch.value ? teacherSearch.value.trim().toLowerCase() : '';
+  Array.from(list.options).forEach(o => {
+    o.hidden = q !== '' && !o.text.toLowerCase().includes(q);
+  });
+}
+if (teacherSearch) {
+  teacherSearch.addEventListener('input', filterTeacherPages);
+  window.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      teacherSearch.focus();
+    }
+  });
+}
 window.isRegisteredStudent=email=>JSON.parse(localStorage.getItem('agri.students.v1')||'[]').some(u=>u.email===email)
 window.activeAdminId=()=>accounts.user?.role===2 ? accounts.user.id : null
 function showAdmin(key){
@@ -85,6 +114,7 @@ function draw(){
   document.title=lessons[Object.keys(files).indexOf(key)]+' · AgriAcademy'
   if(frame.getAttribute('src')!==files[key])frame.src=files[key]
   scale()
+  filterTeacherPages()
   return
  }
  if(adminPage){document.title=sections[key]+' · AgriAcademy';showAdmin(key);return}
