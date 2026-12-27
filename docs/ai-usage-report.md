@@ -17,6 +17,7 @@ Nhóm dùng ChatGPT và Codex để hỗ trợ thiết kế và lập trình Agr
 | Đổi ngày và chỉnh sửa lịch theo cây, vùng, vụ | Kéo mốc, mở lại và đối chiếu với ngày trên lịch |
 | Nhật ký có ảnh riêng theo hoạt động | Đổi cây, tải thêm ảnh và kiểm tra sau khi tải lại |
 | Sắp xếp lại dự án theo vai trò | Chạy qua localhost và kiểm tra quyền điều hướng bằng ba tài khoản mẫu |
+| Tích hợp hai gói GV và QTV | Thử 11 màn giảng viên, 4 mục quản trị, khóa tài khoản và đối chiếu hồ sơ vừa duyệt ở M08 trong trình duyệt thử nghiệm |
 
 ## Giới hạn và việc nhóm cần xác nhận
 

@@ -27,3 +27,23 @@ const out=JSON.stringify(db,null,2)+'\n'
 if(process.argv.includes('--export'))fs.writeFileSync('db.json',out)
 assert.equal(load('db.json').replaceAll('\r\n','\n'),out)
 console.log('OK: 6 crops, 24 sections, 18 questions, 18 journal photos, scripts and page links')
+
+assert.equal(Object.keys(files).length,11)
+for(const page of Object.values(files)){
+  const html=load(page)
+  assert.match(html,/window.__AA_PAGE__/)
+  for(const [,code] of html.matchAll(/<script>([\s\S]*?)<\/script>/g)){
+    new vm.Script(code,{filename:page})
+  }
+}
+const admin=load('pages/admin/index.html')
+for(const file of ['css/admin.css','js/admin/store.js','js/admin/dashboard.js']){
+  assert.ok(admin.includes('../../'+file))
+  assert.ok(fs.existsSync(file))
+  if(file.endsWith('.js'))new vm.Script(load(file),{filename:file})
+}
+const users=vm.runInNewContext(load('js/admin/store.js')+';seed.users')
+for(const [i,role] of ['student','teacher','admin'].entries()){
+  assert.equal(users.find(u=>u.id==='u'+(i+3)).role,role)
+}
+console.log('OK: teacher pages, admin assets and demo roles')
