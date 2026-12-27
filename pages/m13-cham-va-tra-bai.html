@@ -1,6 +1,19 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
+<meta charset="utf-8">
+<script>
+document.addEventListener('error',function(event){
+  const image=event.target
+  if(!(image instanceof HTMLImageElement)||!image.src.startsWith('https://images.pexels.com/'))return
+  const index=['16276604','36336154','35842529'].indexOf(image.src.split('/')[4])
+  if(index<0)return
+  const label='Ảnh minh họa ruộng lúa · Không tải được ảnh minh chứng'
+  image.src='../assets/journal/0-'+index+'.jpg'
+  image.alt=image.title=label
+  if(image.id==='lbImg')document.getElementById('lbCap').textContent=label
+},true)
+</script>
 <script>
 /* AgriAcademy single-file bundle · internal routing shim · page: teacher-grading.html */
 (function () {
