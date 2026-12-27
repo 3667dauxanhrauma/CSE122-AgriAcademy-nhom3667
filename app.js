@@ -1912,10 +1912,10 @@ function render(){
   let forced = null;
 
   if(!roleNeeded && route !== ''){
-    forced = {content:page404(), title:'404', bc:'Không tìm thấy trang'};
+    forced = {content:page404(), title:'404 - Không tìm thấy trang', bc:'Không tìm thấy trang'};
   } else if(roleNeeded && roleNeeded !== 'guest'){
     if(!isAuthed() || currentUser().role !== roleNeeded){
-      forced = {content:page403(), title:'403', bc:'Không có quyền truy cập'};
+      forced = {content:page403(), title:'403 - Không có quyền truy cập', bc:'Không có quyền truy cập'};
       if(!isAuthed()) { state.pendingRole = roleNeeded; }
     } else {
       state.role = roleNeeded;
@@ -1928,8 +1928,8 @@ function render(){
   let content='', title='', bc='';
   if(forced){ content = forced.content; title = forced.title; bc = forced.bc; }
   else switch(r){
-    case '403': title='403'; bc='Không có quyền truy cập'; content=page403(); break;
-    case '404': title='404'; bc='Không tìm thấy trang'; content=page404(); break;
+    case '403': title='403 - Không có quyền truy cập'; bc='Không có quyền truy cập'; content=page403(); break;
+    case '404': title='404 - Không tìm thấy trang'; bc='Không tìm thấy trang'; content=page404(); break;
     case 'home': title='Trang chủ'; bc='Trang chủ'; content=pageGuestHome(); break;
     case 'library': title='Thư viện cây trồng'; bc='Thư viện cây trồng'; content=pageLibrary(); break;
     case 'guide': title='Hướng dẫn lịch mùa vụ'; bc='Hướng dẫn lịch mùa vụ'; content=pageGuide(); break;
@@ -1951,6 +1951,7 @@ function render(){
     default: content=page404(); title='404'; bc='Không tìm thấy trang';
   }
   document.getElementById('app').innerHTML = shell(content, title, bc);
+  document.title = title ? (title + ' - AgriAcademy') : 'AgriAcademy';
   refreshResults();
   window.scrollTo(0, 0);
 }
