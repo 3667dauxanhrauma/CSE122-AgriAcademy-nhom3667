@@ -107,8 +107,8 @@ const files = {
   "gv15": "pages/m15-thiet-lap-giao-bai.html",
   "gvclass": "pages/gv-lop-cse122.html",
   "gvpests": "pages/gv-thu-vien-sau-benh.html",
-  "gvprogress": "pages/gv-tien-do-lop.html",
-  "gvlog": "pages/gv-nhat-ky-hoat-dong.html"
+  "gv16": "pages/gv-tien-do-lop.html",
+  "gv17": "pages/gv-nhat-ky-hoat-dong.html"
 }
 const teacherRoutes = {
   "index.html": "d18",
@@ -128,6 +128,6 @@ const teacherRoutes = {
   "teacher-assignment-setup.html": "gv15",
   "gv-lop-cse122.html": "gvclass",
   "gv-thu-vien-sau-benh.html": "gvpests",
-  "gv-tien-do-lop.html": "gvprogress",
-  "gv-nhat-ky-hoat-dong.html": "gvlog"
+  "gv-tien-do-lop.html": "gv16",
+  "gv-nhat-ky-hoat-dong.html": "gv17"
 }
