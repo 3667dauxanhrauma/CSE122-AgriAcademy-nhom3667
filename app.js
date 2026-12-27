@@ -13,12 +13,12 @@ const seed = {
     {id:'u6', role:'student', name:'Phạm Minh Tuấn', email:'tuan.pm@sv.edu.vn', class:'67ANM2', avatar:'T', status:'locked', password:'123456'},
   ],
   crops: [
-    {id:'c1', name:'Lúa nước', latin:'Oryza sativa', region:'Đồng bằng sông Hồng', season:'Vụ Xuân', duration:'120-135 ngày', water:'Cao', difficulty:'Trung bình', status:'approved', rejectReason:'', image:'https://images.unsplash.com/photo-1530507629858-e4977d30e9e0?w=1200&q=80&auto=format&fit=crop', tags:['Lương thực','Thủy canh'], careSteps:['Làm đất & ngâm ủ giống','Gieo mạ','Cấy','Đẻ nhánh & làm cỏ','Làm đòng - trỗ bông','Thu hoạch'], note:'Cây lương thực chủ lực, cần quản lý nước theo từng giai đoạn và theo dõi sâu cuốn lá, rầy nâu.'},
-    {id:'c2', name:'Cà chua', latin:'Solanum lycopersicum', region:'Lâm Đồng / Ngoại thành', season:'Đông Xuân', duration:'90-120 ngày', water:'Trung bình', difficulty:'Trung bình', status:'approved', rejectReason:'', image:'https://images.unsplash.com/photo-1592841200221-a6898f307baa?w=1200&q=80&auto=format&fit=crop', tags:['Rau ăn quả','Nhà lưới'], careSteps:['Ươm giống','Trồng & bắc giàn','Tỉa cành - buộc dây','Ra hoa đậu quả','Thu hoạch'], note:'Nhạy cảm với bệnh héo xanh, sương mai; cần tỉa cành và thoát nước tốt.'},
-    {id:'c3', name:'Ngô (Bắp)', latin:'Zea mays', region:'Tây Nguyên', season:'Hè Thu', duration:'95-110 ngày', water:'Trung bình', difficulty:'Dễ', status:'approved', rejectReason:'', image:'https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=1200&q=80&auto=format&fit=crop', tags:['Cây hàng năm','Ngũ cốc'], careSteps:['Làm đất & gieo hạt','Chăm sóc cây con','Bón thúc & vun xới','Trỗ cờ - phun râu','Thu hoạch'], note:'Cần đất tơi xốp, đủ ánh sáng; theo dõi sâu keo mùa thu giai đoạn lá.'},
-    {id:'c4', name:'Sầu riêng', latin:'Durio zibethinus', region:'Tây Nguyên / Miền Tây', season:'Vụ nghịch', duration:'5-7 năm cho trái', water:'Trung bình', difficulty:'Khó', status:'pending', rejectReason:'', image:'https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=1200&q=80&auto=format&fit=crop', tags:['Cây ăn quả','Lâu năm'], careSteps:['Chọn giống & trồng','Tạo tán','Nuôi bông','Bao trái & chăm sóc','Thu hoạch'], note:'Giá trị kinh tế cao, cần quản lý bộ rễ, thoát nước và phòng nấm Phytophthora.'},
-    {id:'c5', name:'Rau xà lách', latin:'Lactuca sativa', region:'Đà Lạt / Đồng bằng', season:'Quanh năm', duration:'45-55 ngày', water:'Trung bình', difficulty:'Dễ', status:'approved', rejectReason:'', image:'https://images.unsplash.com/photo-1622206151226-18ca2c9ab4a1?w=1200&q=80&auto=format&fit=crop', tags:['Rau ăn lá','Thủy canh'], careSteps:['Ươm hạt','Trồng','Chăm sóc dinh dưỡng','Thu hoạch'], note:'Chu kỳ ngắn, phù hợp mô hình thủy canh/nhà màng; cần kiểm soát sâu ăn lá.'},
-    {id:'c6', name:'Cà phê Robusta', latin:'Coffea canephora', region:'Tây Nguyên', season:'Vụ chính', duration:'3 năm cho trái', water:'Trung bình', difficulty:'Trung bình', status:'rejected', rejectReason:'Thiếu quy trình chăm sóc chi tiết theo giai đoạn ra hoa/kết trái.', image:'https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=1200&q=80&auto=format&fit=crop', tags:['Cây công nghiệp','Lâu năm'], careSteps:['Trồng & che bóng','Tỉa cành tạo tán','Quản lý nước/tưới','Thu hoạch & sơ chế'], note:'Cần phân bón cân đối, tưới đúng kỳ; theo dõi rệp sáp và nấm gỉ sắt.'},
+    {id:'c1', name:'Lúa nước', region:'Đồng bằng sông Hồng', season:'Vụ Xuân', duration:'120-135 ngày', water:'Cao', difficulty:'Trung bình', status:'approved', rejectReason:'', image:'https://images.unsplash.com/photo-1530507629858-e4977d30e9e0?w=1200&q=80&auto=format&fit=crop', tags:['Lương thực','Thủy canh'], careSteps:['Làm đất & ngâm ủ giống','Gieo mạ','Cấy','Đẻ nhánh & làm cỏ','Làm đòng - trỗ bông','Thu hoạch'], note:'Cây lương thực chủ lực, cần quản lý nước theo từng giai đoạn và theo dõi sâu cuốn lá, rầy nâu.'},
+    {id:'c2', name:'Cà chua', region:'Lâm Đồng / Ngoại thành', season:'Đông Xuân', duration:'90-120 ngày', water:'Trung bình', difficulty:'Trung bình', status:'approved', rejectReason:'', image:'https://images.unsplash.com/photo-1592841200221-a6898f307baa?w=1200&q=80&auto=format&fit=crop', tags:['Rau ăn quả','Nhà lưới'], careSteps:['Ươm giống','Trồng & bắc giàn','Tỉa cành - buộc dây','Ra hoa đậu quả','Thu hoạch'], note:'Nhạy cảm với bệnh héo xanh, sương mai; cần tỉa cành và thoát nước tốt.'},
+    {id:'c3', name:'Ngô (Bắp)', region:'Tây Nguyên', season:'Hè Thu', duration:'95-110 ngày', water:'Trung bình', difficulty:'Dễ', status:'approved', rejectReason:'', image:'https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=1200&q=80&auto=format&fit=crop', tags:['Cây hàng năm','Ngũ cốc'], careSteps:['Làm đất & gieo hạt','Chăm sóc cây con','Bón thúc & vun xới','Trỗ cờ - phun râu','Thu hoạch'], note:'Cần đất tơi xốp, đủ ánh sáng; theo dõi sâu keo mùa thu giai đoạn lá.'},
+    {id:'c4', name:'Sầu riêng', region:'Tây Nguyên / Miền Tây', season:'Vụ nghịch', duration:'5-7 năm cho trái', water:'Trung bình', difficulty:'Khó', status:'pending', rejectReason:'', image:'https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=1200&q=80&auto=format&fit=crop', tags:['Cây ăn quả','Lâu năm'], careSteps:['Chọn giống & trồng','Tạo tán','Nuôi bông','Bao trái & chăm sóc','Thu hoạch'], note:'Giá trị kinh tế cao, cần quản lý bộ rễ, thoát nước và phòng nấm Phytophthora.'},
+    {id:'c5', name:'Rau xà lách', region:'Đà Lạt / Đồng bằng', season:'Quanh năm', duration:'45-55 ngày', water:'Trung bình', difficulty:'Dễ', status:'approved', rejectReason:'', image:'https://images.unsplash.com/photo-1622206151226-18ca2c9ab4a1?w=1200&q=80&auto=format&fit=crop', tags:['Rau ăn lá','Thủy canh'], careSteps:['Ươm hạt','Trồng','Chăm sóc dinh dưỡng','Thu hoạch'], note:'Chu kỳ ngắn, phù hợp mô hình thủy canh/nhà màng; cần kiểm soát sâu ăn lá.'},
+    {id:'c6', name:'Cà phê Robusta', region:'Tây Nguyên', season:'Vụ chính', duration:'3 năm cho trái', water:'Trung bình', difficulty:'Trung bình', status:'rejected', rejectReason:'Thiếu quy trình chăm sóc chi tiết theo giai đoạn ra hoa/kết trái.', image:'https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=1200&q=80&auto=format&fit=crop', tags:['Cây công nghiệp','Lâu năm'], careSteps:['Trồng & che bóng','Tỉa cành tạo tán','Quản lý nước/tưới','Thu hoạch & sơ chế'], note:'Cần phân bón cân đối, tưới đúng kỳ; theo dõi rệp sáp và nấm gỉ sắt.'},
   ],
   seasons: [
     {id:'s1', cropId:'c1', crop:'Lúa nước', region:'Đồng bằng sông Hồng', start:'2026-01-15', owner:'u1', phases:[
@@ -64,15 +64,15 @@ const seed = {
   submissions: [
     {id:'sub1', userId:'u1', userName:'Lưu Hồng Đức', exerciseId:'ex1', exercise:'Chẩn đoán sâu hại lúa vụ Xuân', answer:'Chọn sâu cuốn lá do có triệu chứng lá quăn dọc gân...', score:8.5, status:'Đã chấm', feedback:'Nhận diện đúng triệu chứng, cần nêu rõ ngưỡng xử lý.', submittedAt:'2026-03-22'},
     {id:'sub2', userId:'u2', userName:'Nguyễn Đình Sang', exerciseId:'ex1', exercise:'Chẩn đoán sâu hại lúa vụ Xuân', answer:'Nghi ngờ rầy nâu vì lá vàng...', score:null, status:'Chờ chấm', feedback:'', submittedAt:'2026-03-23'},
-    {id:'sub3', userId:'u3', userName:'Trần Huy Đức An', exerciseId:'ex1', exercise:'Chẩn đoán sâu hại lúa vụ Xuân', answer:'Sâu cuốn lá, xử lý bằng thuốc...', score:7.0, status:'Đã chấm', feedback:'Đúng bệnh nhưng thiếu biện pháp IPM và ngưỡng phun.', submittedAt:'2026-03-23'},
+    {id:'sub3', userId:'u3', userName:'Trần Huy Đức An', exerciseId:'ex1', exercise:'Chẩn đoán sâu hại lúa vụ Xuân', answer:'Sâu cuốn lá, xử lý bằng thuốc...', score:7.0, status:'Đã chấm', feedback:'Đúng bệnh nhưng thiếu biện pháp quản lý dịch hại tổng hợp và ngưỡng phun.', submittedAt:'2026-03-23'},
     {id:'sub4', userId:'u2', userName:'Nguyễn Đình Sang', exerciseId:'ex2', exercise:'Lập kế hoạch bón phân cho lúa Đông Xuân', answer:'Bón 3 đợt...', score:null, status:'Chờ chấm', feedback:'', submittedAt:'2026-03-24'},
   ],
   exerciseQuestions: [
     {id:'q1', ex:'ex1', situation:'Ruộng lúa 35 ngày tuổi xuất hiện lá non cuốn thành ống, bên trong có ấu trùng nhỏ màu xanh nhạt. Tỷ lệ lá hại khoảng 12%.', question:'Đây khả năng cao là đối tượng nào?', options:['Rầy nâu','Sâu cuốn lá lúa','Bệnh đạo ôn','Sâu đục thân'], answer:1, explain:'Triệu chứng lá cuốn thành ống có ấu trùng bên trong là đặc trưng của sâu cuốn lá. Chưa đạt ngưỡng cần phun ồ ạt (thường theo dõi khi >20% lá bị hại ở giai đoạn này).'},
-    {id:'q2', ex:'ex1', situation:'Lúa đang đẻ nhánh, ruộng có đám vàng úa lan nhanh ở gốc. Quan sát thấy nhiều côn trùng nhỏ nâu bám ở gốc.', question:'Biện pháp ưu tiên ĐÚNG nhất là gì?', options:['Bón thêm đạm để lúa xanh lại','Vét rầy kết hợp nước, theo dõi ngưỡng và dùng thuốc chọn lọc','Phun thuốc tràn lan ngay','Rút nước hoàn toàn lâu ngày'], answer:1, explain:'Đây là dấu hiệu cháy rầy. Cần quản lý tổng hợp (IPM): vét rầy, điều chỉnh nước, bón N hợp lý, chỉ phun thuốc chọn lọc khi vượt ngưỡng.'},
+    {id:'q2', ex:'ex1', situation:'Lúa đang đẻ nhánh, ruộng có đám vàng úa lan nhanh ở gốc. Quan sát thấy nhiều côn trùng nhỏ nâu bám ở gốc.', question:'Biện pháp ưu tiên ĐÚNG nhất là gì?', options:['Bón thêm đạm để lúa xanh lại','Vét rầy kết hợp nước, theo dõi ngưỡng và dùng thuốc chọn lọc','Phun thuốc tràn lan ngay','Rút nước hoàn toàn lâu ngày'], answer:1, explain:'Đây là dấu hiệu cháy rầy. Cần quản lý tổng hợp (quản lý dịch hại tổng hợp): vét rầy, điều chỉnh nước, bón N hợp lý, chỉ phun thuốc chọn lọc khi vượt ngưỡng.'},
     {id:'q3', ex:'ex1', situation:'Cây cà chua héo rũ nhanh giữa trưa dù đất còn ẩm. Cắt ngang thân thấy tiết dịch nhầy.', question:'Chẩn đoán phù hợp là?', options:['Thiếu nước','Bệnh héo xanh vi khuẩn','Sâu ăn lá','Thiếu kali'], answer:1, explain:'Héo nhanh nhưng đất không thiếu nước, cắt thân có dịch nhầy là dấu hiệu điển hình của héo xanh vi khuẩn.'},
     {id:'q4', ex:'ex1', situation:'Ngô giai đoạn 4 lá, nón lá bị rách vụn, có nhiều mùn cưa. Lá non có lỗ thủng hàng.', question:'Đối tượng gây hại là?', options:['Sâu keo mùa thu','Rệp sáp','Bệnh khô vằn','Chuột'], answer:0, explain:'Sâu keo mùa thu gây hại đặc trưng ở nón lá: rách vụn, thủng lỗ và có phân dạng mùn cưa.'},
-    {id:'q5', ex:'ex1', situation:'Lúa sắp trỗ bông, bạn phát hiện sâu cuốn lá với tỷ lệ 15% lá bị hại, thời tiết mưa phù hợp sâu phát triển.', question:'Hướng xử lý hợp lý nhất?', options:['Phun thuốc ngay lập tức bất kỳ loại nào','Không làm gì','Thăm đồng tiếp, bảo tồn thiên địch, chỉ phun khi vượt ngưỡng khuyến cáo','Tăng bón đạm mạnh'], answer:2, explain:'Ở mức 15% cần theo dõi sát và áp dụng IPM; không lạm dụng thuốc, không tăng đạm vì đạm thừa làm sâu phát triển mạnh hơn.'},
+    {id:'q5', ex:'ex1', situation:'Lúa sắp trỗ bông, bạn phát hiện sâu cuốn lá với tỷ lệ 15% lá bị hại, thời tiết mưa phù hợp sâu phát triển.', question:'Hướng xử lý hợp lý nhất?', options:['Phun thuốc ngay lập tức bất kỳ loại nào','Không làm gì','Thăm đồng tiếp, bảo tồn thiên địch, chỉ phun khi vượt ngưỡng khuyến cáo','Tăng bón đạm mạnh'], answer:2, explain:'Ở mức 15% cần theo dõi sát và áp dụng quản lý dịch hại tổng hợp; không lạm dụng thuốc, không tăng đạm vì đạm thừa làm sâu phát triển mạnh hơn.'},
   ],
   notifications: [
     {id:'n1', type:'warn', title:'Sâu cuốn lá có dấu hiệu tăng', text:'Ruộng lúa Đông Xuân (s1) ghi nhận lá cuốn 12% ngày 18/03. Cần theo dõi ngưỡng.', time:'2 giờ trước'},
@@ -239,8 +239,8 @@ function pestListItemHTML(p){
   </div>`;
 }
 function cropRowHTML(c){
-  return `<tr data-result data-search="${searchBlob([c.name,c.latin,c.region,c.season,...(c.tags||[]),c.note,c.status,c.rejectReason])}">
-    <td><div style="display:flex;align-items:center;gap:12px"><img src="${esc(c.image)}" style="width:46px;height:46px;border-radius:12px;object-fit:cover"/><div><div class="table-title">${esc(c.name)}</div><div class="table-sub">${esc(c.latin||'')}</div></div></div></td>
+  return `<tr data-result data-search="${searchBlob([c.name,c.region,c.season,...(c.tags||[]),c.note,c.status,c.rejectReason])}">
+    <td><div style="display:flex;align-items:center;gap:12px"><img src="${esc(c.image)}" style="width:46px;height:46px;border-radius:12px;object-fit:cover"/><div><div class="table-title">${esc(c.name)}</div></div></div></td>
     <td>${esc(c.region)}</td><td><span class="pill green">${esc(c.season)}</span></td><td>${esc(c.duration||'-')}</td><td>${statusPill(c.status||'approved')}</td><td>${esc(c.water||'-')}</td>
     <td><div style="display:flex;gap:6px;flex-wrap:wrap">
       ${(c.status||'approved')!=='approved'?`<button class="btn btn-primary btn-sm" onclick="approveCrop('${c.id}')">Duyệt</button>`:''}
@@ -452,7 +452,7 @@ function exportJournalsCSV(){
   const csv = rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');
   const blob = new Blob(['\uFEFF'+csv], {type:'text/csv;charset=utf-8;'});
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'nhat-ky-canh-tac.csv'; a.click();
-  URL.revokeObjectURL(a.href); toast('Đã xuất nhật ký canh tác (CSV).');
+  URL.revokeObjectURL(a.href); toast('Đã xuất nhật ký canh tác.');
 }
 window.exportJournalsCSV = exportJournalsCSV;
 
@@ -465,7 +465,7 @@ function exportAdminReportCSV(){
   const csv = rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');
   const blob = new Blob(['\uFEFF'+csv], {type:'text/csv;charset=utf-8;'});
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'bao-cao-quan-tri-agriacademy.csv'; a.click();
-  URL.revokeObjectURL(a.href); toast('Đã xuất báo cáo quản trị (CSV).');
+  URL.revokeObjectURL(a.href); toast('Đã xuất báo cáo quản trị.');
 }
 window.exportAdminReportCSV = exportAdminReportCSV;
 /* ---------- PAGES ---------- */
@@ -548,7 +548,7 @@ function pageGuestHome(){
     <div class="card card-pad info-card">
       <div class="info-card-icon terra">${icon('check')}</div>
       <h3>Học đi đôi với thực hành</h3>
-      <p>Bài tập tình huống có lời giải từng bước giúp sinh viên hiểu đúng nguyên nhân, ngưỡng xử lý và biện pháp IPM.</p>
+      <p>Bài tập tình huống có lời giải từng bước giúp sinh viên hiểu đúng nguyên nhân, ngưỡng xử lý và biện pháp quản lý dịch hại tổng hợp.</p>
     </div>
   </section>`;
 }
@@ -563,11 +563,11 @@ function kpi(ic, color, label, value, meta, trend){
   </div>`;
 }
 function cropCard(c){
-  return `<div class="card crop-card" data-result data-search="${searchBlob([c.name,c.latin,c.region,c.season,c.note,...c.tags])}" data-region="${esc(c.region)}" data-season="${esc(c.season)}" onclick="openCrop('${c.id}')">
+  return `<div class="card crop-card" data-result data-search="${searchBlob([c.name,c.region,c.season,c.note,...c.tags])}" data-region="${esc(c.region)}" data-season="${esc(c.season)}" onclick="openCrop('${c.id}')">
     <img class="crop-img" src="${esc(c.image)}" alt="${esc(c.name)}" loading="lazy" />
     <div class="crop-body">
       <div class="crop-top">
-        <div><h3 class="crop-name">${esc(c.name)}</h3><div class="crop-latin">${esc(c.latin)}</div></div>
+        <div><h3 class="crop-name">${esc(c.name)}</h3></div>
         <span class="pill green">${esc(c.season)}</span>
       </div>
       <div class="crop-meta">
@@ -589,7 +589,7 @@ window.openCrop = function(id){
   const c = state.crops.find(x=>x.id===id); if(!c) return;
   openModal(`
     <div class="modal-head">
-      <div><div class="modal-eyebrow">Hồ sơ cây trồng</div><h3 class="modal-title">${esc(c.name)}</h3><div class="modal-sub">${esc(c.latin)} · ${esc(c.region)}</div></div>
+      <div><div class="modal-eyebrow">Hồ sơ cây trồng</div><h3 class="modal-title">${esc(c.name)}</h3><div class="modal-sub">${esc(c.region)}</div></div>
       <button class="icon-btn" onclick="closeModal()">✕</button>
     </div>
     <div class="modal-body">
@@ -631,7 +631,7 @@ function pageLibrary(){
     <div class="page-header">
       <div>
         <h1 class="page-title">Thư viện cây trồng</h1>
-        <p class="page-sub">Tra cứu hồ sơ cây trồng, vùng canh tác, mùa vụ và quy trình chăm sóc. Dữ liệu được hiển thị từ mock API (LocalStorage) để mô phỏng hệ thống thực.</p>
+        <p class="page-sub">Tra cứu hồ sơ cây trồng, vùng canh tác, mùa vụ và quy trình chăm sóc. Dữ liệu được hiển thị từ bộ dữ liệu mô phỏng lưu trên thiết bị.</p>
       </div>
       <div class="header-actions">
         <span class="pill green" id="library-count">${list.length} cây trồng</span>
@@ -802,7 +802,7 @@ function pageStudentDashboard(){
             <img src="https://images.unsplash.com/photo-1592982537447-7440770cbfc9?w=600&q=80&auto=format&fit=crop" alt="Ruộng lúa"/>
             <div>
               <div class="recommend-title">Nhận biết rầy nâu và cháy rầy</div>
-              <div class="recommend-text">Bài học liên quan trực tiếp đến giai đoạn đẻ nhánh của lúa. Có hình ảnh triệu chứng và biện pháp IPM.</div>
+              <div class="recommend-text">Bài học liên quan trực tiếp đến giai đoạn đẻ nhánh của lúa. Có hình ảnh triệu chứng và biện pháp quản lý dịch hại tổng hợp.</div>
               <button class="mini-btn" onclick="setRoute('s-exercises')" style="margin-top:8px">Xem bài tập liên quan →</button>
             </div>
           </div>
@@ -986,7 +986,7 @@ function pageStudentJournal(){
         <p class="page-sub">Ghi lại hoạt động hằng ngày theo từng vụ mùa: công việc, ghi chú, vấn đề phát sinh và hình ảnh minh họa. Hỗ trợ CRUD (thêm/xem/sửa/xóa).</p>
       </div>
       <div class="header-actions">
-        <button class="btn btn-secondary" onclick="exportJournalsCSV()">${icon('arrow')} Xuất CSV</button>
+        <button class="btn btn-secondary" onclick="exportJournalsCSV()">${icon('arrow')} Xuất danh sách</button>
         <button class="btn btn-primary" onclick="openJournalModal()">${icon('plus')} Thêm nhật ký</button>
       </div>
     </div>
@@ -1301,7 +1301,7 @@ window.submitExercise = function(exId){
   // save submission
   const ex = state.exercises.find(x=>x.id===exId);
   const existing = state.submissions.find(s=>s.userId===currentUser().id && s.exerciseId===exId);
-  const payload = {id: existing?.id || uid('sub'), userId:currentUser().id, userName:currentUser().name, exerciseId:exId, exercise:ex.title, answer:'Đã làm bài trắc nghiệm trên hệ thống', score:score, status:'Đã chấm', feedback: score>=8?'Làm tốt, nắm vững triệu chứng và biện pháp IPM.':'Cần xem lại các câu sai, chú ý ngưỡng xử lý và biện pháp IPM.', submittedAt:todayISO()};
+  const payload = {id: existing?.id || uid('sub'), userId:currentUser().id, userName:currentUser().name, exerciseId:exId, exercise:ex.title, answer:'Đã làm bài trắc nghiệm trên hệ thống', score:score, status:'Đã chấm', feedback: score>=8?'Làm tốt, nắm vững triệu chứng và biện pháp quản lý dịch hại tổng hợp.':'Cần xem lại các câu sai, chú ý ngưỡng xử lý và biện pháp quản lý dịch hại tổng hợp.', submittedAt:todayISO()};
   if(existing) Object.assign(existing,payload); else state.submissions.unshift(payload);
   ex.submissions = (ex.submissions||0) + (existing?0:1);
   saveState();
@@ -1388,13 +1388,12 @@ window.openCropModal = function(id){
     <div class="modal-head"><div><div class="modal-eyebrow">Quản lý cây trồng</div><h3 class="modal-title">${c?'Cập nhật hồ sơ cây':'Thêm cây trồng mới'}</h3><div class="modal-sub">Thông tin phục vụ thư viện và lập lịch mùa vụ.</div></div><button class="icon-btn" onclick="closeModal()">✕</button></div>
     <div class="modal-body"><div class="form-grid">
       <label class="field"><span>Tên cây trồng *</span><input class="input" id="cName" value="${esc(c?.name||'')}" placeholder="VD: Lúa nước"/></label>
-      <label class="field"><span>Tên khoa học</span><input class="input" id="cLatin" value="${esc(c?.latin||'')}" placeholder="Oryza sativa"/></label>
       <label class="field"><span>Vùng trồng *</span><input class="input" id="cRegion" value="${esc(c?.region||'')}" placeholder="Đồng bằng sông Hồng"/></label>
       <label class="field"><span>Mùa vụ *</span><input class="input" id="cSeason" value="${esc(c?.season||'')}" placeholder="Vụ Xuân"/></label>
       <label class="field"><span>Thời gian sinh trưởng</span><input class="input" id="cDuration" value="${esc(c?.duration||'')}" placeholder="90-120 ngày"/></label>
       <label class="field"><span>Nhu cầu nước</span><select class="input" id="cWater">${['Thấp','Trung bình','Cao'].map(v=>`<option ${c?.water===v?'selected':''}>${v}</option>`).join('')}</select></label>
       <label class="field"><span>Độ khó</span><select class="input" id="cDiff">${['Dễ','Trung bình','Khó'].map(v=>`<option ${c?.difficulty===v?'selected':''}>${v}</option>`).join('')}</select></label>
-      <label class="field"><span>URL ảnh</span><input class="input" id="cImage" value="${esc(c?.image||'')}" placeholder="https://..."/></label>
+      <label class="field"><span>Đường dẫn ảnh</span><input class="input" id="cImage" value="${esc(c?.image||'')}" placeholder="https://..."/></label>
       <label class="field full"><span>Mô tả / ghi chú kỹ thuật *</span><textarea class="input" id="cNote" rows="3">${esc(c?.note||'')}</textarea></label>
       <label class="field full"><span>Quy trình chăm sóc (mỗi dòng 1 bước)</span><textarea class="input" id="cSteps" rows="4" placeholder="Gieo mạ&#10;Cấy&#10;Chăm sóc...">${esc((c?.careSteps||[]).join('\n'))}</textarea></label>
     </div><div id="cErr" class="form-error" style="display:none"></div></div>
@@ -1403,7 +1402,6 @@ window.openCropModal = function(id){
 }
 window.saveCrop = function(id){
   const name=document.getElementById('cName').value.trim();
-  const latin=document.getElementById('cLatin').value.trim();
   const region=document.getElementById('cRegion').value.trim();
   const season=document.getElementById('cSeason').value.trim();
   const duration=document.getElementById('cDuration').value.trim();
@@ -1416,10 +1414,10 @@ window.saveCrop = function(id){
   if(!name||!region||!season||!note){ err.style.display='block'; err.textContent='Vui lòng nhập tên, vùng, mùa vụ và mô tả.'; return; }
   if(id){
     const cur = state.crops.find(x=>x.id===id);
-    Object.assign(cur,{name,latin,region,season,duration,water,difficulty,image,note,careSteps});
+    Object.assign(cur,{name,region,season,duration,water,difficulty,image,note,careSteps});
     toast('Đã cập nhật hồ sơ cây trồng.');
   } else {
-    state.crops.unshift({id:uid('c'),name,latin,region,season,duration,water,difficulty,image,note,careSteps,tags:['Mới thêm'],status:'pending',rejectReason:''});
+    state.crops.unshift({id:uid('c'),name,region,season,duration,water,difficulty,image,note,careSteps,tags:['Mới thêm'],status:'pending',rejectReason:''});
     toast('Đã thêm cây trồng (chờ quản trị duyệt).');
   }
   saveState(); closeModal(); render();
@@ -1528,7 +1526,7 @@ function pageTeacherReports(){
             <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px"><span style="font-weight:600;color:#3b4d40">${r[0]}</span><span style="color:#6a786d">${r[1]}%</span></div>
             <div class="progress ${r[2]}"><span style="width:${r[1]}%"></span></div>
           </div>`).join('')}
-        <div class="note-box" style="margin-top:16px"><div class="note-box-title">Nhận xét</div><div class="note-box-text">Đa số sinh viên nhận diện đúng triệu chứng, nhưng còn yếu ở phần chọn ngưỡng xử lý và biện pháp IPM. Nên bổ sung bài tập tình huống "bón phân/ngưỡng phun thuốc".</div></div>
+        <div class="note-box" style="margin-top:16px"><div class="note-box-title">Nhận xét</div><div class="note-box-text">Đa số sinh viên nhận diện đúng triệu chứng, nhưng còn yếu ở phần chọn ngưỡng xử lý và biện pháp quản lý dịch hại tổng hợp. Nên bổ sung bài tập tình huống "bón phân/ngưỡng phun thuốc".</div></div>
       </div>
     </div>`;
 }
@@ -1554,7 +1552,7 @@ function pageAdminDashboard(){
   };
   return `
     <div class="page-header"><div><h1 class="page-title">Bảng điều khiển quản trị</h1><p class="page-sub">Theo dõi người dùng theo vai trò, duyệt cây trồng từ giảng viên (M11 → M02) và duyệt hồ sơ/báo cáo sâu bệnh (M16 → M08).</p></div>
-      <div class="header-actions"><button class="btn btn-secondary" onclick="exportAdminReportCSV()">${icon('download')} Xuất báo cáo CSV</button><button class="btn btn-primary" onclick="setRoute('a-users')">${icon('users')} Quản lý người dùng</button></div></div>
+      <div class="header-actions"><button class="btn btn-secondary" onclick="exportAdminReportCSV()">${icon('download')} Xuất báo cáo</button><button class="btn btn-primary" onclick="setRoute('a-users')">${icon('users')} Quản lý người dùng</button></div></div>
     <div class="grid-4">
       ${kpi('users','green','Tổng người dùng', users.length, `SV ${byRole.student} · GV ${byRole.teacher} · QT ${byRole.admin}`, 'Theo vai trò')}
       ${kpi('leaf','gold','Cây chờ duyệt', pendingCrops.length, `${crops.filter(c=>(c.status||'approved')==='approved').length} đã duyệt / ${crops.length} tổng`, pendingCrops.length?'Cần xử lý':'Ổn định')}
@@ -1567,7 +1565,7 @@ function pageAdminDashboard(){
         <div class="card-header"><div><h2 class="card-title">Hàng chờ duyệt cây trồng (M14)</h2><p class="card-sub">Cây do giảng viên gửi lên. Duyệt để sinh viên thấy ở M02/M08; từ chối phải có lý do.</p></div><span class="pill ${pendingCrops.length?'gold':'green'}">${pendingCrops.length} chờ duyệt</span></div>
         <div class="table-wrap"><table><thead><tr><th>Cây trồng</th><th>Vùng/Mùa vụ</th><th>Trạng thái</th><th>Lý do từ chối</th><th>Thao tác</th></tr></thead>
         <tbody>${crops.map(c=>`<tr>
-          <td><div class="table-title">${esc(c.name)}</div><div class="table-sub">${esc(c.latin||'')}</div></td>
+          <td><div class="table-title">${esc(c.name)}</div></td>
           <td>${esc(c.region||'-')}<div class="table-sub">${esc(c.season||'')}</div></td>
           <td>${statusPill(c.status||'approved')}</td>
           <td style="max-width:220px">${esc(c.rejectReason||'-')}</td>
@@ -1584,7 +1582,6 @@ function pageAdminDashboard(){
           ${[['Sinh viên',byRole.student,'green','Tài khoản học tập, làm bài, nhật ký'],['Giảng viên',byRole.teacher,'gold','Soạn bài, quản lý cây/lịch, chấm bài'],['Quản trị viên',byRole.admin,'terra','Phân quyền, duyệt nội dung, cấu hình']].map(r=>`
             <div class="list-item"><div class="list-icon ${r[2]}">${icon('users')}</div><div style="flex:1"><div class="list-title">${r[0]}</div><div class="list-text">${r[3]}</div></div><span class="pill ${r[2]}">${r[1]}</span></div>`).join('')}
         </div>
-        <div class="note-box" style="margin-top:14px"><div class="note-box-title">Luồng cần demo (SV3)</div><div class="note-box-text">Tạo tài khoản → duyệt hồ sơ sâu bệnh/cây → kiểm tra kết quả tra cứu (M08/M02) → thử đăng nhập tài khoản bị khóa/từ chối.</div></div>
       </div>
     </div>
 
@@ -1756,7 +1753,7 @@ window.openPestModal=function(id){
     <label class="field"><span>Cây trồng</span><select class="input" id="pCrop">${state.crops.map(c=>`<option value="${c.id}" ${p?.cropId===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label>
     <label class="field"><span>Mức hại</span><select class="input" id="pHarm">${['Thấp','Trung bình','Cao','Rất cao'].map(v=>`<option ${p?.harmLevel===v?'selected':''}>${v}</option>`).join('')}</select></label>
     <label class="field"><span>Trạng thái</span><select class="input" id="pStatus">${[['pending','Chờ duyệt'],['approved','Đã duyệt'],['rejected','Bị từ chối'],['archived','Lưu trữ']].map(([v,l])=>`<option value="${v}" ${(p?.status||'pending')===v?'selected':''}>${l}</option>`).join('')}</select></label>
-    <label class="field full"><span>URL ảnh</span><input class="input" id="pImg" value="${esc(p?.image||'')}"/></label>
+    <label class="field full"><span>Đường dẫn ảnh</span><input class="input" id="pImg" value="${esc(p?.image||'')}"/></label>
     <label class="field full"><span>Triệu chứng (phân tách bằng dấu phẩy) *</span><input class="input" id="pSym" value="${esc((p?.symptoms||[]).join(', '))}" placeholder="lá vàng, đốm nâu..."/></label>
     <label class="field full"><span>Dấu hiệu</span><textarea class="input" id="pSigns" rows="2">${esc(p?.signs||'')}</textarea></label>
     <label class="field full"><span>Biện pháp xử lý</span><textarea class="input" id="pRemedy" rows="2">${esc(p?.remedy||'')}</textarea></label>
