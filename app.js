@@ -294,6 +294,7 @@ function icon(name){
     plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
     logout:'<svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>',
     arrow:'<svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>',
+    download:'<svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg>',
     edit:'<svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
     trash:'<svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M7 6l1 14h8l1-14"/></svg>',
     eye:'<svg viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12Z"/><circle cx="12" cy="12" r="3"/></svg>',
@@ -454,6 +455,19 @@ function exportJournalsCSV(){
   URL.revokeObjectURL(a.href); toast('Đã xuất nhật ký canh tác (CSV).');
 }
 window.exportJournalsCSV = exportJournalsCSV;
+
+function exportAdminReportCSV(){
+  const rows = [['Nhom','Doi tuong','Chi tiet','Trang thai','Ngay']];
+  (state.users||[]).forEach(u=>rows.push(['Nguoi dung', u.name||u.id, `${u.email||''} · ${ROLE_LABEL[u.role]||u.role}`, u.status==='locked'?'Bi khoa':'Hoat dong', '']));
+  (state.crops||[]).forEach(c=>rows.push(['Cay trong', c.name||c.id, `${c.region||''} · ${c.season||''}`, c.status||'approved', '']));
+  (state.pests||[]).forEach(p=>rows.push(['Thu vien sau benh', p.name||p.id, p.crop||'', p.status||'approved', '']));
+  (state.pestReports||[]).forEach(p=>rows.push(['Bao cao chan doan', p.reporter||p.id, `${p.crop||''} · ${p.result||''}`, p.status||'pending', fmtDate(p.created)]));
+  const csv = rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');
+  const blob = new Blob(['\uFEFF'+csv], {type:'text/csv;charset=utf-8;'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'bao-cao-quan-tri-agriacademy.csv'; a.click();
+  URL.revokeObjectURL(a.href); toast('Đã xuất báo cáo quản trị (CSV).');
+}
+window.exportAdminReportCSV = exportAdminReportCSV;
 /* ---------- PAGES ---------- */
 
 function pageGuestHome(){
@@ -1540,7 +1554,7 @@ function pageAdminDashboard(){
   };
   return `
     <div class="page-header"><div><h1 class="page-title">Bảng điều khiển quản trị</h1><p class="page-sub">Theo dõi người dùng theo vai trò, duyệt cây trồng từ giảng viên (M11 → M02) và duyệt hồ sơ/báo cáo sâu bệnh (M16 → M08).</p></div>
-      <div class="header-actions"><button class="btn btn-primary" onclick="setRoute('a-users')">${icon('users')} Quản lý người dùng</button></div></div>
+      <div class="header-actions"><button class="btn btn-secondary" onclick="exportAdminReportCSV()">${icon('download')} Xuất báo cáo CSV</button><button class="btn btn-primary" onclick="setRoute('a-users')">${icon('users')} Quản lý người dùng</button></div></div>
     <div class="grid-4">
       ${kpi('users','green','Tổng người dùng', users.length, `SV ${byRole.student} · GV ${byRole.teacher} · QT ${byRole.admin}`, 'Theo vai trò')}
       ${kpi('leaf','gold','Cây chờ duyệt', pendingCrops.length, `${crops.filter(c=>(c.status||'approved')==='approved').length} đã duyệt / ${crops.length} tổng`, pendingCrops.length?'Cần xử lý':'Ổn định')}
